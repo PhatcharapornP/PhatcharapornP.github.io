@@ -3,6 +3,9 @@
 .agents/
 skills-lock.json
 
+_SESSION_HANDOFF.md
+*_HANDOFF.md
+
 # OS / editor cruft
 .DS_Store
 Thumbs.db
