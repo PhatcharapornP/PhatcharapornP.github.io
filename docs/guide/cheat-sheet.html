@@ -1,0 +1,1721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Cheat sheet — Portfolio caveman guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=20261129a">
+<link rel="stylesheet" href="guide.css?v=1">
+<script src="../../theme.js?v=20260710a"></script>
+<script src="guide.js?v=1"></script>
+</head>
+<body data-page="cheat-sheet">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="wrap">
+  <nav class="topbar" aria-label="Breadcrumb">
+    <a href="index.html">&larr; map</a>
+    <span class="topbar-right"><span class="crumb-current">reference / cheat sheet</span><span class="page-prog"></span><button class="theme-toggle" type="button" aria-label="Toggle light or dark theme"></button></span>
+  </nav>
+
+  <div id="guide-payload">
+  <header>
+    <p class="eyebrow">Reference &middot; look things up, don't read it</p>
+    <h1>Cheat sheet</h1>
+    <p class="lede">Every copy-paste part of the site in one place. Find the part you need, open its fold, copy the code.</p>
+  </header>
+
+  <div class="tldr"><ul>
+    <li><strong>Look things up, don't read it.</strong> Pick a group, open a fold (tap its title), and copy.</li>
+    <li><strong>All the code is the real code</strong> from the live site's files, checked on 2026-11-29. Nothing is reworded: a few folds show only the lines that part needs, and the home page's contact details are swapped for placeholders.</li>
+    <li><strong>New to a word?</strong> The lesson chapters explain every part in plain words. This page is only the code.</li>
+  </ul></div>
+
+  <main id="main">
+  <section id="s01">
+    <div class="section-head"><span class="tag">01</span><h2>Jump to a group</h2></div>
+
+    <ul class="links">
+      <li><a href="#g-skeleton">Page skeleton and head</a></li>
+      <li><a href="#g-colours">Colours and base</a></li>
+      <li><a href="#g-top">Top of the home page</a></li>
+      <li><a href="#g-sections">Section parts</a></li>
+      <li><a href="#g-cards">Work cards</a></li>
+      <li><a href="#g-about">About grid</a></li>
+      <li><a href="#g-projects">Project pages</a></li>
+      <li><a href="#g-media">Media</a></li>
+      <li><a href="#g-js">theme.js, the whole file</a></li>
+      <li><a href="#g-a11y">Accessibility layer</a></li>
+      <li><a href="#g-egg">Easter egg</a></li>
+    </ul>
+  </section>
+
+  <section id="g-skeleton">
+    <div class="section-head"><span class="tag">02</span><h2>Page skeleton and head</h2></div>
+    <p>The parts every page starts with.</p>
+    <details class="deeper"><summary>Head of the home page</summary><div>
+      <p>The invisible setup at the top of <code>index.html</code>: title, description, fonts, the stylesheet and the script. <a href="05-starter-files.html">Chapter 05</a> explains each line.</p>
+      <p><strong>HTML (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;Phatcharaporn Phayakaniti — Unity Programmer&lt;/title&gt;
+&lt;meta name="description" content="Phatcharaporn Phayakaniti — Unity programmer. Game development portfolio and work log."&gt;
+&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&amp;family=Public+Sans:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"&gt;
+&lt;link rel="stylesheet" href="style.css?v=20261129a"&gt;
+&lt;script src="theme.js?v=20260710a"&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Head of a project page</summary><div>
+      <p>Same head, but one folder deeper, so the stylesheet and script links start with <code>../</code>. Appears on every page in <code>projects/</code>.</p>
+      <p><strong>HTML (<code>projects/league-of-bomb.html</code>)</strong></p>
+<pre class="copy"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;League of Bomb — Phatcharaporn Phayakaniti&lt;/title&gt;
+&lt;meta name="description" content="League of Bomb — Nanuq Studio case study."&gt;
+&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&amp;family=Public+Sans:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"&gt;
+&lt;link rel="stylesheet" href="../style.css?v=20261129a"&gt;
+&lt;script src="../theme.js?v=20260710a"&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Body opening: skip link and wrap</summary><div>
+      <p>The first thing in the body is the skip link, then the one centred column (<code>.wrap</code>) that holds the whole page. Both are on every page.</p>
+      <p><strong>HTML (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;body&gt;
+&lt;a class="skip-link" href="#main"&gt;Skip to main content&lt;/a&gt;
+&lt;div class="wrap"&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>/* skip-to-content link: off-screen until focused (keyboard/SR users) */
+.skip-link{
+  position: absolute; left: 0.5rem; top: -3rem; z-index: 100;
+  font-family: var(--mono); font-size: 0.8rem;
+  background: var(--accent); color: var(--bg);
+  padding: 0.5rem 0.9rem; text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus{ top: 0.5rem; }
+
+.wrap{
+  position: relative;
+  z-index: 1;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 6rem;
+}</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Footer</summary><div>
+      <p>The thin bottom strip on every page: copyright on the left, a note or a back link on the right.</p>
+      <p><strong>HTML, home page (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>  &lt;footer&gt;
+    &lt;span&gt;&amp;copy; 2026 Phatcharaporn Phayakaniti&lt;/span&gt;
+    &lt;span&gt;built with plain HTML, no framework&lt;/span&gt;
+  &lt;/footer&gt;
+
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p><strong>HTML, project page (<code>projects/league-of-bomb.html</code>)</strong></p>
+<pre class="copy"><code>  &lt;footer&gt;
+    &lt;span&gt;&amp;copy; 2026 Phatcharaporn Phayakaniti&lt;/span&gt;
+    &lt;span&gt;&lt;a href="../index.html"&gt;&amp;larr; back&lt;/a&gt;&lt;/span&gt;
+  &lt;/footer&gt;
+
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>footer{
+  border-top: 1px solid var(--line);
+  padding-top: 1.4rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}</code></pre>
+    </div></details>
+  </section>
+
+  <section id="g-colours">
+    <div class="section-head"><span class="tag">03</span><h2>Colours and base</h2></div>
+    <p>Colour names, the dark page, text and headings.</p>
+    <details class="deeper"><summary>Colour tokens, dark and light</summary><div>
+      <p>Every colour and font gets a name once, in dark and in light. Every other rule uses <code>var(--name)</code>.</p>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>:root{
+  --bg: #050608;
+  --bg-2: #14171D;
+  --bg-3: #1C212A;
+  --line: #272C35;
+  --line-2: #434B57;
+  --grid: #131519;
+  --hatch: rgba(255, 255, 255, 0.035);
+  --shadow: rgba(0, 0, 0, 0.45);
+  --ink: #E7E9EC;
+  --ink-soft: #9198A1;
+  --ink-dim: #7E858F;   /* raised from #5C636B: WCAG AA — 2.95:1 on cards failed 4.5:1 */
+  --accent: #E8752E;
+  --accent-dim: #8C4A1E;
+  --accent-glow: rgba(232, 117, 46, 0.22);
+  --cyan: #4FD1D9;
+  --bg-hover: #262C37;  /* was #1C212A, the same as --bg-3: a hover onto it changed nothing (2026-11-29) */
+  --edge: #6E7681;      /* outline of things you can click: 3:1+ on every background (--line-2 is ~2:1) */
+  --max: 920px;
+  --mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --display: 'Rajdhani', 'Arial Narrow', sans-serif;
+  --sans: 'Public Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* ---- light theme (toggle via [data-theme="light"] on &lt;html&gt;) ---- */
+:root[data-theme="light"]{
+  --bg: #F0EEE8;
+  --bg-2: #FFFFFF;
+  --bg-3: #E7E3D9;
+  --line: #D0CABA;
+  --line-2: #ABA48E;
+  --grid: #E0DBCF;
+  --hatch: rgba(0, 0, 0, 0.045);
+  --shadow: rgba(46, 40, 28, 0.14);
+  --ink: #17181A;
+  --ink-soft: #4D4F53;
+  --ink-dim: #6A6760;   /* darkened from #83807A: WCAG AA on the light paper bg */
+  --accent: #A24714;    /* darkened from #C85A1E: small orange text measured 3.67:1 (WCAG AA needs 4.5) */
+  --accent-dim: #E8752E;
+  --accent-glow: rgba(200, 90, 30, 0.14);
+  --cyan: #0B6E75;      /* darkened from #0D7A82: 4.39:1 as small text on the paper background */
+  --bg-hover: #FFF6ED;
+  --edge: #7F786A;
+}</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Page base: background, glow, selection, links, focus ring</summary><div>
+      <p>The faint grid, the orange glow at the top, the highlight colour, plain links, and the keyboard focus outline.</p>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>:root[data-theme="light"] body::before{ opacity: 0.3; }
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+
+body{
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 42px 42px;
+  background-position: center top;
+}
+
+body::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(120% 90% at 50% -10%, var(--accent-glow), transparent 60%);
+  opacity: 0.5;
+}
+
+::selection{ background: var(--accent); color: var(--bg); }
+
+a{ color: inherit; text-decoration: none; }
+
+a:focus-visible, button:focus-visible{
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Headings, paragraphs and the lede</summary><div>
+      <p>Rajdhani uppercase headings, quiet grey paragraphs, and <code>.lede</code>, the intro paragraph under a title.</p>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>/* ---- headings ---- */
+h1, h2, h3{ font-family: var(--display); font-weight: 700; letter-spacing: 0.01em; margin: 0; }
+
+h1{
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+h2{ font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); }
+
+p{ color: var(--ink-soft); }
+p.lede{ font-size: 1.05rem; max-width: 62ch; color: var(--ink-soft); text-wrap: pretty; }</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Eyebrow label</summary><div>
+      <p>The small orange mono label above a title, with a grey <code>//</code> drawn in front. Used on project pages and as the label of each About card.</p>
+      <p><strong>HTML (<code>projects/league-of-bomb.html</code>)</strong></p>
+<pre class="copy"><code>&lt;p class="eyebrow"&gt;Work experience · 2025&amp;ndash;now&lt;/p&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>/* ---- eyebrow / HUD labels ---- */
+.eyebrow{
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.eyebrow::before{ content: "// "; color: var(--ink-dim); }</code></pre>
+    </div></details>
+  </section>
+
+  <section id="g-top">
+    <div class="section-head"><span class="tag">04</span><h2>Top of the home page</h2></div>
+    <p>The register bar, the name block and the link row.</p>
+    <details class="deeper"><summary>Register bar</summary><div>
+      <p>The thin mono line at the very top of the home page: words on the left, the city and the theme button on the right (<code>.card-no</code>, <code>.topbar-right</code>).</p>
+      <p><strong>HTML (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;div class="card-no"&gt;
+  &lt;span&gt;Register &amp;middot; No. 001&lt;/span&gt;
+  &lt;span class="topbar-right"&gt;
+    &lt;span&gt;Bangkok, TH&lt;/span&gt;
+    &lt;button class="theme-toggle" type="button" aria-label="Toggle light/dark theme"&gt;&lt;/button&gt;
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>/* ---- index-only: register bar, avatar, role, about ---- */
+.card-no{
+  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.12em; color: var(--ink-soft);
+  text-transform: uppercase; display: flex; justify-content: space-between;
+  border-bottom: 1px solid var(--line-2); padding-bottom: 0.6rem; margin-bottom: 2.2rem;
+}
+
+.topbar-right{ display: flex; align-items: center; gap: 1rem; }</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Theme button</summary><div>
+      <p>The light/dark button. It has no words in the HTML; the CSS draws the sun or moon label. On the home page it sits in the register bar, on project pages in the top bar.</p>
+      <p><strong>HTML (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;button class="theme-toggle" type="button" aria-label="Toggle light/dark theme"&gt;&lt;/button&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>.theme-toggle{
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-soft); background: transparent; border: 1px solid var(--edge);
+  padding: 0.3rem 0.65rem; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease;
+}
+.theme-toggle:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.theme-toggle:active{ background: var(--bg-3); }
+.theme-toggle::before{ content: "\2600  light"; }
+:root[data-theme="light"] .theme-toggle::before{ content: "\263D  dark"; }</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Avatar, name and role</summary><div>
+      <p>The round photo, the big name (its <code>id</code> is the secret trigger, see the easter egg group), and the cyan role line.</p>
+      <p><strong>HTML (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;img class="avatar" src="assets/avatar.png" alt="Phatcharaporn Phayakaniti"&gt;
+&lt;h1 id="name-egg"&gt;Phatcharaporn Phayakaniti&lt;/h1&gt;
+&lt;p class="role"&gt;Unity programmer&lt;/p&gt;
+&lt;p class="lede"&gt;
+  Game programmer working mainly in Unity and C#, with experience across
+  mobile, AR, and a released Steam title. This page indexes my work
+  experience and side projects.
+&lt;/p&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>.avatar{
+  width: 88px; height: 88px; border-radius: 50%; object-fit: cover;
+  border: 1px solid var(--line-2);
+  box-shadow: 0 0 0 4px var(--accent-glow);
+  margin-bottom: 1.4rem; display: block;
+}
+
+.role{ font-family: var(--mono); font-size: 0.95rem; color: var(--cyan); margin: 0 0 2rem; }
+.role::before{ content: "// "; color: var(--ink-dim); }</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Link stamps and the copy-email tooltip</summary><div>
+      <p>The row of small bordered buttons (<code>.stamps</code>, <code>.stamp</code>). The Email stamp copies the address when clicked and shows a small tooltip (<code>.copy-tooltip</code>, <code>.copied</code>). The script part is in the theme.js group.</p>
+      <p><strong>HTML (<code>index.html</code>, contact details swapped for placeholders: put in your own)</strong></p>
+<pre class="copy"><code>&lt;nav class="stamps"&gt;
+  &lt;a class="stamp" href="https://www.linkedin.com/in/your-name/" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:0.4rem;"&gt;
+    &lt;img src="assets/linkedin.png" alt="" style="height:14px; width:auto;"&gt;
+    LinkedIn &amp;#8599;
+  &lt;/a&gt;
+  &lt;button class="stamp" type="button" data-copy="you@example.com" aria-label="Copy email address to clipboard"&gt;
+    Email
+    &lt;span class="copy-tooltip"&gt;you@example.com&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;a class="stamp" href="tel:+00000000000"&gt;+00 00-000-0000&lt;/a&gt;
+  &lt;a class="stamp" href="assets/Phatcharaporn_Resume.pdf" target="_blank" rel="noopener"&gt;Resume &amp;#8599;&lt;/a&gt;
+  &lt;a class="stamp" href="#work"&gt;Work&lt;/a&gt;
+  &lt;a class="stamp" href="#other-projects"&gt;Projects&lt;/a&gt;
+  &lt;a class="stamp" href="#about"&gt;About&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>/* ---- links / stamps ---- */
+.stamps{ display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.6rem 0; }
+.stamp{
+  position: relative;
+  font-family: var(--mono); font-size: 0.76rem; color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--edge); padding: 0.45rem 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.stamp:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.stamp:active{ transform: scale(0.96); }
+
+/* ---- click-to-copy tooltip (used on Email stamp) ---- */
+.copy-tooltip{
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: var(--bg-3);
+  border: 1px solid var(--line-2);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  padding: 0.45rem 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 10;
+}
+.copy-tooltip::after{
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--line-2);
+}
+.stamp:hover .copy-tooltip,
+.stamp:focus-visible .copy-tooltip{
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.copy-tooltip.copied{ color: var(--accent); border-color: var(--accent); }
+.copy-tooltip.copied::after{ border-top-color: var(--accent); }</code></pre>
+    </div></details>
+  </section>
+
+  <section id="g-sections">
+    <div class="section-head"><span class="tag">05</span><h2>Section parts</h2></div>
+    <p>The pieces every section is built from.</p>
+    <details class="deeper"><summary>Numbered section header</summary><div>
+      <p>The orange number box, the heading and the fading rule (<code>.section-head</code>, <code>.tag</code>).</p>
+      <p><strong>HTML (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;div class="section-head"&gt;
+  &lt;span class="tag"&gt;01&lt;/span&gt;
+  &lt;h2&gt;Work experience&lt;/h2&gt;
+&lt;/div&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>/* ---- section rhythm ---- */
+section{ margin: 3.2rem 0; }
+.section-head{ display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.2rem; }
+.section-head::after{ content: ""; flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, var(--line-2), transparent); }
+.section-head .tag{
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  color: var(--bg); background: var(--accent); padding: 0.15rem 0.5rem; text-transform: uppercase;
+}</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Bullet list</summary><div>
+      <p>A list whose bullets are small orange <code>&gt;</code> signs (<code>.hud-list</code>). Used for the "what I built" lists on project pages.</p>
+      <p><strong>HTML (<code>projects/league-of-bomb.html</code>)</strong></p>
+<pre class="copy"><code>&lt;section&gt;
+  &lt;div class="section-head"&gt;&lt;span class="tag"&gt;01&lt;/span&gt;&lt;h2&gt;Systems built&lt;/h2&gt;&lt;/div&gt;
+  &lt;ul class="hud-list"&gt;
+    &lt;li&gt;&lt;strong&gt;Ability framework&lt;/strong&gt; &amp;mdash; 10+ character skills/ultimates on a reusable, deterministic system.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;VFX/SFX pipeline&lt;/strong&gt; &amp;mdash; drives the effects for skills, animations, and projectiles across the Photon Quantum simulation &amp;harr; Unity view boundary, keeping the two sides in sync and handling cancellations.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Status-effect system&lt;/strong&gt; &amp;mdash; power-ups and debuffs on one unified code path.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Aiming/targeting system&lt;/strong&gt; for skill-shots.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Live-service features&lt;/strong&gt; &amp;mdash; social, progression/economy, and the loadout system bridging menu choices into in-match abilities.&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>ul.hud-list{ list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+ul.hud-list li{ position: relative; padding-left: 1.3rem; color: var(--ink-soft); }
+ul.hud-list li::before{ content: "&gt;"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
+ul.hud-list li strong{ color: var(--ink); font-weight: 600; }</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Panel with corner brackets, label and intro</summary><div>
+      <p>A bordered card with two orange corner marks (<code>.panel</code>), plus the small label (<code>.panel-label</code>) and the first-person intro (<code>.panel-intro</code>).</p>
+      <p><strong>HTML (<code>projects/random-grid.html</code>)</strong></p>
+<pre class="copy"><code>&lt;div class="panel"&gt;
+  &lt;p class="panel-label"&gt;Introduction&lt;/p&gt;
+  &lt;p class="panel-intro"&gt;A really small exercise, but I had a lot of fun with it &amp;mdash; match at least two colours to score before the timer runs out.&lt;/p&gt;
+  &lt;div class="specs"&gt;
+    &lt;div class="spec"&gt;&lt;div class="k"&gt;Role&lt;/div&gt;&lt;div class="v"&gt;Solo&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="spec"&gt;&lt;div class="k"&gt;Duration&lt;/div&gt;&lt;div class="v"&gt;5 days&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="spec"&gt;&lt;div class="k"&gt;Engine&lt;/div&gt;&lt;div class="v"&gt;Unity&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>/* ---- HUD corner-bracket panel ---- */
+.panel{
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  padding: 1.6rem 1.8rem;
+  margin: 1.6rem 0;
+}
+
+.panel::before, .panel::after,
+.panel .br-tl, .panel .br-br{ content: ""; position: absolute; width: 10px; height: 10px; }
+
+.panel::before{ top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.panel::after{ bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+
+/* ---- narrative intro inside a briefing panel ---- */
+.panel-label{
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+.panel-label::before{ content: "&gt;&gt; "; color: var(--ink-dim); }
+.panel-intro{
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 64ch;
+  text-wrap: pretty;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.panel-intro + .specs{ margin-top: 1.4rem; }</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Specs row (role, team, duration, engine)</summary><div>
+      <p>A grid of small facts inside a panel (<code>.specs</code>, <code>.spec</code>, with <code>.k</code> for the label and <code>.v</code> for the value).</p>
+      <p><strong>HTML (<code>projects/league-of-bomb.html</code>)</strong></p>
+<pre class="copy"><code>&lt;div class="panel"&gt;
+  &lt;div class="specs"&gt;
+    &lt;div class="spec"&gt;&lt;div class="k"&gt;Role&lt;/div&gt;&lt;div class="v"&gt;Game Programmer&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="spec"&gt;&lt;div class="k"&gt;Team&lt;/div&gt;&lt;div class="v"&gt;~8&amp;ndash;17 people&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="spec"&gt;&lt;div class="k"&gt;Duration&lt;/div&gt;&lt;div class="v"&gt;2025&amp;ndash;now&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="spec"&gt;&lt;div class="k"&gt;Engine&lt;/div&gt;&lt;div class="v"&gt;Unity · Photon Quantum&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>/* ---- stat / spec strip ---- */
+.specs{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin: 2rem 0;
+}
+
+.spec{ background: var(--bg-2); padding: 1rem 1.1rem; }
+.spec .k{ font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); }
+.spec .v{ font-family: var(--mono); font-size: 0.92rem; color: var(--ink); margin-top: 0.3rem; font-variant-numeric: tabular-nums; }</code></pre>
+    </div></details>
+  </section>
+
+  <section id="g-cards">
+    <div class="section-head"><span class="tag">06</span><h2>Work cards</h2></div>
+    <p>The boxes on the home page, one per job or project.</p>
+    <details class="deeper" id="f-work-card"><summary>Work card with media column</summary><div>
+      <p>The full card: header strip, then pictures on the left and words on the right. <a href="07-add-your-work.html">Chapter 07</a> explains every part.</p>
+      <p><strong>HTML (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;div class="entry"&gt;
+  &lt;div class="entry-head"&gt;
+    &lt;span class="entry-co"&gt;Nanuq Studio&lt;/span&gt;
+    &lt;span class="entry-status st-live"&gt;closed beta&lt;/span&gt;
+    &lt;span class="entry-when"&gt;&lt;time&gt;2025&amp;ndash;now&lt;/time&gt;&lt;span class="entry-dur"&gt;ongoing&lt;/span&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="entry-main entry-body"&gt;
+    &lt;div class="entry-media"&gt;
+      &lt;img src="assets/league-of-bomb/skill-card.gif" alt="League of Bomb gameplay — aiming and casting an ice-crystal skill mid-match" loading="lazy"&gt;
+      &lt;img src="assets/league-of-bomb/banner.jpg" alt="League of Bomb key art — riders and their dragon mounts with the LOB logo" loading="lazy"&gt;
+    &lt;/div&gt;
+    &lt;div class="entry-text"&gt;
+      &lt;h3&gt;&lt;a class="glitch" href="projects/league-of-bomb.html"&gt;League of Bomb&lt;/a&gt;&lt;/h3&gt;
+      &lt;p&gt;Real-time multiplayer mobile game on a deterministic simulation.&lt;/p&gt;
+      &lt;span class="entry-label"&gt;what i worked on&lt;/span&gt;
+      &lt;ul class="entry-points"&gt;
+        &lt;li&gt;&lt;strong&gt;Ability framework&lt;/strong&gt; &amp;mdash; 10+ character skills/ultimates&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;VFX/SFX pipeline&lt;/strong&gt; &amp;mdash; skills, animation &amp;amp; projectiles across the Quantum sim &amp;harr; Unity view, with cancellation handling&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Status-effect system&lt;/strong&gt; &amp;mdash; power-ups and debuffs on one code path&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Aiming/targeting&lt;/strong&gt; for skill-shots&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Live-service&lt;/strong&gt; &amp;mdash; social, progression/economy, loadout&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div class="stack-chips"&gt;&lt;span&gt;unity&lt;/span&gt;&lt;span&gt;c#&lt;/span&gt;&lt;span&gt;photon quantum&lt;/span&gt;&lt;span&gt;real-time multiplayer&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>/* ---- entry cards (index list use) ----
+   Structure: .entry &gt; .entry-head (company / status / duration readout)
+   + .entry-main (title, dense summary, tech chips, optional thumb). */
+.entry{
+  position: relative;
+  margin: 0 0 1.2rem;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--accent-dim);
+  box-shadow: 0 4px 18px var(--shadow);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+/* corner brackets appear only when the card is targeted (hover / keyboard focus): at rest they looked like the
+   non-clickable spec panels' brackets and said nothing about the card (Tan, 2026-11-29) */
+.entry::before, .entry::after{ content: ""; position: absolute; width: 12px; height: 12px; pointer-events: none; opacity: 0; transition: opacity 0.15s ease, top 0.15s ease, left 0.15s ease, bottom 0.15s ease, right 0.15s ease, width 0.15s ease, height 0.15s ease; }
+.entry::before{ top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.entry::after{ bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+/* The whole card is one link (2026-11-29): the title's link is stretched over the card (.entry h3 a.glitch::after).
+   Hovering the card, or reaching it with Tab: it lifts 3px, its corner brackets snap outward, an orange line scans
+   under the header strip, and the title glows. No background glow. Hover effects only on devices that can hover,
+   so a phone tap never leaves a card stuck "hovered". */
+@media (hover: hover){
+  .entry:has(h3 a:hover){ transform: translateY(-3px); box-shadow: 0 12px 28px var(--shadow); }
+  .entry:has(h3 a:hover)::before{ top: -5px; left: -5px; width: 18px; height: 18px; opacity: 1; }
+  .entry:has(h3 a:hover)::after{ bottom: -5px; right: -5px; width: 18px; height: 18px; opacity: 1; }
+  .entry:has(h3 a:hover) .entry-head::after{ width: 100%; }
+  .entry:has(h3 a:hover) h3 a{ color: var(--accent); text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+}
+.entry:has(h3 a:focus-visible){ transform: translateY(-3px); box-shadow: 0 12px 28px var(--shadow); outline: 2px solid var(--accent); outline-offset: 4px; }
+.entry:has(h3 a:focus-visible)::before{ top: -5px; left: -5px; width: 18px; height: 18px; opacity: 1; }
+.entry:has(h3 a:focus-visible)::after{ bottom: -5px; right: -5px; width: 18px; height: 18px; opacity: 1; }
+.entry:has(h3 a:focus-visible) .entry-head::after{ width: 100%; }
+.entry:has(h3 a:focus-visible) h3 a{ color: var(--accent); text-decoration-color: var(--accent); text-decoration-thickness: 2px; animation: glitch 0.25s steps(2, jump-none); }
+.entry:has(h3 a:active){ transform: translateY(-1px); }
+
+.entry-head{
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 0.9rem;
+  padding: 0.6rem 1.2rem;
+  border-bottom: 1px solid var(--line-2);
+  font-family: var(--mono);
+  background: repeating-linear-gradient(-45deg, var(--hatch) 0 5px, transparent 5px 10px);
+  position: relative;
+}
+/* the scan line: runs across under the header strip when the card is hovered or focused */
+.entry-head::after{ content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--accent); transition: width 0.35s ease; }
+.entry-co{ font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+.entry-co::before{ content: "// "; color: var(--ink-dim); }
+.entry-head time{
+  margin-left: auto;
+  font-family: var(--display); font-size: 1.1rem; font-weight: 700;
+  letter-spacing: 0.05em; color: var(--ink);
+  font-variant-numeric: tabular-nums; line-height: 1;
+}
+/* year + duration stacked readout, right edge of the head strip */
+.entry-when{ margin-left: auto; text-align: right; display: flex; flex-direction: column; gap: 0.15rem; }
+.entry-when time{ margin-left: 0; }
+.entry-dur{
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--cyan);
+}
+
+.entry-status{
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 0.14rem 0.55rem; border: 1px solid var(--line-2); color: var(--ink-soft);
+}
+.entry-status.st-live{ color: var(--accent); border-color: var(--accent-dim); }
+.entry-status.st-live::before{
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; animation: pulse 1.6s ease-in-out infinite;
+}
+.entry-status.st-shipped{ color: var(--cyan); }
+.entry-status.st-archive{ color: var(--ink-dim); }
+
+@keyframes pulse{ 0%, 100%{ opacity: 1; } 50%{ opacity: 0.25; } }
+
+.entry-main{ padding: 1.05rem 1.2rem 1.2rem; }
+.entry h3{ font-family: var(--display); font-size: 1.3rem; text-transform: uppercase; letter-spacing: 0.03em; margin: 0; line-height: 1.2; }
+/* the title is the card's one link: underlined so it reads as a link at rest; its invisible ::after layer
+   covers the whole card, so a click anywhere opens the project. A chip that is its own link sits above it. */
+.entry h3 a{ position: static; text-decoration: underline; text-decoration-color: var(--accent-dim); text-underline-offset: 5px; }
+.entry h3 a.glitch::after{ content: ""; position: absolute; inset: 0; z-index: 1; }
+.entry h3 a:focus-visible{ outline: none; }
+.entry .stack-chips a{ position: relative; z-index: 2; }
+.entry h3 a.glitch:hover{ animation: glitch 0.25s steps(2, jump-none); }
+.entry p{ margin: 0; font-size: 0.95rem; }
+/* lead phrase: a notch above body copy, but must not compete with the title */
+.entry p strong{ color: var(--ink); font-weight: 400; }
+
+/* compact work-log bullets (index cards with multiple topics) */
+.entry-points{ list-style: none; padding: 0; margin: 0.15rem 0 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.entry-points li{ position: relative; padding-left: 1.05rem; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.5; }
+.entry-points li::before{ content: "&gt;"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
+.entry-points li strong{ color: var(--ink); font-weight: 400; }
+
+/* tiny data-field label above the contribution readout */
+.entry-label{
+  display: block; margin: 0.6rem 0 0.25rem;
+  font-family: var(--mono); font-size: 0.6rem;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-dim);
+}
+.entry-label::before{ content: "&gt;&gt; "; color: var(--accent); letter-spacing: 0; }
+
+/* tech tags as bordered chips */
+.stack-chips{ display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+.stack-chips span, .stack-chips a{
+  display: inline-flex; align-items: center; min-height: 1.6rem;   /* a linked chip must be thumb-sized (24px+) */
+  font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.05em;
+  color: var(--cyan); background: var(--bg-3); border: 1px solid var(--line-2);
+  padding: 0.18rem 0.5rem;
+}
+/* a chip that IS a link gets the clickable edge; plain tag chips keep the faint one */
+.stack-chips a{ border-color: var(--edge); transition: border-color 0.15s ease, color 0.15s ease; }
+.stack-chips a:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.stack-chips a:active{ background: var(--bg-2); }
+
+.entry-body{ display: flex; gap: 1.2rem; align-items: flex-start; }
+.entry-thumb{
+  flex: 0 0 auto; width: 220px; height: 140px; object-fit: cover;
+  border: 1px solid var(--line-2); filter: saturate(0.85) contrast(1.02);
+  transition: filter 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.entry-text{ flex: 1 1 0; min-width: 0; }
+
+/* media-forward work entries: media column a touch larger than the text,
+   stacking up to two shots per entry */
+.entry-media{
+  flex: 1.15 1 0; min-width: 0;
+  display: flex; flex-direction: column; gap: 0.9rem;
+}
+.entry-media img{
+  width: 100%; max-height: 250px; object-fit: cover; display: block;
+  border: 1px solid var(--line-2); filter: saturate(0.85) contrast(1.02);
+  transition: filter 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (max-width: 560px){
+  .entry-body{ flex-direction: column; }
+  .entry-thumb{ width: 100%; height: 150px; }
+  .entry-media{ width: 100%; }
+}
+
+@keyframes glitch{
+  0%{ text-shadow: 0 0 var(--accent); }
+  30%{ text-shadow: -2px 0 var(--accent), 2px 0 var(--cyan); }
+  60%{ text-shadow: 2px 0 var(--accent), -2px 0 var(--cyan); }
+  100%{ text-shadow: 0 0 var(--accent); }
+}</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Status chips</summary><div>
+      <p>The three colours of <code>.entry-status</code>: <code>st-live</code> (orange, pulsing dot), <code>st-shipped</code> (cyan), <code>st-archive</code> (dim grey). The CSS is in <a href="#f-work-card">the work-card fold</a>.</p>
+      <p><strong>HTML, live (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;span class="entry-status st-live"&gt;closed beta&lt;/span&gt;</code></pre>
+      <p><strong>HTML, shipped (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;span class="entry-status st-shipped"&gt;released &amp;middot; steam / gog / epic&lt;/span&gt;</code></pre>
+      <p><strong>HTML, archive (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;span class="entry-status st-archive"&gt;unreleased prototype&lt;/span&gt;</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Small card with one thumbnail</summary><div>
+      <p>The side-project variant: one fixed-size picture (<code>.entry-thumb</code>) instead of the stacked media column. The CSS for it is in <a href="#f-work-card">the work-card fold</a>.</p>
+      <p><strong>HTML (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;div class="entry"&gt;
+  &lt;div class="entry-head"&gt;
+    &lt;span class="entry-co"&gt;Personal exercise&lt;/span&gt;
+    &lt;span class="entry-status st-shipped"&gt;source available&lt;/span&gt;
+    &lt;span class="entry-when"&gt;&lt;time&gt;6 days&lt;/time&gt;&lt;span class="entry-dur"&gt;~4 hr/day&lt;/span&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="entry-main entry-body"&gt;
+    &lt;img class="entry-thumb" src="assets/centipede.gif" alt="Centipede game gameplay" loading="lazy"&gt;
+    &lt;div class="entry-text"&gt;
+      &lt;h3&gt;&lt;a class="glitch" href="projects/centipede-game.html"&gt;Centipede Game&lt;/a&gt;&lt;/h3&gt;
+      &lt;span class="entry-label"&gt;what i worked on&lt;/span&gt;
+      &lt;p&gt;&lt;strong&gt;Object pooling for bullets, dictionaries for entity positions&lt;/strong&gt; &amp;mdash; shoot to destroy all enemies for the highest score.&lt;/p&gt;
+      &lt;div class="stack-chips"&gt;&lt;span&gt;unity&lt;/span&gt;&lt;span&gt;c#&lt;/span&gt;&lt;span&gt;object pooling&lt;/span&gt;&lt;a href="https://gitlab.com/Gwynbliedd/centipedegame" target="_blank" rel="noopener"&gt;GitLab &amp;#8599;&lt;/a&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Title glitch hover</summary><div>
+      <p>Put <code>class="glitch"</code> on a card title link and hovering the card flickers it orange and cyan (the title's link covers the whole card). The rule and its keyframes are in <a href="#f-work-card">the work-card fold</a>; this is the HTML.</p>
+      <p><strong>HTML (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;h3&gt;&lt;a class="glitch" href="projects/league-of-bomb.html"&gt;League of Bomb&lt;/a&gt;&lt;/h3&gt;</code></pre>
+    </div></details>
+  </section>
+
+  <section id="g-about">
+    <div class="section-head"><span class="tag">07</span><h2>About grid</h2></div>
+    <p>The About section of the home page: cards for education, languages, experience, skills and software.</p>
+    <details class="deeper"><summary>About section, grid and cards</summary><div>
+      <p>The section, its two-column grid (<code>.about-grid</code>) and the first card (<code>.about-card</code>). A card with <code>about-card--wide</code> spans both columns.</p>
+      <p><strong>HTML (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;section id="about" class="about"&gt;
+  &lt;div class="section-head"&gt;
+    &lt;span class="tag"&gt;03&lt;/span&gt;
+    &lt;h2&gt;About&lt;/h2&gt;
+  &lt;/div&gt;
+  &lt;div class="about-grid"&gt;
+    &lt;div class="panel about-card"&gt;
+      &lt;span class="eyebrow"&gt;Education&lt;/span&gt;
+      &lt;p&gt;Bachelor of Science, Faculty of Information and Communication Technology, majoring in Game Design.&lt;/p&gt;
+    &lt;/div&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>.about p{ color: var(--ink-soft); max-width: 62ch; margin: 0.8rem 0 0; }
+
+.about-grid{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.6rem 0; }
+.about-card{ margin: 0; }
+.about-card--wide{ grid-column: 1 / -1; }
+.about-card p{ margin: 0.8rem 0 0; max-width: none; }
+
+@media (max-width: 620px){
+  .about-grid{ grid-template-columns: 1fr; }
+}</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Language rows</summary><div>
+      <p>A label and value per row (<code>.lang-list</code>).</p>
+      <p><strong>HTML (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;div class="panel about-card"&gt;
+  &lt;span class="eyebrow"&gt;Languages&lt;/span&gt;
+  &lt;ul class="lang-list"&gt;
+    &lt;li&gt;&lt;span class="k"&gt;Speaking:&lt;/span&gt;&lt;span class="v"&gt;&lt;strong&gt;Thai&lt;/strong&gt; native &amp;middot; &lt;strong&gt;English&lt;/strong&gt; intermediate&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class="k"&gt;Writing:&lt;/span&gt;&lt;span class="v"&gt;&lt;strong&gt;Thai&lt;/strong&gt; native &amp;middot; &lt;strong&gt;English&lt;/strong&gt; intermediate&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class="k"&gt;Reading:&lt;/span&gt;&lt;span class="v"&gt;&lt;strong&gt;Thai&lt;/strong&gt; native &amp;middot; &lt;strong&gt;English&lt;/strong&gt; intermediate&lt;/span&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>/* ---- languages readout ---- */
+.lang-list{ list-style: none; padding: 0; margin: 0.9rem 0 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.lang-list li{ display: flex; gap: 0.8rem; align-items: baseline; font-size: 0.9rem; color: var(--ink-soft); }
+.lang-list .k{
+  font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-dim); min-width: 5rem;
+}
+.lang-list .v strong{ color: var(--ink); font-weight: 500; }</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Experience timeline</summary><div>
+      <p>Dashed rows of company, role and duration (<code>.xp-list</code>, <code>.xp-co</code>, <code>.xp-role</code>, <code>.xp-dur</code>).</p>
+      <p><strong>HTML (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;div class="panel about-card about-card--wide"&gt;
+  &lt;span class="eyebrow"&gt;Work experience&lt;/span&gt;
+  &lt;ul class="xp-list"&gt;
+    &lt;li&gt;
+      &lt;span class="xp-co"&gt;Nanuq Studio&lt;/span&gt;
+      &lt;span class="xp-role"&gt;League of Bomb, Dicemon Tactics &amp;amp; Fortune Kingdom &amp;mdash; live mobile games&lt;/span&gt;
+      &lt;span class="xp-dur"&gt;2024&amp;ndash;now&lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;span class="xp-co"&gt;Revolution Industry&lt;/span&gt;
+      &lt;span class="xp-role"&gt;Airship: Kingdoms Adrift &amp;mdash; released on Steam, GOG &amp;amp; Epic&lt;/span&gt;
+      &lt;span class="xp-dur"&gt;1 yr 9 mo&lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;span class="xp-co"&gt;Illusion Connect Thailand&lt;/span&gt;
+      &lt;span class="xp-role"&gt;AR apps in Unity for iOS and Android&lt;/span&gt;
+      &lt;span class="xp-dur"&gt;2 yrs&lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;span class="xp-co"&gt;RingZero Game Studio&lt;/span&gt;
+      &lt;span class="xp-role"&gt;Junior game programmer &amp;mdash; Agile/Scrum&lt;/span&gt;
+      &lt;span class="xp-dur"&gt;1 yr&lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>/* ---- about: work-experience timeline rows ---- */
+.xp-list{ list-style: none; padding: 0; margin: 0.9rem 0 0; }
+.xp-list li{
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem;
+  padding: 0.55rem 0; border-bottom: 1px dashed var(--line);
+}
+.xp-list li:first-child{ padding-top: 0; }
+.xp-list li:last-child{ border-bottom: 0; padding-bottom: 0; }
+.xp-list .xp-co{
+  flex: 0 0 13.5rem;
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink);
+}
+.xp-list .xp-role{ flex: 1 1 16rem; font-size: 0.9rem; color: var(--ink-soft); }
+.xp-list .xp-dur{
+  margin-left: auto; font-family: var(--mono); font-size: 0.68rem;
+  color: var(--ink-dim); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+@media (max-width: 620px){
+  .xp-list .xp-co{ flex-basis: 100%; }
+}</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Skill chips</summary><div>
+      <p>Small bordered tags that turn cyan on hover (<code>.chip-row</code>, <code>.chip</code>).</p>
+      <p><strong>HTML (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;div class="panel about-card about-card--wide"&gt;
+  &lt;span class="eyebrow"&gt;Skills&lt;/span&gt;
+  &lt;div class="chip-row"&gt;
+    &lt;span class="chip"&gt;C#&lt;/span&gt;
+    &lt;span class="chip"&gt;Unity&lt;/span&gt;
+    &lt;span class="chip"&gt;Git &amp;amp; Git Flow&lt;/span&gt;
+    &lt;span class="chip"&gt;Game design research&lt;/span&gt;
+    &lt;span class="chip"&gt;Agile / Scrum&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>.chip-row{ display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.chip-row .chip{
+  font-family: var(--mono); font-size: 0.74rem; color: var(--ink);
+  border: 1px solid var(--line-2); background: var(--bg-3); padding: 0.35rem 0.75rem;
+}</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Software tiles</summary><div>
+      <p>Logo tiles (<code>.software-icons</code>, <code>.icon-chip</code>) with a text-only variant (<code>.icon-chip--text</code>) for a tool with no logo file.</p>
+      <p><strong>HTML (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;div class="panel about-card about-card--wide"&gt;
+  &lt;span class="eyebrow"&gt;Software&lt;/span&gt;
+  &lt;div class="software-icons"&gt;
+    &lt;span class="icon-chip"&gt;&lt;img src="assets/unity.png" alt="Unity"&gt;&lt;/span&gt;
+    &lt;span class="icon-chip"&gt;&lt;img src="assets/sourcetree.png" alt="SourceTree"&gt;&lt;/span&gt;
+    &lt;span class="icon-chip"&gt;&lt;img src="assets/rider.png" alt="Rider"&gt;&lt;/span&gt;
+    &lt;span class="icon-chip"&gt;&lt;img src="assets/visual-studio.png" alt="Visual Studio"&gt;&lt;/span&gt;
+    &lt;span class="icon-chip"&gt;&lt;img src="assets/photoshop.png" alt="Photoshop"&gt;&lt;/span&gt;
+    &lt;span class="icon-chip"&gt;&lt;img src="assets/wwise.png" alt="Wwise"&gt;&lt;/span&gt;
+    &lt;span class="icon-chip icon-chip--text"&gt;Plastic SCM&lt;/span&gt;
+    &lt;span class="icon-chip icon-chip--text"&gt;Photon Quantum&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>.software-icons{ display: flex; align-items: center; flex-wrap: wrap; gap: 0.7rem; margin: 0.8rem 0 0; }
+.software-icons .icon-chip{
+  display: flex; align-items: center; justify-content: center;
+  padding: 0.6rem 0.9rem; background: var(--bg-3); border: 1px solid var(--line-2);
+}
+/* no hover on these tiles or the skill chips below: they are labels, not links (2026-11-29) */
+.software-icons img{ height: 28px; width: auto; max-width: 80px; object-fit: contain; filter: grayscale(0.3); opacity: 0.9; }
+/* text-only software chip (no logo asset yet) */
+.software-icons .icon-chip--text{
+  font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.04em;
+  color: var(--ink-soft); min-height: 28px;
+}</code></pre>
+    </div></details>
+  </section>
+
+  <section id="g-projects">
+    <div class="section-head"><span class="tag">08</span><h2>Project pages</h2></div>
+    <p>One page per project, all with the same shape.</p>
+    <details class="deeper"><summary>Whole project page (real file)</summary><div>
+      <p>The complete League of Bomb page, start to finish: head, top bar, header with panel, hero, sections, footer. Copy it and replace the words. <a href="07-add-your-work.html">Chapter 07</a> has a smaller skeleton of the same shape.</p>
+      <p><strong>HTML (<code>projects/league-of-bomb.html</code>)</strong></p>
+<pre class="copy"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;League of Bomb — Phatcharaporn Phayakaniti&lt;/title&gt;
+&lt;meta name="description" content="League of Bomb — Nanuq Studio case study."&gt;
+&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&amp;family=Public+Sans:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"&gt;
+&lt;link rel="stylesheet" href="../style.css?v=20261129a"&gt;
+&lt;script src="../theme.js?v=20260710a"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;a class="skip-link" href="#main"&gt;Skip to main content&lt;/a&gt;
+&lt;div class="wrap"&gt;
+
+  &lt;nav class="topbar" aria-label="Breadcrumb"&gt;
+    &lt;a href="../index.html"&gt;&amp;larr; back&lt;/a&gt;
+    &lt;span class="topbar-right"&gt;&lt;span class="crumb-current"&gt;work / league-of-bomb&lt;/span&gt;&lt;button class="theme-toggle" type="button" aria-label="Toggle light/dark theme"&gt;&lt;/button&gt;&lt;/span&gt;
+  &lt;/nav&gt;
+
+  &lt;header&gt;
+    &lt;p class="eyebrow"&gt;Work experience · 2025&amp;ndash;now&lt;/p&gt;
+    &lt;h1&gt;League of Bomb &amp;mdash; Nanuq Studio&lt;/h1&gt;
+    &lt;p class="lede"&gt;Built core combat systems on a deterministic multiplayer simulation for a real-time mobile game (closed beta) &amp;mdash; a reusable ability framework behind 10+ character skills/ultimates; a VFX/SFX pipeline driving skills, animations, and projectiles across the Photon Quantum simulation &amp;harr; Unity view boundary, keeping the two in sync and handling cancellations; a unified status-effect system for power-ups and debuffs; and an aiming/targeting system for skill-shots. Also delivered live-service features on the meta side: social (friends/chat/mailbox), progression/economy (gacha, achievements, quests), and the loadout system connecting menu choices to in-match abilities.&lt;/p&gt;
+
+    &lt;div class="panel"&gt;
+      &lt;div class="specs"&gt;
+        &lt;div class="spec"&gt;&lt;div class="k"&gt;Role&lt;/div&gt;&lt;div class="v"&gt;Game Programmer&lt;/div&gt;&lt;/div&gt;
+        &lt;div class="spec"&gt;&lt;div class="k"&gt;Team&lt;/div&gt;&lt;div class="v"&gt;~8&amp;ndash;17 people&lt;/div&gt;&lt;/div&gt;
+        &lt;div class="spec"&gt;&lt;div class="k"&gt;Duration&lt;/div&gt;&lt;div class="v"&gt;2025&amp;ndash;now&lt;/div&gt;&lt;/div&gt;
+        &lt;div class="spec"&gt;&lt;div class="k"&gt;Engine&lt;/div&gt;&lt;div class="v"&gt;Unity · Photon Quantum&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="stamps"&gt;
+      &lt;a class="stamp" href="../index.html#work"&gt;Back&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;main id="main"&gt;
+
+  &lt;figure class="hero-media"&gt;
+    &lt;img src="../assets/league-of-bomb/banner.jpg" alt="League of Bomb key art — riders and their dragon mounts charging with the LOB logo" loading="lazy"&gt;
+    &lt;figcaption&gt;Key art &amp;mdash; League of Bomb.&lt;/figcaption&gt;
+  &lt;/figure&gt;
+
+  &lt;section&gt;
+    &lt;div class="section-head"&gt;&lt;span class="tag"&gt;01&lt;/span&gt;&lt;h2&gt;Systems built&lt;/h2&gt;&lt;/div&gt;
+    &lt;ul class="hud-list"&gt;
+      &lt;li&gt;&lt;strong&gt;Ability framework&lt;/strong&gt; &amp;mdash; 10+ character skills/ultimates on a reusable, deterministic system.&lt;/li&gt;
+      &lt;li&gt;&lt;strong&gt;VFX/SFX pipeline&lt;/strong&gt; &amp;mdash; drives the effects for skills, animations, and projectiles across the Photon Quantum simulation &amp;harr; Unity view boundary, keeping the two sides in sync and handling cancellations.&lt;/li&gt;
+      &lt;li&gt;&lt;strong&gt;Status-effect system&lt;/strong&gt; &amp;mdash; power-ups and debuffs on one unified code path.&lt;/li&gt;
+      &lt;li&gt;&lt;strong&gt;Aiming/targeting system&lt;/strong&gt; for skill-shots.&lt;/li&gt;
+      &lt;li&gt;&lt;strong&gt;Live-service features&lt;/strong&gt; &amp;mdash; social, progression/economy, and the loadout system bridging menu choices into in-match abilities.&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+
+  &lt;section&gt;
+    &lt;div class="section-head"&gt;&lt;span class="tag"&gt;02&lt;/span&gt;&lt;h2&gt;Gameplay&lt;/h2&gt;&lt;/div&gt;
+    &lt;figure class="hero-media"&gt;
+      &lt;img src="../assets/league-of-bomb/skill-cast.gif" alt="A character skill firing mid-match — lightning VFX burst driven by the ability framework and VFX pipeline" loading="lazy"&gt;
+      &lt;figcaption&gt;Skill cast &amp;mdash; the ability framework and VFX/SFX pipeline firing a character skill.&lt;/figcaption&gt;
+    &lt;/figure&gt;
+    &lt;div class="media-grid"&gt;
+      &lt;figure&gt;
+        &lt;img src="../assets/league-of-bomb/skill-aim.gif" alt="Skill-shot aiming — the targeting system's range indicator mid-match" loading="lazy"&gt;
+        &lt;figcaption&gt;Skill-shot aiming &amp;mdash; the aiming/targeting system.&lt;/figcaption&gt;
+      &lt;/figure&gt;
+      &lt;figure&gt;
+        &lt;img src="../assets/league-of-bomb/item.gif" alt="Item pickup and power-up use mid-match on the status-effect system" loading="lazy"&gt;
+        &lt;figcaption&gt;Items in-match &amp;mdash; power-ups on the status-effect system.&lt;/figcaption&gt;
+      &lt;/figure&gt;
+      &lt;figure&gt;
+        &lt;img src="../assets/league-of-bomb/match-end.gif" alt="Match end — the closing explosion finishing the round" loading="lazy"&gt;
+        &lt;figcaption&gt;Match end &amp;mdash; the closing blast.&lt;/figcaption&gt;
+      &lt;/figure&gt;
+    &lt;/div&gt;
+    &lt;div class="yt-wrap"&gt;
+      &lt;div class="yt-embed"&gt;
+        &lt;iframe src="https://www.youtube.com/embed/6lbroejW_JM" title="Main menu and live-service meta" allowfullscreen loading="lazy"&gt;&lt;/iframe&gt;
+      &lt;/div&gt;
+      &lt;p class="yt-label"&gt;Main menu &amp;mdash; loadout, progression, and the live-service meta (click to watch).&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section&gt;
+    &lt;div class="section-head"&gt;&lt;span class="tag"&gt;03&lt;/span&gt;&lt;h2&gt;Screenshots&lt;/h2&gt;&lt;/div&gt;
+    &lt;div class="media-grid"&gt;
+      &lt;figure&gt;
+        &lt;img src="../assets/league-of-bomb/match-lobby.jpg" alt="League of Bomb match lobby — a 3v3 custom room with two teams and invite slots" loading="lazy"&gt;
+        &lt;figcaption&gt;Match lobby &amp;mdash; 3v3 custom room.&lt;/figcaption&gt;
+      &lt;/figure&gt;
+      &lt;figure&gt;
+        &lt;img src="../assets/league-of-bomb/key-art.jpg" alt="League of Bomb key art — characters and dragons battling around castle ruins" loading="lazy"&gt;
+        &lt;figcaption&gt;Key art &amp;mdash; battle scene.&lt;/figcaption&gt;
+      &lt;/figure&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;span&gt;&amp;copy; 2026 Phatcharaporn Phayakaniti&lt;/span&gt;
+    &lt;span&gt;&lt;a href="../index.html"&gt;&amp;larr; back&lt;/a&gt;&lt;/span&gt;
+  &lt;/footer&gt;
+
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Top bar</summary><div>
+      <p>The "back" link, the where-you-are crumb and the theme button (<code>.topbar</code>, <code>.crumb-current</code>, <code>.topbar-right</code>). Project pages use this instead of the register bar.</p>
+      <p><strong>HTML (<code>projects/league-of-bomb.html</code>)</strong></p>
+<pre class="copy"><code>&lt;nav class="topbar" aria-label="Breadcrumb"&gt;
+  &lt;a href="../index.html"&gt;&amp;larr; back&lt;/a&gt;
+  &lt;span class="topbar-right"&gt;&lt;span class="crumb-current"&gt;work / league-of-bomb&lt;/span&gt;&lt;button class="theme-toggle" type="button" aria-label="Toggle light/dark theme"&gt;&lt;/button&gt;&lt;/span&gt;
+&lt;/nav&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>/* ---- top bar / breadcrumb nav ---- */
+.topbar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.9rem;
+  margin-bottom: 2.4rem;
+}
+
+/* the back link is a small framed button: plain grey text did not look clickable */
+.topbar a{
+  display: inline-flex; align-items: center; min-height: 1.75rem; padding: 0.25rem 0.65rem;
+  color: var(--ink-soft); border: 1px solid var(--edge); transition: color 0.15s ease, border-color 0.15s ease;
+}
+.topbar a:hover{ color: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--bg-hover); }
+.topbar a:active{ background: var(--bg-3); }
+.topbar .crumb-current{ color: var(--ink); }
+
+.topbar-right{ display: flex; align-items: center; gap: 1rem; }
+
+@media (max-width: 560px){
+  .topbar{ flex-wrap: wrap; row-gap: 0.6rem; }
+  .topbar .crumb-current{ display: none; }
+}</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Project header</summary><div>
+      <p>Eyebrow, title, summary line, the facts panel and the back stamp.</p>
+      <p><strong>HTML (<code>projects/league-of-bomb.html</code>)</strong></p>
+<pre class="copy"><code>&lt;header&gt;
+  &lt;p class="eyebrow"&gt;Work experience · 2025&amp;ndash;now&lt;/p&gt;
+  &lt;h1&gt;League of Bomb &amp;mdash; Nanuq Studio&lt;/h1&gt;
+  &lt;p class="lede"&gt;Built core combat systems on a deterministic multiplayer simulation for a real-time mobile game (closed beta) &amp;mdash; a reusable ability framework behind 10+ character skills/ultimates; a VFX/SFX pipeline driving skills, animations, and projectiles across the Photon Quantum simulation &amp;harr; Unity view boundary, keeping the two in sync and handling cancellations; a unified status-effect system for power-ups and debuffs; and an aiming/targeting system for skill-shots. Also delivered live-service features on the meta side: social (friends/chat/mailbox), progression/economy (gacha, achievements, quests), and the loadout system connecting menu choices to in-match abilities.&lt;/p&gt;
+
+  &lt;div class="panel"&gt;
+    &lt;div class="specs"&gt;
+      &lt;div class="spec"&gt;&lt;div class="k"&gt;Role&lt;/div&gt;&lt;div class="v"&gt;Game Programmer&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="spec"&gt;&lt;div class="k"&gt;Team&lt;/div&gt;&lt;div class="v"&gt;~8&amp;ndash;17 people&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="spec"&gt;&lt;div class="k"&gt;Duration&lt;/div&gt;&lt;div class="v"&gt;2025&amp;ndash;now&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="spec"&gt;&lt;div class="k"&gt;Engine&lt;/div&gt;&lt;div class="v"&gt;Unity · Photon Quantum&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="stamps"&gt;
+    &lt;a class="stamp" href="../index.html#work"&gt;Back&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre>
+    </div></details>
+  </section>
+
+  <section id="g-media">
+    <div class="section-head"><span class="tag">09</span><h2>Media</h2></div>
+    <p>Hero frame, picture grid, video and logo tiles. <a href="08-media.html">Chapter 08</a> explains them.</p>
+    <details class="deeper"><summary>Hero frame and picture grid</summary><div>
+      <p>One big framed picture (<code>.hero-media</code>) and a grid of smaller ones that packs mixed shapes (<code>.media-grid</code>).</p>
+      <p><strong>HTML, hero (<code>projects/league-of-bomb.html</code>)</strong></p>
+<pre class="copy"><code>&lt;figure class="hero-media"&gt;
+  &lt;img src="../assets/league-of-bomb/banner.jpg" alt="League of Bomb key art — riders and their dragon mounts charging with the LOB logo" loading="lazy"&gt;
+  &lt;figcaption&gt;Key art &amp;mdash; League of Bomb.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+      <p><strong>HTML, grid (<code>projects/league-of-bomb.html</code>)</strong></p>
+<pre class="copy"><code>&lt;div class="media-grid"&gt;
+  &lt;figure&gt;
+    &lt;img src="../assets/league-of-bomb/skill-aim.gif" alt="Skill-shot aiming — the targeting system's range indicator mid-match" loading="lazy"&gt;
+    &lt;figcaption&gt;Skill-shot aiming &amp;mdash; the aiming/targeting system.&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src="../assets/league-of-bomb/item.gif" alt="Item pickup and power-up use mid-match on the status-effect system" loading="lazy"&gt;
+    &lt;figcaption&gt;Items in-match &amp;mdash; power-ups on the status-effect system.&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure&gt;
+    &lt;img src="../assets/league-of-bomb/match-end.gif" alt="Match end — the closing explosion finishing the round" loading="lazy"&gt;
+    &lt;figcaption&gt;Match end &amp;mdash; the closing blast.&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>/* ---- hero media: the big featured shot/gif for a project ---- */
+.hero-media{
+  margin: 1.8rem 0 2.2rem; border: 1px solid var(--line-2); background: var(--bg-2);
+  position: relative; overflow: hidden;
+}
+.hero-media::before, .hero-media::after{ content: ""; position: absolute; width: 16px; height: 16px; z-index: 2; }
+.hero-media::before{ top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.hero-media::after{ bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+.hero-media img{ width: 100%; display: block; max-height: 540px; object-fit: cover; }
+.hero-media figcaption{
+  font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft);
+  padding: 0.7rem 1rem; border-top: 1px solid var(--line); background: var(--bg-3);
+}
+
+/* ---- media grid: secondary/supporting shots ---- */
+/* masonry columns: mixed portrait/landscape shots pack without row-height gaps */
+.media-grid{ column-count: 2; column-gap: 1.1rem; margin: 1.4rem 0; }
+.media-grid figure, .media-grid .yt-wrap{ break-inside: avoid; margin: 0 0 1.1rem; }
+.media-grid img{ width: 100%; display: block; border: 1px solid var(--line); background: var(--bg-2); transition: border-color 0.2s ease; }
+@media (max-width: 560px){ .media-grid{ column-count: 1; } }
+/* no hover glow on pictures: they are not links, and a glow says "click me" (2026-11-29) */
+.media-grid figcaption{ font-family: var(--mono); font-size: 0.68rem; color: var(--ink-soft); margin-top: 0.4rem; }</code></pre>
+    </div></details>
+    <details class="deeper"><summary>YouTube embed</summary><div>
+      <p>A video that stays on YouTube and plays in your page (<code>.yt-wrap</code>, <code>.yt-embed</code>, <code>.yt-label</code>). <code>.yt-hero</code> adds space below when the video leads a page.</p>
+      <p><strong>HTML, embed (<code>projects/league-of-bomb.html</code>)</strong></p>
+<pre class="copy"><code>&lt;div class="yt-wrap"&gt;
+  &lt;div class="yt-embed"&gt;
+    &lt;iframe src="https://www.youtube.com/embed/6lbroejW_JM" title="Main menu and live-service meta" allowfullscreen loading="lazy"&gt;&lt;/iframe&gt;
+  &lt;/div&gt;
+  &lt;p class="yt-label"&gt;Main menu &amp;mdash; loadout, progression, and the live-service meta (click to watch).&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+      <p><strong>HTML, video as the lead (<code>projects/ais5g.html</code>)</strong></p>
+<pre class="copy"><code>&lt;div class="yt-wrap yt-hero"&gt;
+  &lt;div class="yt-embed"&gt;
+    &lt;iframe src="https://www.youtube.com/embed/YS_E4HRQnyk" title="AIS 5G Play AR — app demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen&gt;&lt;/iframe&gt;
+  &lt;/div&gt;
+  &lt;p class="yt-label"&gt;App demo video&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>/* ---- youtube embeds ---- */
+.yt-wrap{ max-width: 100%; }
+.yt-wrap.yt-hero{ margin-bottom: 1.6rem; }
+.yt-embed{ position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border: 1px solid var(--line-2); }
+.yt-embed iframe{ position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+.yt-label{ font-family: var(--mono); font-size: 0.7rem; color: var(--ink-dim); margin-top: 0.4rem; }</code></pre>
+    </div></details>
+    <details class="deeper" id="f-icon-row"><summary>Icon row</summary><div>
+      <p>A row of bordered logo tiles (<code>.icon-row</code>). Checked 2026-11-29: no live page uses it today; the CSS is there for when you need it.</p>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>/* ---- icon row: app/store/software icons, kept proportionally smaller than screenshots ---- */
+.icon-row{ display: flex; align-items: center; flex-wrap: wrap; gap: 0.7rem; margin: 1.2rem 0; }
+.icon-row .icon-chip{
+  display: flex; align-items: center; justify-content: center;
+  padding: 0.7rem 1.1rem; background: var(--bg-3); border: 1px solid var(--line-2);
+}
+.icon-row .icon-chip img{ height: 40px; width: auto; max-width: 110px; object-fit: contain; }</code></pre>
+    </div></details>
+  </section>
+
+  <section id="g-js">
+    <div class="section-head"><span class="tag">10</span><h2>theme.js, the whole file</h2></div>
+    <p>The real file, in the order it runs, split by job. Paste the parts one after another to get the whole file, or take the single block at the end.</p>
+    <details class="deeper"><summary>Part 1: re-apply the saved theme</summary><div>
+      <p>Runs immediately. Reads the saved choice and sets <code>data-theme</code> on the html tag.</p>
+      <p><strong>JavaScript (<code>theme.js</code>)</strong></p>
+<pre class="copy"><code>(function(){
+  var saved = localStorage.getItem('theme');
+  if(saved === 'light' || saved === 'dark'){
+    document.documentElement.setAttribute('data-theme', saved);
+  }
+  // Dark-default by design (dark Division-HUD brand). System prefers-color-scheme is
+  // deliberately NOT followed; the toggle switches to light and remembers the choice.
+})();</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Part 2: the wait-for-the-page function, and the theme button</summary><div>
+      <p>Starts the function that runs once the page is loaded. The first job inside it: make every theme button flip the theme and save the choice. The function stays open: parts 3 to 5 also go inside it.</p>
+      <p><strong>JavaScript (<code>theme.js</code>)</strong></p>
+<pre class="copy"><code>document.addEventListener('DOMContentLoaded', function(){
+  var btns = document.querySelectorAll('.theme-toggle');
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      var next = current === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  });</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Part 3: copy-email</summary><div>
+      <p>For any element with a <code>data-copy</code> label: a click copies it to the clipboard and the tooltip says "Copied!". If the browser cannot copy, it shows the address or tells the visitor to copy it by hand.</p>
+      <p><strong>JavaScript (<code>theme.js</code>)</strong></p>
+<pre class="copy"><code>  document.querySelectorAll('[data-copy]').forEach(function(el){
+    var tip = el.querySelector('.copy-tooltip');
+    if(!tip) return;
+    var original = tip.textContent;
+    el.addEventListener('click', function(){
+      if(!navigator.clipboard){ tip.textContent = el.getAttribute('data-copy'); return; }
+      navigator.clipboard.writeText(el.getAttribute('data-copy')).then(function(){
+        tip.textContent = 'Copied!';
+        tip.classList.add('copied');
+      }).catch(function(){
+        tip.textContent = 'Press Ctrl+C to copy';
+      });
+    });
+    el.addEventListener('mouseleave', function(){
+      setTimeout(function(){
+        tip.textContent = original;
+        tip.classList.remove('copied');
+      }, 200);
+    });
+  });</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Part 4: the secret terminal</summary><div>
+      <p>Counts 19 clicks on the name, opens the terminal and checks the code. <a href="10-rules.html">Chapter 10</a> explains it line by line.</p>
+      <p><strong>JavaScript (<code>theme.js</code>)</strong></p>
+<pre class="copy"><code>  // hidden easter egg: click the name 19 times to open an access terminal,
+  // then enter the Konami code (up up down down left right left right B A)
+  // via the on-screen gamepad OR the keyboard. Wrong key shakes and resets.
+  var nameEgg = document.getElementById('name-egg');
+  var eggTerm = document.getElementById('egg-term');
+  if(nameEgg &amp;&amp; eggTerm){
+    var EGG_CODE = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+    var EGG_GLYPH = { ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', b: 'B', a: 'A' };
+    var eggSlots = eggTerm.querySelectorAll('.egg-slot');
+    var eggLinks = document.getElementById('egg-links');
+    var eggProgress = 0;
+    var eggUnlocked = false;
+    var eggClicks = 0;
+
+    nameEgg.addEventListener('click', function(){
+      if(eggUnlocked) return;
+      eggClicks++;
+      if(eggClicks === 19){
+        eggTerm.hidden = false;
+        eggTerm.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    });
+
+    // one checker for a single press, from a button OR the keyboard
+    function eggPress(key){
+      if(eggUnlocked || eggTerm.hidden) return;
+      if(key === EGG_CODE[eggProgress]){
+        eggSlots[eggProgress].textContent = EGG_GLYPH[key];
+        eggSlots[eggProgress].classList.add('on');
+        eggProgress++;
+        if(eggProgress === EGG_CODE.length){
+          eggUnlocked = true;
+          eggTerm.classList.add('solved');   // hides the gamepad (see style.css)
+          eggLinks.hidden = false;
+        }
+      } else {
+        eggProgress = 0;
+        for(var i = 0; i &lt; eggSlots.length; i++){
+          eggSlots[i].textContent = '';
+          eggSlots[i].classList.remove('on');
+        }
+        // if the wrong key was itself a valid start (an Up), count it as press 1
+        if(key === EGG_CODE[0]){
+          eggSlots[0].textContent = EGG_GLYPH[key];
+          eggSlots[0].classList.add('on');
+          eggProgress = 1;
+        }
+        eggTerm.classList.remove('shake');
+        void eggTerm.offsetWidth; // force reflow so the shake animation restarts
+        eggTerm.classList.add('shake');
+      }
+    }
+
+    // on-screen gamepad buttons
+    eggTerm.querySelectorAll('.egg-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){ eggPress(btn.getAttribute('data-key')); });
+    });
+
+    // desktop keyboard — same checker
+    document.addEventListener('keydown', function(e){
+      if(eggTerm.hidden || eggUnlocked) return;
+      var k = e.key;
+      if(k === 'ArrowUp' || k === 'ArrowDown' || k === 'ArrowLeft' || k === 'ArrowRight'){
+        e.preventDefault();
+        eggPress(k);
+      } else if(k === 'b' || k === 'B'){ eggPress('b'); }
+      else if(k === 'a' || k === 'A'){ eggPress('a'); }
+    });
+  }</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Part 5: back-to-top button, and the end of the function</summary><div>
+      <p>Builds the "top" button, shows it after scrolling 600 pixels, and scrolls to the top when clicked. The last line closes the function opened in part 2.</p>
+      <p><strong>JavaScript (<code>theme.js</code>)</strong></p>
+<pre class="copy"><code>  // back-to-top button, injected on every page that loads this script
+  var toTop = document.createElement('button');
+  toTop.className = 'to-top';
+  toTop.type = 'button';
+  toTop.setAttribute('aria-label', 'Back to top');
+  toTop.textContent = '▲ top';
+  document.body.appendChild(toTop);
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  var onScroll = function(){
+    toTop.classList.toggle('show', window.scrollY &gt; 600);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+});</code></pre>
+    </div></details>
+    <details class="deeper"><summary>The whole file in one block</summary><div>
+      <p>Every part above, in order, as one block to copy.</p>
+      <p><strong>JavaScript, whole file (<code>theme.js</code>)</strong></p>
+<pre class="copy"><code>(function(){
+  var saved = localStorage.getItem('theme');
+  if(saved === 'light' || saved === 'dark'){
+    document.documentElement.setAttribute('data-theme', saved);
+  }
+  // Dark-default by design (dark Division-HUD brand). System prefers-color-scheme is
+  // deliberately NOT followed; the toggle switches to light and remembers the choice.
+})();
+
+document.addEventListener('DOMContentLoaded', function(){
+  var btns = document.querySelectorAll('.theme-toggle');
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      var next = current === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    var tip = el.querySelector('.copy-tooltip');
+    if(!tip) return;
+    var original = tip.textContent;
+    el.addEventListener('click', function(){
+      if(!navigator.clipboard){ tip.textContent = el.getAttribute('data-copy'); return; }
+      navigator.clipboard.writeText(el.getAttribute('data-copy')).then(function(){
+        tip.textContent = 'Copied!';
+        tip.classList.add('copied');
+      }).catch(function(){
+        tip.textContent = 'Press Ctrl+C to copy';
+      });
+    });
+    el.addEventListener('mouseleave', function(){
+      setTimeout(function(){
+        tip.textContent = original;
+        tip.classList.remove('copied');
+      }, 200);
+    });
+  });
+
+  // hidden easter egg: click the name 19 times to open an access terminal,
+  // then enter the Konami code (up up down down left right left right B A)
+  // via the on-screen gamepad OR the keyboard. Wrong key shakes and resets.
+  var nameEgg = document.getElementById('name-egg');
+  var eggTerm = document.getElementById('egg-term');
+  if(nameEgg &amp;&amp; eggTerm){
+    var EGG_CODE = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+    var EGG_GLYPH = { ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', b: 'B', a: 'A' };
+    var eggSlots = eggTerm.querySelectorAll('.egg-slot');
+    var eggLinks = document.getElementById('egg-links');
+    var eggProgress = 0;
+    var eggUnlocked = false;
+    var eggClicks = 0;
+
+    nameEgg.addEventListener('click', function(){
+      if(eggUnlocked) return;
+      eggClicks++;
+      if(eggClicks === 19){
+        eggTerm.hidden = false;
+        eggTerm.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    });
+
+    // one checker for a single press, from a button OR the keyboard
+    function eggPress(key){
+      if(eggUnlocked || eggTerm.hidden) return;
+      if(key === EGG_CODE[eggProgress]){
+        eggSlots[eggProgress].textContent = EGG_GLYPH[key];
+        eggSlots[eggProgress].classList.add('on');
+        eggProgress++;
+        if(eggProgress === EGG_CODE.length){
+          eggUnlocked = true;
+          eggTerm.classList.add('solved');   // hides the gamepad (see style.css)
+          eggLinks.hidden = false;
+        }
+      } else {
+        eggProgress = 0;
+        for(var i = 0; i &lt; eggSlots.length; i++){
+          eggSlots[i].textContent = '';
+          eggSlots[i].classList.remove('on');
+        }
+        // if the wrong key was itself a valid start (an Up), count it as press 1
+        if(key === EGG_CODE[0]){
+          eggSlots[0].textContent = EGG_GLYPH[key];
+          eggSlots[0].classList.add('on');
+          eggProgress = 1;
+        }
+        eggTerm.classList.remove('shake');
+        void eggTerm.offsetWidth; // force reflow so the shake animation restarts
+        eggTerm.classList.add('shake');
+      }
+    }
+
+    // on-screen gamepad buttons
+    eggTerm.querySelectorAll('.egg-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){ eggPress(btn.getAttribute('data-key')); });
+    });
+
+    // desktop keyboard — same checker
+    document.addEventListener('keydown', function(e){
+      if(eggTerm.hidden || eggUnlocked) return;
+      var k = e.key;
+      if(k === 'ArrowUp' || k === 'ArrowDown' || k === 'ArrowLeft' || k === 'ArrowRight'){
+        e.preventDefault();
+        eggPress(k);
+      } else if(k === 'b' || k === 'B'){ eggPress('b'); }
+      else if(k === 'a' || k === 'A'){ eggPress('a'); }
+    });
+  }
+
+  // back-to-top button, injected on every page that loads this script
+  var toTop = document.createElement('button');
+  toTop.className = 'to-top';
+  toTop.type = 'button';
+  toTop.setAttribute('aria-label', 'Back to top');
+  toTop.textContent = '▲ top';
+  document.body.appendChild(toTop);
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  var onScroll = function(){
+    toTop.classList.toggle('show', window.scrollY &gt; 600);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+});</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Back-to-top button: CSS</summary><div>
+      <p>The look of the button the script builds. <code>.show</code> is added by the script after scrolling.</p>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>/* ---- back-to-top button (injected by theme.js on every page) ---- */
+.to-top{
+  position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 50;
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-soft); background: var(--bg-2); border: 1px solid var(--edge);
+  padding: 0.5rem 0.8rem; cursor: pointer;
+  opacity: 0; transform: translateY(8px); pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.to-top.show{ opacity: 1; transform: translateY(0); pointer-events: auto; }
+.to-top:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.to-top:active{ background: var(--bg-3); }</code></pre>
+    </div></details>
+  </section>
+
+  <section id="g-a11y">
+    <div class="section-head"><span class="tag">11</span><h2>Accessibility layer</h2></div>
+    <p>The small parts that make the site work for keyboards and screen readers. <a href="09-check-and-ship.html">Chapter 09</a> explains them.</p>
+    <details class="deeper"><summary>Skip link and focus ring</summary><div>
+      <p>The link that appears on first <kbd>Tab</kbd>, and the outline on anything with keyboard focus.</p>
+      <p><strong>HTML (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;a class="skip-link" href="#main"&gt;Skip to main content&lt;/a&gt;</code></pre>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>a{ color: inherit; text-decoration: none; }
+
+a:focus-visible, button:focus-visible{
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* skip-to-content link: off-screen until focused (keyboard/SR users) */
+.skip-link{
+  position: absolute; left: 0.5rem; top: -3rem; z-index: 100;
+  font-family: var(--mono); font-size: 0.8rem;
+  background: var(--accent); color: var(--bg);
+  padding: 0.5rem 0.9rem; text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus{ top: 0.5rem; }</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Reduced motion</summary><div>
+      <p>Switches the main animations off for visitors whose device asks for less motion.</p>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  .entry h3 a.glitch:hover, .entry:has(h3 a:focus-visible) h3 a{ animation: none; }
+  .entry, .entry::before, .entry::after, .entry-head::after{ transition: none; }
+  .entry:has(h3 a:hover), .entry:has(h3 a:focus-visible), .entry:has(h3 a:active){ transform: none; }
+  .entry-status.st-live::before{ animation: none; }
+  .egg-term{ animation: none; }
+  .egg-term.shake{ animation: none; }
+  .stamp:active, .egg-btn:active{ transform: none; }
+  .skip-link{ transition: none; }
+}</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Names and labels in the HTML</summary><div>
+      <p>An <code>aria-label</code> on icon-only buttons, an empty <code>alt</code> on a decorative picture, a named <code>nav</code>, and <code>rel="noopener"</code> on a new-tab link.</p>
+      <p><strong>HTML, theme button (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;button class="theme-toggle" type="button" aria-label="Toggle light/dark theme"&gt;&lt;/button&gt;</code></pre>
+      <p><strong>HTML, copy-email button (<code>index.html</code>, contact details swapped for placeholders: put in your own)</strong></p>
+<pre class="copy"><code>&lt;button class="stamp" type="button" data-copy="you@example.com" aria-label="Copy email address to clipboard"&gt;
+  Email
+  &lt;span class="copy-tooltip"&gt;you@example.com&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+      <p><strong>HTML, decorative picture (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;img src="assets/linkedin.png" alt="" style="height:14px; width:auto;"&gt;</code></pre>
+      <p><strong>HTML, named nav (<code>projects/league-of-bomb.html</code>)</strong></p>
+<pre class="copy"><code>&lt;nav class="topbar" aria-label="Breadcrumb"&gt;</code></pre>
+      <p><strong>HTML, new-tab link (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;a class="stamp" href="assets/Phatcharaporn_Resume.pdf" target="_blank" rel="noopener"&gt;Resume &amp;#8599;&lt;/a&gt;</code></pre>
+      <p><strong>JavaScript, label on the button the script builds (<code>theme.js</code>)</strong></p>
+<pre class="copy"><code>  var toTop = document.createElement('button');
+  toTop.className = 'to-top';
+  toTop.type = 'button';
+  toTop.setAttribute('aria-label', 'Back to top');
+  toTop.textContent = '▲ top';
+  document.body.appendChild(toTop);</code></pre>
+    </div></details>
+  </section>
+
+  <section id="g-egg">
+    <div class="section-head"><span class="tag">12</span><h2>Easter egg</h2></div>
+    <p>The hidden terminal on the home page. <a href="10-rules.html">Chapter 10</a> teaches it step by step; here is just the code, all from the live files.</p>
+    <details class="deeper"><summary>Easter egg: HTML</summary><div>
+      <p>The name needs an <code>id</code>; the terminal sits in the header and starts <code>hidden</code>.</p>
+      <p><strong>HTML, trigger (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;h1 id="name-egg"&gt;Phatcharaporn Phayakaniti&lt;/h1&gt;</code></pre>
+      <p><strong>HTML, terminal (<code>index.html</code>)</strong></p>
+<pre class="copy"><code>&lt;div class="egg-term" id="egg-term" hidden&gt;
+  &lt;p class="egg-label"&gt;Access terminal &amp;middot; enter code&lt;/p&gt;
+  &lt;div class="egg-slots"&gt;
+    &lt;span class="egg-slot"&gt;&lt;/span&gt;&lt;span class="egg-slot"&gt;&lt;/span&gt;&lt;span class="egg-slot"&gt;&lt;/span&gt;&lt;span class="egg-slot"&gt;&lt;/span&gt;&lt;span class="egg-slot"&gt;&lt;/span&gt;&lt;span class="egg-slot"&gt;&lt;/span&gt;&lt;span class="egg-slot"&gt;&lt;/span&gt;&lt;span class="egg-slot"&gt;&lt;/span&gt;&lt;span class="egg-slot"&gt;&lt;/span&gt;&lt;span class="egg-slot"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="egg-pad"&gt;
+    &lt;div class="egg-dpad"&gt;
+      &lt;button class="egg-btn" type="button" data-key="ArrowUp" aria-label="Up"&gt;&amp;uarr;&lt;/button&gt;
+      &lt;button class="egg-btn" type="button" data-key="ArrowLeft" aria-label="Left"&gt;&amp;larr;&lt;/button&gt;
+      &lt;button class="egg-btn" type="button" data-key="ArrowRight" aria-label="Right"&gt;&amp;rarr;&lt;/button&gt;
+      &lt;button class="egg-btn" type="button" data-key="ArrowDown" aria-label="Down"&gt;&amp;darr;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="egg-ab"&gt;
+      &lt;button class="egg-btn egg-b" type="button" data-key="b" aria-label="B"&gt;B&lt;/button&gt;
+      &lt;button class="egg-btn egg-a" type="button" data-key="a" aria-label="A"&gt;A&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="egg-links" id="egg-links" hidden&gt;
+    &lt;p class="egg-label egg-ok"&gt;Access granted&lt;/p&gt;
+    &lt;a class="stamp" href="docs/guide/index.html" target="_blank" rel="noopener"&gt;Caveman guide: build this site &amp;#8599;&lt;/a&gt;
+    &lt;a class="stamp" href="docs/documentation.html" target="_blank" rel="noopener"&gt;Project documentation &amp;#8599;&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Easter egg: CSS</summary><div>
+      <p>Terminal card, slots, gamepad, solved state and the two animations. Includes the <code>.egg-links[hidden]</code> fix.</p>
+      <p><strong>CSS (<code>style.css</code>)</strong></p>
+<pre class="copy"><code>/* ---- hidden easter-egg access panel (revealed by 19 clicks on the name) ---- */
+#name-egg{ cursor: default; -webkit-user-select: none; user-select: none; }
+.egg-term{
+  position: relative;
+  margin: 1.6rem 0 0;
+  max-width: 300px;
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--accent);
+  background: var(--bg-2);
+  padding: 1.15rem;
+  box-shadow: 0 0 0 1px var(--accent-glow), 0 6px 22px var(--shadow);
+  animation: egg-in 0.35s ease;
+}
+.egg-term::before, .egg-term::after{ content: ""; position: absolute; width: 10px; height: 10px; }
+.egg-term::before{ top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.egg-term::after{ bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+.egg-label{ font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.9rem; }
+.egg-label::before{ content: "&gt;&gt; "; color: var(--ink-dim); }
+
+/* the ten code slots */
+.egg-slots{ display: flex; gap: 0.3rem; margin-bottom: 1.1rem; }
+.egg-slot{ flex: 1; aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+           border: 1px solid var(--line); background: var(--bg);
+           font-family: var(--mono); font-size: 0.8rem; color: var(--ink-dim); }
+.egg-slot.on{ color: var(--accent); border-color: var(--accent-dim); }
+
+/* the on-screen gamepad: D-pad left, A/B right */
+.egg-pad{ display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.egg-dpad{ display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 0.25rem; place-items: center; }
+.egg-dpad .egg-btn:nth-child(1){ grid-column: 2; grid-row: 1; }   /* up    */
+.egg-dpad .egg-btn:nth-child(2){ grid-column: 1; grid-row: 2; }   /* left  */
+.egg-dpad .egg-btn:nth-child(3){ grid-column: 3; grid-row: 2; }   /* right */
+.egg-dpad .egg-btn:nth-child(4){ grid-column: 2; grid-row: 3; }   /* down  */
+.egg-ab{ display: flex; gap: 0.5rem; }
+
+.egg-btn{ flex: 0 0 auto; width: 2.4rem; height: 2.4rem; display: flex; align-items: center; justify-content: center;
+          font-family: var(--mono); font-size: 1rem; color: var(--ink);
+          background: var(--bg-2); border: 1px solid var(--edge); cursor: pointer;
+          transition: background 0.1s, transform 0.05s; }
+/* hover: an orange ring as well as the fill. The fill alone was a 1.11:1 change, hard to see */
+.egg-btn:hover{ background: var(--bg-hover); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.egg-btn:active{ transform: scale(0.92); }
+.egg-b{ border-radius: 50%; border-color: var(--cyan); color: var(--cyan); }
+.egg-a{ border-radius: 50%; border-color: var(--accent-dim); color: var(--accent); }
+
+/* once solved, collapse the terminal to just the "access granted" message + links */
+.egg-term.solved &gt; .egg-label,
+.egg-term.solved .egg-slots,
+.egg-term.solved .egg-pad{ display: none; }
+.egg-links{ display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
+.egg-term.solved .egg-links{ margin-top: 0; }   /* no gap now that it's the only thing left */
+.egg-links[hidden]{ display: none; }  /* author display:flex would otherwise beat the [hidden] attribute */
+.egg-ok{ color: var(--cyan); margin: 0 0 0.2rem; }
+
+@keyframes egg-in{ from{ opacity: 0; transform: translateY(-6px); } to{ opacity: 1; transform: none; } }
+@keyframes egg-shake{ 10%, 90%{ transform: translateX(-1px); } 20%, 80%{ transform: translateX(2px); }
+                      30%, 50%, 70%{ transform: translateX(-4px); } 40%, 60%{ transform: translateX(4px); } }
+.egg-term.shake{ animation: egg-shake 0.4s; }</code></pre>
+    </div></details>
+    <details class="deeper"><summary>Easter egg: JavaScript</summary><div>
+      <p>The same part 4 as in the theme.js group: click counter, one checker, buttons and keyboard.</p>
+      <p><strong>JavaScript (<code>theme.js</code>)</strong></p>
+<pre class="copy"><code>  // hidden easter egg: click the name 19 times to open an access terminal,
+  // then enter the Konami code (up up down down left right left right B A)
+  // via the on-screen gamepad OR the keyboard. Wrong key shakes and resets.
+  var nameEgg = document.getElementById('name-egg');
+  var eggTerm = document.getElementById('egg-term');
+  if(nameEgg &amp;&amp; eggTerm){
+    var EGG_CODE = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+    var EGG_GLYPH = { ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', b: 'B', a: 'A' };
+    var eggSlots = eggTerm.querySelectorAll('.egg-slot');
+    var eggLinks = document.getElementById('egg-links');
+    var eggProgress = 0;
+    var eggUnlocked = false;
+    var eggClicks = 0;
+
+    nameEgg.addEventListener('click', function(){
+      if(eggUnlocked) return;
+      eggClicks++;
+      if(eggClicks === 19){
+        eggTerm.hidden = false;
+        eggTerm.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    });
+
+    // one checker for a single press, from a button OR the keyboard
+    function eggPress(key){
+      if(eggUnlocked || eggTerm.hidden) return;
+      if(key === EGG_CODE[eggProgress]){
+        eggSlots[eggProgress].textContent = EGG_GLYPH[key];
+        eggSlots[eggProgress].classList.add('on');
+        eggProgress++;
+        if(eggProgress === EGG_CODE.length){
+          eggUnlocked = true;
+          eggTerm.classList.add('solved');   // hides the gamepad (see style.css)
+          eggLinks.hidden = false;
+        }
+      } else {
+        eggProgress = 0;
+        for(var i = 0; i &lt; eggSlots.length; i++){
+          eggSlots[i].textContent = '';
+          eggSlots[i].classList.remove('on');
+        }
+        // if the wrong key was itself a valid start (an Up), count it as press 1
+        if(key === EGG_CODE[0]){
+          eggSlots[0].textContent = EGG_GLYPH[key];
+          eggSlots[0].classList.add('on');
+          eggProgress = 1;
+        }
+        eggTerm.classList.remove('shake');
+        void eggTerm.offsetWidth; // force reflow so the shake animation restarts
+        eggTerm.classList.add('shake');
+      }
+    }
+
+    // on-screen gamepad buttons
+    eggTerm.querySelectorAll('.egg-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){ eggPress(btn.getAttribute('data-key')); });
+    });
+
+    // desktop keyboard — same checker
+    document.addEventListener('keydown', function(e){
+      if(eggTerm.hidden || eggUnlocked) return;
+      var k = e.key;
+      if(k === 'ArrowUp' || k === 'ArrowDown' || k === 'ArrowLeft' || k === 'ArrowRight'){
+        e.preventDefault();
+        eggPress(k);
+      } else if(k === 'b' || k === 'B'){ eggPress('b'); }
+      else if(k === 'a' || k === 'A'){ eggPress('a'); }
+    });
+  }</code></pre>
+    </div></details>
+  </section>
+
+  <section id="s13">
+    <div class="section-head"><span class="tag">13</span><h2>Check yourself</h2></div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 1 of 1</p>
+      <p class="q">You need the code for the small cyan tags on a work card. Which group do you open?</p>
+      <div class="opts"><button type="button">Colours and base</button><button type="button" data-ok>Work cards</button><button type="button">theme.js, the whole file</button></div>
+      <p class="why" hidden>The tags are <code>.stack-chips</code>, part of the work card. Its fold holds the HTML and all the card's CSS.</p>
+    </div>
+  </section>
+
+  <div class="remember"><ol>
+    <li>Everything on this page is real code from the live site (contact details swapped for placeholders). Copy a fold, then change the words.</li>
+    <li>Colours come from tokens; look and behaviour live in <code>style.css</code> and <code>theme.js</code>.</li>
+    <li>Changed a file? Bump <code>?v=</code> on every page that loads it.</li>
+  </ol></div>
+
+  <nav class="pager" aria-label="Previous and next page">
+    <a class="prev" href="10-rules.html"><span>&larr; back</span>10 The rules that keep it good</a>
+    <a class="next" href="index.html"><span>next &rarr;</span>Back to the map</a>
+  </nav>
+  </main>
+  </div>
+
+  <footer><span>Portfolio caveman guide &middot; checked 2026-11-29</span><a href="index.html">back to map</a></footer>
+</div>
+</body>
+</html>

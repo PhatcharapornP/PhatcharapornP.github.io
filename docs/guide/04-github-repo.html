@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>04 The GitHub "magic repo" — Portfolio caveman guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=20261129a">
+<link rel="stylesheet" href="guide.css?v=1">
+<script src="../../theme.js?v=20260710a"></script>
+<script src="guide.js?v=1"></script>
+</head>
+<body data-page="04-github-repo">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="wrap">
+  <nav class="topbar" aria-label="Breadcrumb">
+    <a href="index.html">&larr; map</a>
+    <span class="topbar-right"><span class="crumb-current">learn / 04 github repo</span><span class="page-prog"></span><button class="theme-toggle" type="button" aria-label="Toggle light or dark theme"></button></span>
+  </nav>
+
+  <div id="guide-payload">
+  <header>
+    <p class="eyebrow">Learn &middot; 04 of 10 &middot; about 8 min</p>
+    <h1>The GitHub "magic repo"</h1>
+    <p class="lede">Give one project folder a special name and GitHub turns it into your website, for free.</p>
+  </header>
+
+  <div class="tldr"><ul>
+    <li><strong>A repository (repo) is a project folder GitHub keeps online.</strong> Name it exactly <code>USERNAME.github.io</code> and GitHub Pages publishes it at <code>https://USERNAME.github.io/</code>.</li>
+    <li><strong>You edit on your computer.</strong> GitHub Desktop sends your changes up with two buttons: commit, then push.</li>
+    <li><strong>Make the repo today.</strong> <a href="05-starter-files.html">Chapter 05</a> puts the first files in it.</li>
+  </ul></div>
+
+  <main id="main">
+  <section id="s01">
+    <div class="section-head"><span class="tag">01</span><h2>The trick</h2></div>
+    <p>A <strong>repository</strong> (<strong>repo</strong> for short) is a project folder that GitHub stores online for you, and remembers every past version of. <strong>GitHub Pages</strong> is GitHub's free service that shows the files in a repo as a real website.</p>
+    <p>For your own personal site there is one special rule: the repo must be named <code>USERNAME.github.io</code>, where USERNAME is your GitHub username. Then your site appears at <code>https://USERNAME.github.io/</code>. No server to rent, no hosting bill.</p>
+    <div class="good"><p><strong>The name is the switch.</strong> GitHub's docs say a personal site must live in a repository named <code>&lt;user&gt;.github.io</code>, and that if your name has capital letters you must write them in lowercase. They also say its default address is <code>https://&lt;owner&gt;.github.io</code>, where owner is your account name.</p>
+      <span class="src">Source: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">GitHub Docs, Creating a GitHub Pages site</a> and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">What is GitHub Pages?</a></span></div>
+  </section>
+
+  <section id="s02">
+    <div class="section-head"><span class="tag">02</span><h2>Six words, in plain speech</h2></div>
+    <ul class="hud-list">
+      <li><strong>Repository (repo)</strong>: a project folder GitHub keeps online, with its full history.</li>
+      <li><strong>Clone</strong>: make a copy of an online repo on your own computer, linked to the original. You clone once.</li>
+      <li><strong>Commit</strong>: a saved snapshot of your files, with a short note saying what changed ("add home page"). It is like a save point in a game. It happens on your computer only.</li>
+      <li><strong>Push</strong>: upload your new commits to GitHub, so the online copy matches yours.</li>
+      <li><strong>GitHub Pages</strong>: the free service that publishes a repo's files as a website.</li>
+      <li><strong>Public</strong>: anyone on the internet can see the repo's files. Private means only you and people you invite.</li>
+    </ul>
+    <div class="note"><p>Commit and push are two steps on purpose. Commit often, in small saves. Push when you want the world to see it.</p></div>
+  </section>
+
+  <section id="s03">
+    <div class="section-head"><span class="tag">03</span><h2>How a change reaches the web</h2></div>
+    <figure class="diagram"><div class="scroll">
+      <svg viewBox="0 0 560 260" role="img" aria-labelledby="flow-t flow-d">
+        <title id="flow-t">From your folder to your web address</title>
+        <desc id="flow-d">Row one, left to right: your folder on your computer, then an arrow labelled commit to GitHub Desktop, then an arrow labelled push to the repo on github.com. From the repo an arrow goes down to GitHub Pages. From GitHub Pages an arrow goes left to your web address, https colon slash slash USERNAME dot github dot io.</desc>
+        <rect x="6" y="20" width="130" height="70" class="d-box"/>
+        <text x="71" y="52" text-anchor="middle" class="d-t">your folder</text>
+        <text x="71" y="72" text-anchor="middle" class="d-s">on your PC</text>
+        <rect x="205" y="20" width="150" height="70" class="d-box-hot"/>
+        <text x="280" y="52" text-anchor="middle" class="d-h">GitHub Desktop</text>
+        <text x="280" y="72" text-anchor="middle" class="d-s">app on your PC</text>
+        <rect x="424" y="20" width="130" height="70" class="d-box-cool"/>
+        <text x="489" y="52" text-anchor="middle" class="d-t">repo</text>
+        <text x="489" y="72" text-anchor="middle" class="d-s">on github.com</text>
+        <line x1="136" y1="55" x2="196" y2="55" class="d-line"/><polygon points="195,50 195,60 205,55" class="d-arrow"/>
+        <line x1="355" y1="55" x2="415" y2="55" class="d-line"/><polygon points="414,50 414,60 424,55" class="d-arrow"/>
+        <text x="171" y="44" text-anchor="middle" class="d-lbl">commit</text>
+        <text x="380" y="44" text-anchor="middle" class="d-lbl">push</text>
+        <line x1="489" y1="90" x2="489" y2="161" class="d-line"/><polygon points="484,160 494,160 489,170" class="d-arrow"/>
+        <text x="480" y="132" text-anchor="end" class="d-lbl">builds + serves</text>
+        <rect x="424" y="172" width="130" height="70" class="d-box-hot"/>
+        <text x="489" y="204" text-anchor="middle" class="d-h">GitHub Pages</text>
+        <text x="489" y="224" text-anchor="middle" class="d-s">free web hosting</text>
+        <line x1="424" y1="207" x2="354" y2="207" class="d-line"/><polygon points="355,202 355,212 345,207" class="d-arrow"/>
+        <rect x="6" y="172" width="339" height="70" class="d-box-cool"/>
+        <text x="175" y="204" text-anchor="middle" class="d-t">https://USERNAME.github.io/</text>
+        <text x="175" y="224" text-anchor="middle" class="d-s">your web address, visible to everyone</text>
+      </svg></div>
+      <figcaption>You work in the top-left box. Visitors arrive at the bottom-left box.</figcaption>
+    </figure>
+    <p>How long does the last step take? GitHub says it can take up to 10 minutes for changes to publish after you push. If your changes still are not there after an hour, GitHub points you to its page on build errors.</p>
+    <div class="good"><p><strong>Be patient for ten minutes before you worry.</strong> Pushing and seeing it live are not instant. Refresh after a few minutes.</p>
+      <span class="src">Source: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">GitHub Docs, Creating a GitHub Pages site</a></span></div>
+  </section>
+
+  <section id="s04">
+    <div class="section-head"><span class="tag">04</span><h2>Make the repo today</h2></div>
+    <ol class="quest" id="make-repo">
+      <li><strong>Sign in to <a href="https://github.com/login" target="_blank" rel="noopener">github.com</a></strong> with the account from <a href="02-tools.html">chapter 02</a>. Your username there decides the repo's name.</li>
+      <li><strong>Create a new repository.</strong> Open <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>, or use the plus menu at the top right of any GitHub page, then <em>New repository</em>.</li>
+      <li data-local><strong>Name it exactly <code>USERNAME.github.io</code></strong>, with your own username in place of USERNAME, all lowercase. Check the spelling twice: a wrong name means no website.</li>
+      <li data-local><strong>Set visibility to Public.</strong> Turn <em>Add a README file</em> on, then click <em>Create repository</em>. (A README is a small text file that describes the repo. It also makes the repo non-empty, which makes cloning easier.)</li>
+      <li><strong>Clone it with GitHub Desktop.</strong> On your new repo's page (you are on it after the last step), click <strong>Code</strong>, then <strong>Open with GitHub Desktop</strong>. In GitHub Desktop, choose where on your computer the folder should go, then click <strong>Clone</strong> (<a href="https://docs.github.com/en/desktop/adding-and-cloning-repositories/cloning-a-repository-from-github-to-github-desktop" target="_blank" rel="noopener">GitHub's own steps</a>). You now have a folder connected to the online repo.</li>
+      <li data-local><strong>Open that folder in your code editor.</strong> In VS Code: <em>File</em>, <em>Open Folder</em>. In Rider: <em>File</em>, <em>Open</em>, then select the folder. A plain folder works fine as a project.</li>
+    </ol>
+    <div class="warn"><p><strong>On the free plan the repo must be public, and your site is public either way.</strong> GitHub Pages is available in public repositories on the free plan. And GitHub warns that Pages sites are publicly visible on the internet, even if the repo is private (on plans that allow that). So never put anything private in this folder: no passwords, no keys, nothing you would not show an employer.</p>
+      <p>Source: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">GitHub Docs, What is GitHub Pages?</a> and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener">Configuring a publishing source</a>.</p></div>
+  </section>
+
+  <section id="s05">
+    <div class="section-head"><span class="tag">05</span><h2>The underscore trap</h2></div>
+    <div class="warn"><p><strong>Do not start a folder or file name with an underscore.</strong> By default, GitHub Pages runs your files through a tool called Jekyll (a program that turns files into a website). Jekyll skips any file or folder whose name starts with <code>_</code>, <code>.</code> or <code>#</code>. So a folder named <code>_images</code> would silently never appear on your site, and pictures inside it would be broken links.</p>
+      <p>The fix: name folders without a leading underscore (<code>assets</code>, not <code>_assets</code>). If you really need one, add an empty file named <code>.nojekyll</code> to the root of the repo. That turns Jekyll off.</p>
+      <p>Source: <a href="https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll" target="_blank" rel="noopener">GitHub Docs, About GitHub Pages and Jekyll</a> (the skipped names) and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">Creating a GitHub Pages site</a> (Jekyll by default when publishing from a branch, and the empty <code>.nojekyll</code> file).</p></div>
+    <div class="real"><p>Checked 2026-11-29 by listing the repo's root folder: the live portfolio has <strong>no</strong> <code>.nojekyll</code> file, and none of its pages, picture folders or code files start with an underscore. Its folders are plain <code>assets</code>, <code>projects</code> and <code>docs</code>. It just obeys the rule, so it never needed the switch.</p></div>
+  </section>
+
+  <section id="s06">
+    <div class="section-head"><span class="tag">06</span><h2>After chapter 05: put it online</h2></div>
+    <p>Come back to this part once you have made your starter files in <a href="05-starter-files.html">chapter 05</a>. They sit in the cloned folder, so GitHub Desktop sees them as changes.</p>
+    <ol class="quest" id="go-live">
+      <li data-local><strong>Open GitHub Desktop.</strong> It lists your new or changed files on the left.</li>
+      <li><strong>Commit them.</strong> In the small box at the bottom left, write a short note such as <em>Add starter files</em>, then click the commit button (it says <em>Commit to main</em>: a branch is one line of saves, and yours is called main). That is the snapshot.</li>
+      <li><strong>Push them.</strong> Click <em>Push origin</em> at the top. That uploads your commit to GitHub. ("Origin" is just the app's word for the online copy.)</li>
+      <li><strong>Wait, then visit.</strong> Give it up to about 10 minutes, then open <code>https://USERNAME.github.io/</code> in your browser. Your own plain page should appear. Nothing there after an hour? Read <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">GitHub's "Creating a GitHub Pages site"</a>.</li>
+    </ol>
+  </section>
+
+  <section id="s07">
+    <div class="section-head"><span class="tag">07</span><h2>Check yourself</h2></div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 1 of 3</p>
+      <p class="q">Your GitHub username is <code>sam-codes</code>. What must the repo be named?</p>
+      <div class="opts"><button type="button">my-website</button><button type="button" data-ok>sam-codes.github.io</button><button type="button">github.io/sam-codes</button></div>
+      <p class="why" hidden>A personal site lives in a repo named after your username plus <code>.github.io</code>. Any other name makes a different kind of site at a different address.</p>
+    </div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 2 of 3</p>
+      <p class="q">What does <strong>push</strong> do?</p>
+      <div class="opts"><button type="button">Saves a snapshot on your computer</button><button type="button" data-ok>Uploads your commits to GitHub</button><button type="button">Deletes the repo</button></div>
+      <p class="why" hidden>Commit saves a snapshot on your computer. Push sends those snapshots up to GitHub.</p>
+    </div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 3 of 3</p>
+      <p class="q">You put your pictures in a folder called <code>_images</code> and they never show on the live site. Why?</p>
+      <div class="opts"><button type="button">Pictures need a .nojekyll file inside them</button><button type="button" data-ok>Jekyll skips folders whose names start with an underscore</button><button type="button">GitHub Pages cannot show pictures</button></div>
+      <p class="why" hidden>By default GitHub Pages builds with Jekyll, which skips names that start with an underscore. Rename the folder, or add an empty <code>.nojekyll</code> file to the repo root.</p>
+    </div>
+  </section>
+
+  <section id="s08">
+    <div class="section-head"><span class="tag">08</span><h2>Homework (pick one)</h2></div>
+    <p>Optional. Pick <strong>one</strong>, give it some time, then come back. Doing beats reading.</p>
+    <div class="homework">
+      <a class="hw" href="https://github.com/skills/introduction-to-github" target="_blank" rel="noopener">
+        <span class="kind">interactive</span>
+        <span class="site">GitHub Skills</span>
+        <span class="nm">Introduction to GitHub</span>
+        <span class="ds">A guided exercise to get started using GitHub. Its page says: "less than an hour".</span>
+        <span class="facts">free</span>
+      </a>
+      <a class="hw" href="https://github.com/skills/github-pages" target="_blank" rel="noopener">
+        <span class="kind">interactive</span>
+        <span class="site">GitHub Skills</span>
+        <span class="nm">GitHub Pages</span>
+        <span class="ds">A guided exercise to create a site or blog from your GitHub repositories with GitHub Pages.</span>
+        <span class="facts">free</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="remember"><ol>
+    <li>Repo named exactly <code>USERNAME.github.io</code>, public, becomes <code>https://USERNAME.github.io/</code>.</li>
+    <li>Commit = save a snapshot on your PC. Push = upload it. Then wait up to about 10 minutes.</li>
+    <li>Never start a folder name with an underscore, or Jekyll will skip it.</li>
+  </ol></div>
+
+  <nav class="pager" aria-label="Previous and next page">
+    <a class="prev" href="03-html-and-css.html"><span>&larr; back</span>03 HTML &amp; CSS in 5 minutes</a>
+    <a class="next" href="05-starter-files.html"><span>next &rarr;</span>05 The three starter files</a>
+  </nav>
+  </main>
+  </div>
+
+  <footer><span>Portfolio caveman guide &middot; checked 2026-11-29</span><a href="index.html">back to map</a></footer>
+</div>
+</body>
+</html>

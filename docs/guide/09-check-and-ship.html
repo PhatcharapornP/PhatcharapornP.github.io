@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>09 Check it, then ship it — Portfolio caveman guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=20261129a">
+<link rel="stylesheet" href="guide.css?v=1">
+<script src="../../theme.js?v=20260710a"></script>
+<script src="guide.js?v=1"></script>
+</head>
+<body data-page="09-check-and-ship">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="wrap">
+  <nav class="topbar" aria-label="Breadcrumb">
+    <a href="index.html">&larr; map</a>
+    <span class="topbar-right"><span class="crumb-current">learn / 09 check and ship</span><span class="page-prog"></span><button class="theme-toggle" type="button" aria-label="Toggle light or dark theme"></button></span>
+  </nav>
+
+  <div id="guide-payload">
+  <header>
+    <p class="eyebrow">Learn &middot; 09 of 10 &middot; about 10 min</p>
+    <h1>Check it, then ship it</h1>
+    <p class="lede">Your site works on your screen. Now try it the ways other people will, then put it online.</p>
+  </header>
+
+  <div class="tldr"><ul>
+    <li><strong>Try it like a visitor:</strong> with the keyboard only, in a narrow window, in both light and dark, with motion turned down, and with the text colours measured.</li>
+    <li><strong>Small text needs a contrast ratio of at least 4.5 to 1.</strong> A contrast ratio is a number for how well text stands out from the colour behind it.</li>
+    <li><strong>Click everything.</strong> Anything that looks clickable must work, anything that works must look clickable, and every hover must show.</li>
+    <li><strong>Check, fix, check again:</strong> after any fix, check every page again, and measure every state (hover, pressed), not just the resting one.</li>
+    <li><strong>To ship:</strong> commit and push, bump the <code>?v=</code> number on every page that loads a changed file, wait up to about 10 minutes, then do a hard refresh (a reload that skips your browser's saved copy).</li>
+  </ul></div>
+
+  <main id="main">
+  <section id="s01">
+    <div class="section-head"><span class="tag">01</span><h2>The visitor checklist</h2></div>
+    <p>Every row is a way a real visitor uses your site that you do not. The rest of this chapter explains each one.</p>
+    <div class="table-wrap"><table class="hud">
+      <thead><tr><th>Check</th><th>How</th><th>Good looks like</th></tr></thead>
+      <tbody>
+        <tr><td>Keyboard only</td><td>Press <kbd>Tab</kbd> again and again, without the mouse.</td><td>The skip link shows first. Every link and button shows a clear outline when you land on it.</td></tr>
+        <tr><td>Phone width</td><td>Make the browser window narrow.</td><td>No sideways scrolling. Cards stack.</td></tr>
+        <tr><td>Both themes</td><td>Press the light/dark button.</td><td>Everything stays readable, including hover colours.</td></tr>
+        <tr><td>Reduced motion</td><td>Turn on your computer's reduce-motion setting, reload.</td><td>The flicker and pulse stop.</td></tr>
+        <tr><td>Alt text</td><td>Look at every <code>&lt;img&gt;</code>.</td><td>Each one says what it shows, or is empty on purpose.</td></tr>
+        <tr><td>Button names</td><td>Look at every button with no words on it.</td><td>Each has an <code>aria-label</code>: a hidden name that a screen reader (a program that reads pages aloud) says out loud.</td></tr>
+        <tr><td>Landmarks</td><td>Look at the page's skeleton. Landmarks are named regions a screen reader can jump between.</td><td><code>header</code>, one <code>main</code>, <code>footer</code>.</td></tr>
+        <tr><td>New-tab links</td><td>Look at every <code>target="_blank"</code>.</td><td>Each has <code>rel="noopener"</code>, which stops the new tab from reaching back into your page.</td></tr>
+        <tr><td>Contrast</td><td>Measure your small text.</td><td>At least 4.5 to 1, in both themes.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="s02">
+    <div class="section-head"><span class="tag">02</span><h2>Keyboard, phone, both themes</h2></div>
+    <p>Some visitors never touch a mouse: they move through the page with <kbd>Tab</kbd>, which jumps to the next link or button. This is called <em>keyboard focus</em>. The thing that has focus must be visible, or those visitors are lost. <a href="06-division-look.html">Chapter 06</a> pasted the two rules that do this:</p>
+    <ul class="hud-list">
+      <li><strong>The skip link</strong> (<code>.skip-link</code>). The first <kbd>Tab</kbd> lands on it and it slides into view. Pressing <kbd>Enter</kbd> jumps past the header to the main content, so a keyboard visitor does not tab through every top link on every page.</li>
+      <li><strong>The focus ring</strong> (<code>a:focus-visible, button:focus-visible</code>). A thin orange outline around whatever has focus. <code>:focus-visible</code> shows it for keyboard users and not for mouse clicks.</li>
+    </ul>
+    <div class="warn"><p><strong>Never remove the outline</strong> with <code>outline: none</code> unless you replace it with something just as visible. A keyboard visitor then cannot see where they are.</p></div>
+    <p><strong>Phone width.</strong> Most visitors arrive on a phone. You do not need a phone: make the browser window narrow and watch. Nothing should scroll sideways, and the cards should stack. The real site's phone rules switch on at 560 pixels wide (cards, grids, the top bar) and 620 (the About grid). <a href="05-starter-files.html">Chapter 05</a>'s <code>viewport</code> line in the head is what makes a real phone use its true width.</p>
+    <p><strong>Both themes.</strong> Press the switch and look at everything again. A hover colour that works on dark can read badly on light.</p>
+  </section>
+
+  <section id="s03">
+    <div class="section-head"><span class="tag">03</span><h2>Reduced motion</h2></div>
+    <p>Moving things (a flicker, a pulsing dot, a smooth scroll) can make some people ill. Their device has a "reduce motion" setting, and your CSS can ask for it. Paste this at the end of <code>style.css</code>. It is the real site's block:</p>
+<pre class="copy"><code>@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  .entry h3 a.glitch:hover, .entry:has(h3 a:focus-visible) h3 a{ animation: none; }
+  .entry, .entry::before, .entry::after, .entry-head::after{ transition: none; }
+  .entry:has(h3 a:hover), .entry:has(h3 a:focus-visible), .entry:has(h3 a:active){ transform: none; }
+  .entry-status.st-live::before{ animation: none; }
+  .egg-term{ animation: none; }
+  .egg-term.shake{ animation: none; }
+  .stamp:active, .egg-btn:active{ transform: none; }
+  .skip-link{ transition: none; }
+}</code></pre>
+    <p><button type="button" class="mini" data-reveal-all="rm-lines">open all</button></p>
+    <div class="reveals" id="rm-lines">
+      <details class="reveal"><summary><code>@media (prefers-reduced-motion: reduce){ &hellip; }</code></summary><p>A media query (rules that apply only in one situation). This one applies when the visitor's device is set to reduce motion. Everything inside switches the moving parts off, only for those visitors.</p></details>
+      <details class="reveal"><summary><code>html{ scroll-behavior: auto; }</code></summary><p><a href="06-division-look.html">Chapter 06</a> does not set smooth scrolling, but the real file has it on <code>html</code>. <code>auto</code> turns it back to an instant jump.</p></details>
+      <details class="reveal"><summary><code>.entry h3 a.glitch:hover{ animation: none; }</code></summary><p>No title flicker on hover.</p></details>
+      <details class="reveal"><summary><code>.entry-status.st-live::before{ animation: none; }</code></summary><p>The pulsing dot holds still.</p></details>
+      <details class="reveal"><summary><code>.egg-term{ animation: none; }</code> and <code>.egg-term.shake</code></summary><p>The hidden terminal (<a href="10-rules.html">chapter 10</a>) neither slides in nor shakes.</p></details>
+      <details class="reveal"><summary><code>.stamp:active, .egg-btn:active{ transform: none; }</code></summary><p>Buttons do not shrink while pressed.</p></details>
+      <details class="reveal"><summary><code>.skip-link{ transition: none; }</code></summary><p>The skip link appears at once instead of sliding down.</p></details>
+    </div>
+    <div class="note"><p>Everyone else still gets the flicker and the pulse. The block only takes them away from visitors who asked.</p>
+      <span class="src">Source: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion" target="_blank" rel="noopener">MDN, prefers-reduced-motion</a> says <code>reduce</code> "indicates that a user has enabled the setting on their device for reduced motion", and lists where that setting is on different systems.</span></div>
+    <div class="real"><p>Checked in the live files on 2026-11-29: this block is in the real <code>style.css</code> as pasted above, and it is not everything that moves. It does not cover the back-to-top button's fade, the colour fades on card hover, or the two smooth scrolls that <code>theme.js</code> starts itself with <code>behavior: 'smooth'</code>. Add those if you want a stricter version.</p></div>
+  </section>
+
+  <section id="s04">
+    <div class="section-head"><span class="tag">04</span><h2>Names for people who cannot see the screen</h2></div>
+    <p>A <em>screen reader</em> is a program that reads a page aloud for blind visitors. It only knows what the HTML tells it. Five small habits, each one taken from the real site's files:</p>
+    <p><button type="button" class="mini" data-reveal-all="a11y-lines">open all</button></p>
+    <div class="reveals" id="a11y-lines">
+      <details class="reveal"><summary><code>&lt;button class="theme-toggle" type="button" aria-label="Toggle light/dark theme"&gt;&lt;/button&gt;</code></summary><p>A button with no words on it has no name for a screen reader. <code>aria-label</code> gives it one. ARIA is a set of extra labels built for this job. Any button that shows only an icon needs one. Real examples on the site: the theme button, the copy-email button and the back-to-top button.</p></details>
+      <details class="reveal"><summary><code>&lt;img src="assets/linkedin.png" alt="" style="height:14px; width:auto;"&gt;</code></summary><p>Alt text for every picture (<a href="08-media.html">chapter 08</a>). An empty <code>alt=""</code> is right only when the picture is pure decoration and the words next to it already say the same thing. Here the word "LinkedIn" follows.</p></details>
+      <details class="reveal"><summary><code>&lt;header&gt;</code> &middot; <code>&lt;main id="main"&gt;</code> &middot; <code>&lt;footer&gt;</code></summary><p><em>Landmarks</em>: named regions a screen reader can jump between. Use the real tags, not plain boxes. There is exactly one <code>main</code> per page.</p></details>
+      <details class="reveal"><summary><code>&lt;nav class="topbar" aria-label="Breadcrumb"&gt;</code></summary><p>A <code>nav</code> is a group of navigation links. When a page has more than one kind of navigation, a name helps tell them apart. Every project page's top bar has this one.</p></details>
+      <details class="reveal"><summary><code>&lt;a &hellip; href="assets/Phatcharaporn_Resume.pdf" target="_blank" rel="noopener"&gt;</code></summary><p><code>target="_blank"</code> opens a link in a new tab. <code>rel="noopener"</code> goes with it, so the new page cannot reach back into yours through <code>window.opener</code> (a handle a page has on the page that opened it).</p></details>
+    </div>
+    <div class="note"><p>MDN adds one detail: browsers treat <code>target="_blank"</code> as <code>noopener</code> already. Writing both is still the habit on the real site, and it does no harm.</p>
+      <span class="src">Source: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/noopener" target="_blank" rel="noopener">MDN, rel="noopener"</a> says <code>noopener</code> keeps the new context from getting "access to the document that opened it".</span></div>
+    <div class="real"><p>Checked in the live repo on 2026-11-29: every <code>target="_blank"</code> link on <code>index.html</code> and on all 12 project pages also has <code>rel="noopener"</code>. All 12 project pages have the breadcrumb nav with its name, and the home page and every project page each have one <code>header</code>, one <code>main</code> and one <code>footer</code>.</p></div>
+  </section>
+
+  <section id="s05">
+    <div class="section-head"><span class="tag">05</span><h2>Colour contrast</h2></div>
+    <p><strong>Contrast ratio</strong> is a number for how well text stands out from the colour behind it. The scale starts at 1 to 1 (the same colour: invisible) and tops out at 21 to 1 (pure black on pure white). Dim grey text on a dark card is the classic way to fail.</p>
+    <ul class="hud-list">
+      <li><strong>Regular-size text needs at least 4.5 to 1.</strong></li>
+      <li><strong>Large text</strong> (about 24 pixels, or 18.5 pixels in bold) <strong>and essential icons need at least 3 to 1.</strong></li>
+    </ul>
+    <p>The 4.5 line comes from <strong>WCAG</strong>, the Web Content Accessibility Guidelines: the accessibility rulebook for the web. WCAG has three levels, A, AA and AAA, and 4.5 to 1 for regular text is what level <strong>AA</strong> asks for.</p>
+    <div class="good"><p><strong>Measure small text. Do not trust your eyes.</strong> Colours that look fine to you can fall under the line for someone with weaker eyesight or a dimmer screen. There are tools that do the sum: you give a text colour and a background colour and read the ratio.</p>
+      <span class="src">Source: <a href="https://web.dev/learn/accessibility/color-contrast" target="_blank" rel="noopener">web.dev, Color and contrast</a> says regular-sized text "must have a color contrast ratio of 4.5:1", large text and essential icons 3:1, and that the ratio "can range from 1 to 21".</span></div>
+    <p>A tool you can use right now: <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener">WebAIM's Contrast Checker</a>. You enter a foreground and a background colour (hex values like the ones in <a href="06-division-look.html">chapter 06</a>), and it shows the contrast ratio and whether it meets WCAG AA. The tool's own page says "WCAG 2.0 level AA requires a contrast ratio of at least 4.5:1 for normal text".</p>
+    <div class="real"><p>Both themes need a check, because the same name holds a different colour in each. This guide measured its own pages that way and had to fix several light-theme labels. One example, calculated with the formula from <a href="https://web.dev/learn/accessibility/color-contrast" target="_blank" rel="noopener">the web.dev page</a>: the light theme's orange was <code>#C85A1E</code>, and on white it comes out at about 4.25 to 1, just under the 4.5 line. So for small text this guide uses a darker orange of the same hue, and on 2026-11-29 the live site darkened its own light orange to <code>#A24714</code>.</p></div>
+    <div class="note"><p>The real site's dimmest text colour, <code>--ink-dim</code>, was brightened for exactly this reason. Its comment in <code>style.css</code> says it was 2.95 to 1 on cards and failed 4.5.</p></div>
+  </section>
+
+  <section id="s06">
+    <div class="section-head"><span class="tag">06</span><h2>Click everything</h2></div>
+    <p>A visitor in a hurry gives your site one try. One thing that looks like a button but does nothing, or one <span data-nolink>"see above"</span> with nowhere to click, and they are gone. So every clickable thing passes five tests:</p>
+    <ul class="hud-list">
+      <li><strong>It looks clickable before you touch it.</strong> Phones have no mouse, so nothing can give it away on hover. Links in a sentence keep their underline; buttons get an outline you can clearly see.</li>
+      <li><strong>It changes when the mouse is over it</strong> (that is called <em>hover</em>). Not by colour alone: some visitors cannot tell colours apart, so change something else too, such as a thicker edge or a thicker underline.</li>
+      <li><strong>It shows a ring when you reach it with <kbd>Tab</kbd></strong>: the focus ring from <a href="#s02">section 02</a>.</li>
+      <li><strong>It is big enough for a thumb:</strong> at least 24 by 24 pixels.</li>
+      <li><strong>It does what it says, and its label still tells the truth afterwards.</strong> A button that says "open all" when everything is already open is lying.</li>
+    </ul>
+    <p>And the other way round: <strong>if it does nothing, it must not look clickable.</strong> No underlined orange words that are not links, no card-shaped boxes that go nowhere. Every pointer to somewhere else, like <span data-nolink>"see chapter 06"</span> or <span data-nolink>"the link above"</span>, should itself be a link.</p>
+    <div class="warn"><p><strong>A hover colour can be the same colour the box already has.</strong> Then nothing changes and the button looks dead. Two token names (the colour nicknames from <a href="06-division-look.html">chapter 06</a>) can hold the same value without you noticing. Compare the hex values, then hover it yourself.</p></div>
+    <div class="real"><p>Found in the live <code>style.css</code> on 2026-11-29: in the dark theme, <code>--bg-hover</code> and <code>--bg-3</code> were both <code>#1C212A</code>. The work cards still showed their hover, because it also changes the border and adds a glow. The hidden terminal's pad buttons (<a href="10-rules.html">chapter 10</a>) changed only their background, from <code>#14171D</code> to <code>#1C212A</code>, which was hard to see. Fixed the same day: <code>--bg-hover</code> is now <code>#262C37</code>, and the pad buttons also get an orange ring on hover. This guide had the same trap in its own pages, and fixed it too.</p></div>
+    <div class="good"><p><strong>Don't rely on colour alone, keep focus visible, and make targets big enough.</strong> These are three WCAG rules: colour must not be "the only visual means" of showing something, the keyboard focus must be visible, and a target should be "at least 24 by 24 CSS pixels".</p>
+      <span class="src">Source: W3C, <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html" target="_blank" rel="noopener">Use of Color</a>, <a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html" target="_blank" rel="noopener">Focus Visible</a> and <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener">Target Size (Minimum)</a></span></div>
+  </section>
+
+  <section id="s07">
+    <div class="section-head"><span class="tag">07</span><h2>Run the checks</h2></div>
+    <ol class="quest" id="check">
+      <li><strong>Keyboard.</strong> Click an empty part of your home page, then press <kbd>Tab</kbd> repeatedly. Does the skip link show first? Does every link and button show an outline? Can you reach everything?</li>
+      <li><strong>Narrow window.</strong> Make the browser window as narrow as a phone. Scroll down the whole page: nothing sideways, cards stacked.</li>
+      <li><strong>Both themes.</strong> Press the switch on the home page and on a project page. Hover a card in each theme.</li>
+      <li><strong>Reduced motion.</strong> Paste the real block from <a href="#s03">section 03</a> at the end of <code>style.css</code>. Turn on your computer's reduce-motion setting and reload. Hover a card title: no flicker.</li>
+      <li><strong>Pictures and buttons.</strong> Look at every <code>&lt;img&gt;</code> for an <code>alt</code>, and every button with no words for an <code>aria-label</code>.</li>
+      <li><strong>New-tab links.</strong> Every <code>target="_blank"</code> carries <code>rel="noopener"</code>.</li>
+      <li><strong>Contrast.</strong> Take three small-text colours (a label, a dim note, a chip) and check each against its background in the WebAIM tool, in both themes. Fix any under 4.5 to 1 by using a brighter or darker token.</li>
+      <li><strong>Click everything.</strong> On every page, hover, click and <kbd>Tab</kbd> to every link and button, in both themes. Each one must change on hover, show a ring, and do something you can see. Any words that name another page or section must be a link. The five tests are in <a href="#s06">section 06</a>.</li>
+    </ol>
+  </section>
+
+  <section id="s08">
+    <div class="section-head"><span class="tag">08</span><h2>Check, fix, check again</h2></div>
+    <p>Finding a problem is half the job. The other half is making sure the fix worked and broke nothing else. This guide learned that the hard way: its own checks passed, then a person clicking around at random found chapter names that were not links. So here is the loop:</p>
+    <ol class="quest" id="loop">
+      <li><strong>Check.</strong> Run the checks from <a href="#s07">section 07</a> on every page.</li>
+      <li><strong>Fix the cause, not just the spot.</strong> If one hover was invisible because two colour names held the same value, every hover that uses that name is suspect.</li>
+      <li><strong>Check every page again,</strong> not only the one you changed. Words that point to a page written later are easy to forget: this guide had a table naming five chapters that were never turned into links.</li>
+      <li><strong>Only then ship</strong> (<a href="#s09">section 09</a>).</li>
+    </ol>
+    <h3>Look at every state, not just the resting one</h3>
+    <p>A button has several looks: resting, hovered, pressed, and focused by the keyboard. Its text must stay readable in every one of them, and a colour that passes at rest can fail on hover, because the background changes. You cannot measure a hover while your mouse is busy, so let Chrome hold the state for you:</p>
+    <ol class="quest" id="states">
+      <li data-local><strong>Right-click a button or link on your page and choose Inspect.</strong> Chrome's developer tools (DevTools, a panel for looking inside a page) open with that element picked.</li>
+      <li><strong>In the Styles tab, click <code>:hov</code>, then tick <code>:hover</code>.</strong> The element now keeps its hover look, wherever your mouse is.</li>
+      <li><strong>Click the small colour square next to <code>color</code></strong> in the Styles tab and open the Contrast ratio part of the picker. It shows the number for the text against what is behind it. Under 4.5 is a fail (<a href="#s05">section 05</a>).</li>
+      <li><strong>Repeat with <code>:active</code> (pressed) and <code>:focus-visible</code> (keyboard),</strong> in both themes.</li>
+    </ol>
+    <div class="good"><p><strong>Hold the state, then measure it.</strong> Chrome's docs show both steps: in Elements, Styles, "Click :hov. Check the pseudo-class that you want to turn on". A pseudo-class is a state such as <code>:hover</code>. Then open the Color Picker next to the text's <code>color</code> and expand its Contrast ratio section.</p>
+      <span class="src">Source: Chrome for Developers, <a href="https://developer.chrome.com/docs/devtools/css/reference#pseudo-class" target="_blank" rel="noopener">CSS features reference: toggle a pseudo-class</a>, <a href="https://developer.chrome.com/docs/devtools/accessibility/contrast" target="_blank" rel="noopener">Make your website more readable</a> and <a href="https://developer.chrome.com/docs/devtools/open" target="_blank" rel="noopener">Open Chrome DevTools</a></span></div>
+    <div class="real"><p>This guide's own dark hover colour made three small grey labels (the "5 min" on the cards of <a href="index.html">the map</a>, the "back" and "next" labels, the site names on homework cards) drop to about 3.8 to 1 on hover. They passed at rest. Only measuring the hover state found it. Checked 2026-11-29; they now turn a brighter grey on hover.</p></div>
+    <details class="deeper"><summary>Go deeper: test your checklist</summary><div>
+      <p>A check that has never caught anything might not work. Once, break something on purpose: delete one <code>alt</code>, or point one link at a page that does not exist, then run your checks. If they do not catch it, fix the checks, not the site. Then put the page back.</p>
+    </div></details>
+  </section>
+
+  <section id="s09">
+    <div class="section-head"><span class="tag">09</span><h2>Ship it</h2></div>
+    <p><a href="04-github-repo.html">Chapter 04</a> made your repo (the project folder GitHub keeps a copy of) into a live site. Shipping is the same loop each time, plus one trap:</p>
+    <ul class="hud-list">
+      <li><strong>Commit</strong> (save a snapshot of your changes) <strong>and push</strong> (upload that snapshot to GitHub), exactly as in <a href="04-github-repo.html">chapter 04</a>.</li>
+      <li><strong>Bump <code>?v=</code></strong> on every page that loads a file you changed.</li>
+      <li><strong>Wait.</strong> Changes can take a while to go live.</li>
+      <li><strong>Hard refresh,</strong> then look at the live site.</li>
+    </ul>
+    <figure class="diagram"><div class="scroll">
+      <svg viewBox="0 0 560 250" role="img" aria-labelledby="cache-t cache-d">
+        <title id="cache-t">Why changing ?v= makes browsers fetch a fresh file</title>
+        <desc id="cache-d">Top row: the page asks for style.css with v=1, the browser says it saved that one, so it shows the old copy. Bottom row: the page asks for style.css with v=2, the browser has not saved that address, so it downloads the fresh file.</desc>
+        <rect x="10" y="20" width="150" height="56" class="d-box"/>
+        <text x="85" y="53" text-anchor="middle" class="d-s">page asks ?v=1</text>
+        <line x1="160" y1="48" x2="196" y2="48" class="d-line"/><polygon points="195,43 205,48 195,53" class="d-arrow"/>
+        <rect x="205" y="20" width="150" height="56" class="d-box"/>
+        <text x="280" y="53" text-anchor="middle" class="d-s">browser: saved it</text>
+        <line x1="355" y1="48" x2="391" y2="48" class="d-line"/><polygon points="390,43 400,48 390,53" class="d-arrow"/>
+        <rect x="400" y="20" width="150" height="56" class="d-box-hot"/>
+        <text x="475" y="53" text-anchor="middle" class="d-s">shows old copy</text>
+        <rect x="10" y="130" width="150" height="56" class="d-box"/>
+        <text x="85" y="163" text-anchor="middle" class="d-s">page asks ?v=2</text>
+        <line x1="160" y1="158" x2="196" y2="158" class="d-line"/><polygon points="195,153 205,158 195,163" class="d-arrow"/>
+        <rect x="205" y="130" width="150" height="56" class="d-box"/>
+        <text x="280" y="163" text-anchor="middle" class="d-s">browser: not saved</text>
+        <line x1="355" y1="158" x2="391" y2="158" class="d-line"/><polygon points="390,153 400,158 390,163" class="d-arrow"/>
+        <rect x="400" y="130" width="150" height="56" class="d-box-cool"/>
+        <text x="475" y="163" text-anchor="middle" class="d-s">downloads fresh</text>
+        <text x="280" y="226" text-anchor="middle" class="d-s">a new number makes the address look new</text>
+      </svg></div>
+      <figcaption>Same file, new address, so the browser has nothing saved for it.</figcaption>
+    </figure>
+    <div class="good"><p><strong>Bump <code>?v=</code> on every page that loads the file.</strong> Each page names its own copy of the version tag. Change the number on one page and the others keep the old one, so those pages may show visitors the old CSS. Search all your files for <code>style.css?v=</code> and check every hit shows the same number. Do the same for <code>theme.js?v=</code>.</p>
+      <span class="src">Source (changing the URL when a file changes): <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" target="_blank" rel="noopener">MDN, HTTP caching</a></span></div>
+    <div class="real"><p>Checked in the live repo on 2026-11-29: the home page and all 12 project pages, 13 pages in all, load <code>style.css?v=20261129a</code> and <code>theme.js?v=20260710a</code>. So one change to <code>style.css</code> means 13 version tags to update (plus this guide's pages, which load the same file).</p></div>
+    <div class="note"><p><strong>How long to wait.</strong> GitHub says it can take up to 10 minutes for changes to publish after you push. If you do not see them after an hour, GitHub points you to its page about build errors.</p>
+      <span class="src">Source: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">GitHub Docs, Creating a GitHub Pages site</a> says "It can take up to 10 minutes for changes to your site to publish after you push the changes to GitHub."</span></div>
+    <p><strong>Hard refresh</strong> means a reload that skips the saved copy of the page's files. Your browser has a way to do it: search for your browser's name plus "hard refresh". Do it after the wait, then look at the live site in both themes.</p>
+    <ol class="quest" id="ship">
+      <li><strong>Bump the version tags</strong> for each file you changed, on every page that loads it.</li>
+      <li><strong>Commit and push</strong> with GitHub Desktop, as in <a href="04-github-repo.html">chapter 04</a>.</li>
+      <li><strong>Wait</strong> up to about 10 minutes.</li>
+      <li><strong>Hard refresh</strong> your live address and look at the site, both themes, on the home page and one project page.</li>
+    </ol>
+  </section>
+
+  <section id="s10">
+    <div class="section-head"><span class="tag">10</span><h2>Check yourself</h2></div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 1 of 4</p>
+      <p class="q">You press <kbd>Tab</kbd> once on a freshly loaded page. What should happen?</p>
+      <div class="opts"><button type="button">Nothing, the mouse is needed first</button><button type="button" data-ok>The skip link slides into view</button><button type="button">The page scrolls to the bottom</button></div>
+      <p class="why" hidden>The skip link is the first thing in the page, and it appears when it gets focus. Pressing Enter on it jumps to the main content.</p>
+    </div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 2 of 4</p>
+      <p class="q">A button shows only a sun symbol and no words. What does a screen reader need?</p>
+      <div class="opts"><button type="button">A bigger icon</button><button type="button" data-ok>An <code>aria-label</code> naming what the button does</button><button type="button">An empty <code>alt=""</code></button></div>
+      <p class="why" hidden>The label is the button's name. Without it a screen reader has nothing to say.</p>
+    </div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 3 of 4</p>
+      <p class="q">You changed style.css and pushed. The live site still looks old after 10 minutes. What do you check first?</p>
+      <div class="opts"><button type="button" data-ok>Did you bump <code>?v=</code> on every page that loads style.css, then hard refresh?</button><button type="button">Delete the repo and start again</button><button type="button">Rename style.css</button></div>
+      <p class="why" hidden>Pages with an old version tag keep serving the saved copy. Bump all of them, push, then hard refresh.</p>
+    </div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 4 of 4</p>
+      <p class="q">You hover a button and nothing changes. What is the most likely cause?</p>
+      <div class="opts"><button type="button">The mouse is broken</button><button type="button" data-ok>Its hover colour is the same as the colour it already has</button><button type="button">Buttons cannot have a hover</button></div>
+      <p class="why" hidden>Two colour names can hold the same value. Compare the hex values, add a change that is not only colour (a thicker edge), and hover it yourself in both themes.</p>
+    </div>
+  </section>
+
+  <section id="s11">
+    <div class="section-head"><span class="tag">11</span><h2>Homework</h2></div>
+    <p>Optional. Give it 20 minutes, then come back.</p>
+    <div class="homework">
+      <a class="hw" href="https://web.dev/learn/accessibility" target="_blank" rel="noopener">
+        <span class="kind read">read</span>
+        <span class="site">web.dev (Google)</span>
+        <span class="nm">Learn Accessibility</span>
+        <span class="ds">A course and reference on making sites usable by everyone. Skim the lessons that match this chapter; do not read it all at once.</span>
+        <span class="facts">course + reference</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="remember"><ol>
+    <li>Try the site with the keyboard only, in a narrow window, in both themes, with reduced motion on.</li>
+    <li>Small text needs a contrast ratio of at least 4.5 to 1. Measure it, in both themes.</li>
+    <li>Click every link and button: it must look clickable, change on hover, show a ring on <kbd>Tab</kbd>, and do what it says.</li>
+    <li>Fixed something? Check every page again, in every state, before you ship.</li>
+    <li>Changed a file? Bump <code>?v=</code> on every page that loads it, push, wait, hard refresh, look.</li>
+  </ol></div>
+
+  <nav class="pager" aria-label="Previous and next page">
+    <a class="prev" href="08-media.html"><span>&larr; back</span>08 Pictures, gifs &amp; videos</a>
+    <a class="next" href="10-rules.html"><span>next &rarr;</span>10 The rules that keep it good</a>
+  </nav>
+  </main>
+  </div>
+
+  <footer><span>Portfolio caveman guide &middot; checked 2026-11-29</span><a href="index.html">back to map</a></footer>
+</div>
+</body>
+</html>

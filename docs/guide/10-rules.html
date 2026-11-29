@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>10 The rules that keep it good — Portfolio caveman guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=20261129a">
+<link rel="stylesheet" href="guide.css?v=1">
+<script src="../../theme.js?v=20260710a"></script>
+<script src="guide.js?v=1"></script>
+</head>
+<body data-page="10-rules">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="wrap">
+  <nav class="topbar" aria-label="Breadcrumb">
+    <a href="index.html">&larr; map</a>
+    <span class="topbar-right"><span class="crumb-current">learn / 10 rules</span><span class="page-prog"></span><button class="theme-toggle" type="button" aria-label="Toggle light or dark theme"></button></span>
+  </nav>
+
+  <div id="guide-payload">
+  <header>
+    <p class="eyebrow">Learn &middot; 10 of 10 &middot; about 8 min</p>
+    <h1>The rules that keep it good</h1>
+    <p class="lede">A site rots when each new page invents its own way. A handful of rules stop that. Then, a secret: the hidden door on the real home page.</p>
+  </header>
+
+  <div class="tldr"><ul>
+    <li><strong>Six rules:</strong> use only your colour names, copy the same page layout everywhere, bump the number after <code>?v=</code> (it makes browsers fetch your changed files), look at the page after every change, never ask the browser for a permission such as camera or location, and make sure everything that looks clickable works (and everything that works looks clickable).</li>
+    <li><strong>Two CSS traps</strong> that cost real hours: a box you give its own <code>display</code> rule shows up even when you marked it <code>hidden</code>, and boxes in a flex row (a row where CSS lines boxes up) get squeezed unless told not to.</li>
+    <li><strong>The secret:</strong> click the name on the home page 19 times, then enter a famous video-game cheat code on a little on-screen pad. This chapter shows how it is built.</li>
+  </ul></div>
+
+  <main id="main">
+  <section id="s01">
+    <div class="section-head"><span class="tag">01</span><h2>Six rules</h2></div>
+    <ul class="hud-list">
+      <li><strong>One look.</strong> Use only the tokens from <a href="06-division-look.html">chapter 06</a> (<code>var(--accent)</code> and friends). Never type a one-off colour into a rule. Orange is loud: the style works because most of the page is grey. If everything is orange, nothing stands out.</li>
+      <li><strong>One skeleton.</strong> Every page shares the same head, the same top bar, the same footer, and the same stylesheet and script. Fix a thing once, and it is fixed everywhere. A new page starts as a copy of an existing one.</li>
+      <li><strong>Bump the version tag.</strong> Change <code>style.css</code> or <code>theme.js</code>, then change <code>?v=</code> on every page that loads it (<a href="09-check-and-ship.html">chapter 09</a>).</li>
+      <li><strong>Look, do not assume.</strong> After every change, open the page in the browser and look at it, in both themes. <a href="#s02">Section 02</a> shows a bug that code alone says is fine, and only your eyes catch.</li>
+      <li><strong>No permission prompts.</strong> Do not add anything that makes the browser ask the visitor for access to their camera, microphone, notifications or location. That is the site owner's rule for this site, so a visitor is never asked for anything. The hidden pad in <a href="#s03">section 03</a> works with taps and the keyboard only, for that reason.</li>
+      <li><strong>Clickable looks clickable, and only clickable things do.</strong> Every link and button looks clickable before you touch it, changes when you hover it (and not by colour alone), shows a ring on <kbd>Tab</kbd>, and is big enough for a thumb. Every "see chapter …" is a real link. One dead click and a visitor in a hurry leaves. The tests are in <a href="09-check-and-ship.html#s06">chapter 09, section 06</a>.</li>
+    </ul>
+    <div class="note"><p>On the real site the copy-email button follows the same spirit. If the browser cannot copy, the code shows the address, or tells the visitor to copy it by hand (a real fallback in <code>theme.js</code>), instead of asking for anything.</p></div>
+  </section>
+
+  <section id="s02">
+    <div class="section-head"><span class="tag">02</span><h2>Two CSS traps</h2></div>
+    <h3>Trap 1: your <code>display</code> beats <code>hidden</code></h3>
+    <p>HTML has an attribute called <code>hidden</code>. Put it on an element and the browser does not show it. Later, JavaScript removes it to reveal the element. The trap: the browser hides it with a weak built-in rule, <code>display: none</code>. The moment you write your own <code>display</code> rule for that element, yours wins, and the element appears even though <code>hidden</code> is still there.</p>
+    <div class="good"><p><strong>Restate the hiding yourself:</strong> <code>.thing[hidden]{ display: none; }</code>. <code>[hidden]</code> means "an element that has the <code>hidden</code> attribute".</p>
+      <span class="src">Source: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden" target="_blank" rel="noopener">MDN, the hidden attribute</a> says "changing the value of the CSS display property on a hidden element will override the hidden state."</span></div>
+    <div class="real"><p>The real <code>style.css</code> has exactly this fix, and it needs it: <code>.egg-links</code> is a flex row, so without the line the "Access granted" links would show the instant the hidden terminal opened. Checked on 2026-11-29. The line, and the comment the owner wrote beside it:</p>
+<pre><code>.egg-links[hidden]{ display: none; }  /* author display:flex would otherwise beat the [hidden] attribute */</code></pre></div>
+    <div class="warn"><p><strong>The sneaky part:</strong> in JavaScript the element still reads <code>hidden === true</code>. A script-only test says all is well while your eyes see the links. That is why the rule is "look at the page".</p></div>
+
+    <h3>Trap 2: flex items shrink</h3>
+    <p>In a flex row (<a href="06-division-look.html">chapter 06</a>), when the items add up to more than the row is wide, the items squeeze to fit. That is the default. A round button squeezed narrower than it is tall becomes an oval. To stop an item shrinking, say so: <code>flex: 0 0 auto</code>. The three numbers mean: do not grow, do not shrink, start from the item's own size.</p>
+    <div class="good"><p><strong>Tell fixed-size items not to shrink.</strong></p>
+      <span class="src">Source: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-shrink" target="_blank" rel="noopener">MDN, flex-shrink</a> says that when items are larger than their container "the flex items can shrink to fit".</span></div>
+    <div class="real"><p>Checked in the live <code>style.css</code> on 2026-11-29: the round gamepad buttons use <code>flex: 0 0 auto</code> (<code>.egg-btn</code>), and so does the small picture on a side-project card (<code>.entry-thumb</code>).</p></div>
+  </section>
+
+  <section id="s03">
+    <div class="section-head"><span class="tag">03</span><h2>The secret door</h2></div>
+    <p>The real home page hides a small game. Click the name at the top <strong>19 times</strong> and an <strong>access terminal</strong> opens: ten empty slots and a gamepad. Enter the <strong>Konami code</strong> (a famous video-game cheat code): <strong>up, up, down, down, left, right, left, right, B, A</strong>. You can use the on-screen buttons or the keyboard's arrow keys and the B and A keys. A wrong key shakes the terminal and starts you over. Get it right and the pad disappears, and an "Access granted" message with links takes its place.</p>
+    <p>It uses taps and keys only: no swiping, no motion sensors, no permission box.</p>
+    <div class="note"><p>This hidden door is how this guide is reached. The "Access granted" box on the real site links here, next to the site's project documentation.</p></div>
+    <figure class="diagram"><div class="scroll">
+      <svg viewBox="0 0 560 340" role="img" aria-labelledby="egg-t egg-d">
+        <title id="egg-t">How the secret terminal works</title>
+        <desc id="egg-d">Click the name 19 times and the terminal opens. Then press a key. A wrong key shakes the terminal and resets it. A right key lights the next slot. After all ten right keys, the links appear.</desc>
+        <rect x="150" y="10" width="260" height="44" class="d-box-hot"/>
+        <text x="280" y="37" text-anchor="middle" class="d-s">click the name 19 times</text>
+        <line x1="280" y1="54" x2="280" y2="76" class="d-line"/><polygon points="275,75 285,75 280,85" class="d-arrow"/>
+        <rect x="150" y="86" width="260" height="44" class="d-box"/>
+        <text x="280" y="113" text-anchor="middle" class="d-s">terminal opens</text>
+        <line x1="280" y1="130" x2="280" y2="146" class="d-line"/><polygon points="275,145 285,145 280,155" class="d-arrow"/>
+        <rect x="150" y="156" width="260" height="44" class="d-box-cool"/>
+        <text x="280" y="183" text-anchor="middle" class="d-s">press a key: pad or keyboard</text>
+        <line x1="150" y1="178" x2="130" y2="178" class="d-line"/><line x1="130" y1="178" x2="130" y2="226" class="d-line"/><polygon points="125,225 135,225 130,235" class="d-arrow"/>
+        <line x1="410" y1="178" x2="430" y2="178" class="d-line"/><line x1="430" y1="178" x2="430" y2="226" class="d-line"/><polygon points="425,225 435,225 430,235" class="d-arrow"/>
+        <rect x="10" y="236" width="240" height="48" class="d-box"/>
+        <text x="130" y="265" text-anchor="middle" class="d-s">wrong key: shake, reset</text>
+        <rect x="310" y="236" width="240" height="48" class="d-box"/>
+        <text x="430" y="265" text-anchor="middle" class="d-s">right key: next slot lights</text>
+        <line x1="430" y1="284" x2="430" y2="296" class="d-line"/><polygon points="425,295 435,295 430,305" class="d-arrow"/>
+        <rect x="310" y="306" width="240" height="30" class="d-box-hot"/>
+        <text x="430" y="326" text-anchor="middle" class="d-s">all ten: links appear</text>
+      </svg></div>
+      <figcaption>One checker handles every press, whether it came from a tap or a key.</figcaption>
+    </figure>
+
+    <h3>1. The HTML</h3>
+    <p>Two edits. First, the name gets an <code>id</code> (a unique name for one element) so the script can find it. This is the real home page's heading:</p>
+<pre><code>&lt;h1 id="name-egg"&gt;Phatcharaporn Phayakaniti&lt;/h1&gt;</code></pre>
+    <p>Second, the terminal sits right after the header's links. It starts <code>hidden</code>. This is the real block from the live <code>index.html</code>:</p>
+<pre class="copy"><code>&lt;div class="egg-term" id="egg-term" hidden&gt;
+  &lt;p class="egg-label"&gt;Access terminal &amp;middot; enter code&lt;/p&gt;
+  &lt;div class="egg-slots"&gt;
+    &lt;span class="egg-slot"&gt;&lt;/span&gt;&lt;span class="egg-slot"&gt;&lt;/span&gt;&lt;span class="egg-slot"&gt;&lt;/span&gt;&lt;span class="egg-slot"&gt;&lt;/span&gt;&lt;span class="egg-slot"&gt;&lt;/span&gt;&lt;span class="egg-slot"&gt;&lt;/span&gt;&lt;span class="egg-slot"&gt;&lt;/span&gt;&lt;span class="egg-slot"&gt;&lt;/span&gt;&lt;span class="egg-slot"&gt;&lt;/span&gt;&lt;span class="egg-slot"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="egg-pad"&gt;
+    &lt;div class="egg-dpad"&gt;
+      &lt;button class="egg-btn" type="button" data-key="ArrowUp" aria-label="Up"&gt;&amp;uarr;&lt;/button&gt;
+      &lt;button class="egg-btn" type="button" data-key="ArrowLeft" aria-label="Left"&gt;&amp;larr;&lt;/button&gt;
+      &lt;button class="egg-btn" type="button" data-key="ArrowRight" aria-label="Right"&gt;&amp;rarr;&lt;/button&gt;
+      &lt;button class="egg-btn" type="button" data-key="ArrowDown" aria-label="Down"&gt;&amp;darr;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="egg-ab"&gt;
+      &lt;button class="egg-btn egg-b" type="button" data-key="b" aria-label="B"&gt;B&lt;/button&gt;
+      &lt;button class="egg-btn egg-a" type="button" data-key="a" aria-label="A"&gt;A&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="egg-links" id="egg-links" hidden&gt;
+    &lt;p class="egg-label egg-ok"&gt;Access granted&lt;/p&gt;
+    &lt;a class="stamp" href="docs/guide/index.html" target="_blank" rel="noopener"&gt;Caveman guide: build this site &amp;#8599;&lt;/a&gt;
+    &lt;a class="stamp" href="docs/documentation.html" target="_blank" rel="noopener"&gt;Project documentation &amp;#8599;&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <p><button type="button" class="mini" data-reveal-all="egg-html">open all</button></p>
+    <div class="reveals" id="egg-html">
+      <details class="reveal"><summary><code>&lt;div class="egg-term" id="egg-term" hidden&gt;</code></summary><p>The terminal box. <code>hidden</code> keeps it invisible until the script removes the attribute on the 19th click. The <code>id</code> is how the script finds it.</p></details>
+      <details class="reveal"><summary><code>&lt;div class="egg-slots"&gt; &lt;span class="egg-slot"&gt;&lt;/span&gt; &hellip;</code></summary><p>Ten empty boxes, one for each key of the code. Each lights up with an arrow as you get a key right.</p></details>
+      <details class="reveal"><summary><code>&lt;div class="egg-pad"&gt;</code></summary><p>The on-screen gamepad. <code>egg-dpad</code> holds four arrow buttons (the plus-shaped "D-pad"); <code>egg-ab</code> holds the round B and A buttons.</p></details>
+      <details class="reveal"><summary><code>&lt;button class="egg-btn" type="button" data-key="ArrowUp" aria-label="Up"&gt;</code></summary><p><code>data-key</code> is a custom label the script reads to know which key this button stands for. The names (<code>ArrowUp</code> and so on) are exactly what a keyboard reports, so buttons and keys speak the same language. <code>aria-label</code> names the button for screen readers (<a href="09-check-and-ship.html">chapter 09</a>).</p></details>
+      <details class="reveal"><summary><code>&lt;div class="egg-links" id="egg-links" hidden&gt;</code></summary><p>The reward: "Access granted" and two link stamps. Also <code>hidden</code> until the code is solved. This is the element that needs the <code>[hidden]</code> fix from <a href="#s02">section 02</a>. Swap the links for your own.</p></details>
+    </div>
+    <div class="real"><p>Checked in the live <code>index.html</code> on 2026-11-29: the two links inside "Access granted" go to this guide and the site's project documentation page.</p></div>
+
+    <h3>2. The CSS</h3>
+    <p>Add this real block to <code>style.css</code>. It styles the terminal, the slots, the pad, the "solved" state, and the two animations (a slide-in and the shake):</p>
+<pre class="copy"><code>/* ---- hidden easter-egg access panel (revealed by 19 clicks on the name) ---- */
+#name-egg{ cursor: default; -webkit-user-select: none; user-select: none; }
+.egg-term{
+  position: relative;
+  margin: 1.6rem 0 0;
+  max-width: 300px;
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--accent);
+  background: var(--bg-2);
+  padding: 1.15rem;
+  box-shadow: 0 0 0 1px var(--accent-glow), 0 6px 22px var(--shadow);
+  animation: egg-in 0.35s ease;
+}
+.egg-term::before, .egg-term::after{ content: ""; position: absolute; width: 10px; height: 10px; }
+.egg-term::before{ top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.egg-term::after{ bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+.egg-label{ font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.9rem; }
+.egg-label::before{ content: "&gt;&gt; "; color: var(--ink-dim); }
+
+/* the ten code slots */
+.egg-slots{ display: flex; gap: 0.3rem; margin-bottom: 1.1rem; }
+.egg-slot{ flex: 1; aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+           border: 1px solid var(--line); background: var(--bg);
+           font-family: var(--mono); font-size: 0.8rem; color: var(--ink-dim); }
+.egg-slot.on{ color: var(--accent); border-color: var(--accent-dim); }
+
+/* the on-screen gamepad: D-pad left, A/B right */
+.egg-pad{ display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.egg-dpad{ display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 0.25rem; place-items: center; }
+.egg-dpad .egg-btn:nth-child(1){ grid-column: 2; grid-row: 1; }   /* up    */
+.egg-dpad .egg-btn:nth-child(2){ grid-column: 1; grid-row: 2; }   /* left  */
+.egg-dpad .egg-btn:nth-child(3){ grid-column: 3; grid-row: 2; }   /* right */
+.egg-dpad .egg-btn:nth-child(4){ grid-column: 2; grid-row: 3; }   /* down  */
+.egg-ab{ display: flex; gap: 0.5rem; }
+
+.egg-btn{ flex: 0 0 auto; width: 2.4rem; height: 2.4rem; display: flex; align-items: center; justify-content: center;
+          font-family: var(--mono); font-size: 1rem; color: var(--ink);
+          background: var(--bg-2); border: 1px solid var(--edge); cursor: pointer;
+          transition: background 0.1s, transform 0.05s; }
+/* hover: an orange ring as well as the fill. The fill alone was a 1.11:1 change, hard to see */
+.egg-btn:hover{ background: var(--bg-hover); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.egg-btn:active{ transform: scale(0.92); }
+.egg-b{ border-radius: 50%; border-color: var(--cyan); color: var(--cyan); }
+.egg-a{ border-radius: 50%; border-color: var(--accent-dim); color: var(--accent); }
+
+/* once solved, collapse the terminal to just the "access granted" message + links */
+.egg-term.solved &gt; .egg-label,
+.egg-term.solved .egg-slots,
+.egg-term.solved .egg-pad{ display: none; }
+.egg-links{ display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
+.egg-term.solved .egg-links{ margin-top: 0; }   /* no gap now that it's the only thing left */
+.egg-links[hidden]{ display: none; }  /* author display:flex would otherwise beat the [hidden] attribute */
+.egg-ok{ color: var(--cyan); margin: 0 0 0.2rem; }
+
+@keyframes egg-in{ from{ opacity: 0; transform: translateY(-6px); } to{ opacity: 1; transform: none; } }
+@keyframes egg-shake{ 10%, 90%{ transform: translateX(-1px); } 20%, 80%{ transform: translateX(2px); }
+                      30%, 50%, 70%{ transform: translateX(-4px); } 40%, 60%{ transform: translateX(4px); } }
+.egg-term.shake{ animation: egg-shake 0.4s; }</code></pre>
+    <p><button type="button" class="mini" data-reveal-all="egg-css">open all</button></p>
+    <div class="reveals" id="egg-css">
+      <details class="reveal"><summary><code>#name-egg{ cursor: default; user-select: none; }</code></summary><p>The name shows no hand cursor and cannot be selected by dragging, so mashing on it gives no hint and does not highlight the text.</p></details>
+      <details class="reveal"><summary><code>.egg-term{ max-width: 300px; animation: egg-in 0.35s ease; }</code></summary><p>A small card, the same look as a panel. When it appears it slides in: <code>egg-in</code> fades it up from slightly above.</p></details>
+      <details class="reveal"><summary><code>.egg-slot{ flex: 1; aspect-ratio: 1; }</code></summary><p><code>flex: 1</code> shares the row equally among the ten slots. <code>aspect-ratio: 1</code> keeps each one a perfect square, whatever the width.</p></details>
+      <details class="reveal"><summary><code>.egg-slot.on{ color: var(--accent); }</code></summary><p>A slot with both classes <code>egg-slot</code> and <code>on</code> turns orange. The script adds <code>on</code> when a key is right.</p></details>
+      <details class="reveal"><summary><code>.egg-dpad .egg-btn:nth-child(1){ grid-column: 2; grid-row: 1; }</code></summary><p>The four arrow buttons are just a list in the HTML. <code>nth-child(1)</code> means "the first one", and these rules put each on its own spot of a 3 by 3 grid, making a plus shape. The HTML order is only a list; the look is the CSS's job.</p></details>
+      <details class="reveal"><summary><code>.egg-btn{ flex: 0 0 auto; width: 2.4rem; height: 2.4rem; }</code></summary><p>Trap 2, live. Without <code>flex: 0 0 auto</code> the flex row could squeeze the round buttons into ovals.</p></details>
+      <details class="reveal"><summary><code>.egg-b{ border-radius: 50%; } .egg-a{ border-radius: 50%; }</code></summary><p>A border radius of 50% turns a square into a circle. B gets the cyan colour, A the orange.</p></details>
+      <details class="reveal"><summary><code>.egg-term.solved &gt; .egg-label, &hellip;{ display: none; }</code></summary><p>Once solved, the script adds the class <code>solved</code>. These rules then hide the label, the slots and the pad, so only "Access granted" and the links are left.</p></details>
+      <details class="reveal"><summary><code>.egg-links[hidden]{ display: none; }</code></summary><p>Trap 1's fix. Without it, <code>.egg-links{ display: flex; }</code> would beat the <code>hidden</code> attribute.</p></details>
+      <details class="reveal"><summary><code>@keyframes egg-shake{ &hellip; }</code></summary><p>A list of shifts left and right that makes the terminal shake. <code>.egg-term.shake</code> plays it for 0.4 seconds. Both animations are switched off for reduced-motion visitors (<a href="09-check-and-ship.html">chapter 09</a>).</p></details>
+    </div>
+
+    <h3>3. The script</h3>
+    <p>Add this real block to <code>theme.js</code> <strong>inside</strong> the <code>DOMContentLoaded</code> function from <a href="06-division-look.html">chapter 06</a> (the part of theme.js that waits until the page has finished loading): after the theme button's click handler, and before that function's last line, the closing <code>});</code>. It must wait for the page, because <code>theme.js</code> loads in the head, before the name exists.</p>
+<pre class="copy"><code>  // hidden easter egg: click the name 19 times to open an access terminal,
+  // then enter the Konami code (up up down down left right left right B A)
+  // via the on-screen gamepad OR the keyboard. Wrong key shakes and resets.
+  var nameEgg = document.getElementById('name-egg');
+  var eggTerm = document.getElementById('egg-term');
+  if(nameEgg &amp;&amp; eggTerm){
+    var EGG_CODE = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+    var EGG_GLYPH = { ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', b: 'B', a: 'A' };
+    var eggSlots = eggTerm.querySelectorAll('.egg-slot');
+    var eggLinks = document.getElementById('egg-links');
+    var eggProgress = 0;
+    var eggUnlocked = false;
+    var eggClicks = 0;
+
+    nameEgg.addEventListener('click', function(){
+      if(eggUnlocked) return;
+      eggClicks++;
+      if(eggClicks === 19){
+        eggTerm.hidden = false;
+        eggTerm.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    });
+
+    // one checker for a single press, from a button OR the keyboard
+    function eggPress(key){
+      if(eggUnlocked || eggTerm.hidden) return;
+      if(key === EGG_CODE[eggProgress]){
+        eggSlots[eggProgress].textContent = EGG_GLYPH[key];
+        eggSlots[eggProgress].classList.add('on');
+        eggProgress++;
+        if(eggProgress === EGG_CODE.length){
+          eggUnlocked = true;
+          eggTerm.classList.add('solved');   // hides the gamepad (see style.css)
+          eggLinks.hidden = false;
+        }
+      } else {
+        eggProgress = 0;
+        for(var i = 0; i &lt; eggSlots.length; i++){
+          eggSlots[i].textContent = '';
+          eggSlots[i].classList.remove('on');
+        }
+        // if the wrong key was itself a valid start (an Up), count it as press 1
+        if(key === EGG_CODE[0]){
+          eggSlots[0].textContent = EGG_GLYPH[key];
+          eggSlots[0].classList.add('on');
+          eggProgress = 1;
+        }
+        eggTerm.classList.remove('shake');
+        void eggTerm.offsetWidth; // force reflow so the shake animation restarts
+        eggTerm.classList.add('shake');
+      }
+    }
+
+    // on-screen gamepad buttons
+    eggTerm.querySelectorAll('.egg-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){ eggPress(btn.getAttribute('data-key')); });
+    });
+
+    // desktop keyboard — same checker
+    document.addEventListener('keydown', function(e){
+      if(eggTerm.hidden || eggUnlocked) return;
+      var k = e.key;
+      if(k === 'ArrowUp' || k === 'ArrowDown' || k === 'ArrowLeft' || k === 'ArrowRight'){
+        e.preventDefault();
+        eggPress(k);
+      } else if(k === 'b' || k === 'B'){ eggPress('b'); }
+      else if(k === 'a' || k === 'A'){ eggPress('a'); }
+    });
+  }</code></pre>
+    <p><button type="button" class="mini" data-reveal-all="egg-js">open all</button></p>
+    <div class="reveals" id="egg-js">
+      <details class="reveal"><summary><code>var nameEgg = document.getElementById('name-egg');</code></summary><p><code>getElementById</code> finds the one element with that <code>id</code>. Same for the terminal on the next line. <code>var</code> makes a variable: a named box for a value.</p></details>
+      <details class="reveal"><summary><code>if(nameEgg &amp;&amp; eggTerm){ &hellip; }</code></summary><p>"Only if both exist." <code>&amp;&amp;</code> means "and". Project pages have no secret terminal, so for them the whole block is skipped and nothing breaks.</p></details>
+      <details class="reveal"><summary><code>var EGG_CODE = ['ArrowUp', 'ArrowUp', &hellip; 'b', 'a'];</code></summary><p>The secret, in order, as an <em>array</em> (a numbered list of values). The arrows use the names a keyboard reports.</p></details>
+      <details class="reveal"><summary><code>var EGG_GLYPH = { ArrowUp: '&uarr;', &hellip; };</code></summary><p>A lookup table: for each key name, the symbol to show in a slot. Written <code>name: value</code> pairs inside curly braces.</p></details>
+      <details class="reveal"><summary><code>var eggProgress = 0; var eggUnlocked = false; var eggClicks = 0;</code></summary><p>Three counters the script remembers: how many keys of the code are right so far, whether it is solved, and how many times the name was clicked. They live in memory only, so reloading the page resets all three.</p></details>
+      <details class="reveal"><summary><code>nameEgg.addEventListener('click', function(){ &hellip; });</code></summary><p>"When the name is clicked, run this." It adds one to <code>eggClicks</code>, and on exactly 19 sets <code>eggTerm.hidden = false</code>, which removes the hidden attribute and shows the terminal. It then scrolls the terminal into view smoothly.</p></details>
+      <details class="reveal"><summary><code>function eggPress(key){ &hellip; }</code></summary><p>The one checker. Every press, from a button or the keyboard, comes here with the key's name. Its first line stops it if the game is already solved or the terminal is not open.</p></details>
+      <details class="reveal"><summary><code>if(key === EGG_CODE[eggProgress]){ &hellip; }</code></summary><p>Is this the key the code expects next? <code>eggProgress</code> is the position. If yes: put its symbol in the slot, add the class <code>on</code>, and move on by one. If that was the tenth, set solved, add the class <code>solved</code> and show the links by setting <code>eggLinks.hidden = false</code>.</p></details>
+      <details class="reveal"><summary><code>} else { eggProgress = 0; &hellip; }</code></summary><p>Wrong key: back to zero, and clear every slot with a loop (<code>for</code> repeats the steps once per slot). Nice touch: if the wrong key was itself an Up arrow, it counts as the first key of a fresh try.</p></details>
+      <details class="reveal"><summary><code>void eggTerm.offsetWidth; // force reflow</code></summary><p>A trick to replay the shake. Removing and re-adding the class in one go does nothing, because the browser never saw the gap. Reading <code>offsetWidth</code> forces the browser to recalculate the layout, so it notices the class was gone, and the animation starts again.</p></details>
+      <details class="reveal"><summary><code>eggTerm.querySelectorAll('.egg-btn').forEach( &hellip; eggPress(btn.getAttribute('data-key')) )</code></summary><p>For every on-screen button, "when clicked, call the checker with my <code>data-key</code>".</p></details>
+      <details class="reveal"><summary><code>document.addEventListener('keydown', function(e){ &hellip; });</code></summary><p>The keyboard path. <code>keydown</code> fires on any key press anywhere on the page, and <code>e.key</code> says which. Arrows and A/B go to the same checker; every other key is ignored.</p></details>
+      <details class="reveal"><summary><code>e.preventDefault();</code></summary><p>Stops the arrow key from also scrolling the page while you enter the code.</p></details>
+    </div>
+    <div class="note"><p>Sharing one checker is the neat trick: buttons and keyboard cannot drift apart, because there is only one set of rules.</p></div>
+    <div class="real"><p>Checked in the live <code>theme.js</code> on 2026-11-29: the click counter, the checker and the keyboard listener above are copied from it, line for line (its lines 42 to 110).</p></div>
+  </section>
+
+  <section id="s04">
+    <div class="section-head"><span class="tag">04</span><h2>Build the secret (optional)</h2></div>
+    <ol class="quest" id="egg">
+      <li><strong>Add <code>id="name-egg"</code></strong> to the <code>&lt;h1&gt;</code> in your <code>index.html</code>.</li>
+      <li><strong>Paste the terminal HTML</strong> right after the header's link stamps, inside the <code>&lt;header&gt;</code>. Change the links to your own.</li>
+      <li><strong>Paste the CSS block</strong> into <code>style.css</code>.</li>
+      <li><strong>Paste the script</strong> inside the <code>DOMContentLoaded</code> function in <code>theme.js</code>, before its closing <code>});</code>.</li>
+      <li><strong>Open the page and click your name 19 times.</strong> The terminal should slide in. Want to see it first? Try it on <a href="../../index.html" target="_blank" rel="noopener">the real portfolio</a>.</li>
+      <li><strong>Press a wrong key first.</strong> It should shake and reset. Then enter the code with the on-screen pad, then again with the keyboard.</li>
+      <li data-local><strong>Look at the links.</strong> They must stay hidden until the tenth key. To see trap 1 for yourself, delete the <code>.egg-links[hidden]</code> line, reload and open the terminal: the links are there already. Put the line back.</li>
+      <li><strong>Reload.</strong> The counters reset: the terminal is closed again, which is fine for a secret.</li>
+    </ol>
+  </section>
+
+  <section id="s05">
+    <div class="section-head"><span class="tag">05</span><h2>Check yourself</h2></div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 1 of 3</p>
+      <p class="q">Your element has the <code>hidden</code> attribute, but you gave its class <code>display: flex</code>. What does the visitor see?</p>
+      <div class="opts"><button type="button">Nothing: hidden always wins</button><button type="button" data-ok>The element: your display rule overrides the hidden state</button><button type="button">An error</button></div>
+      <p class="why" hidden>The browser's own hiding rule is weak. Fix it with <code>.thing[hidden]{ display: none; }</code> and look at the page to be sure.</p>
+    </div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 2 of 3</p>
+      <p class="q">A round button in a flex row is squeezed into an oval. What stops it shrinking?</p>
+      <div class="opts"><button type="button">border-radius: 50%</button><button type="button" data-ok>flex: 0 0 auto</button><button type="button">display: none</button></div>
+      <p class="why" hidden>The three numbers are grow, shrink, and starting size. A shrink of 0 means the item keeps its size.</p>
+    </div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 3 of 3</p>
+      <p class="q">A wrong key is pressed on the secret terminal. What happens?</p>
+      <div class="opts"><button type="button">The page reloads</button><button type="button" data-ok>The terminal shakes and the code starts over</button><button type="button">The terminal closes for good</button></div>
+      <p class="why" hidden>The checker sets its progress back to zero, clears the slots and replays the shake. The terminal stays open.</p>
+    </div>
+  </section>
+
+  <div class="remember"><ol>
+    <li>One look, one skeleton, bump <code>?v=</code>, look at the page, never ask for a permission, and clickable always looks clickable.</li>
+    <li>An element's own <code>display</code> beats <code>hidden</code>. Add <code>.thing[hidden]{ display: none; }</code>. Flex items shrink unless you say <code>flex: 0 0 auto</code>.</li>
+    <li>The secret: click the name 19 times, then up up down down left right left right B A.</li>
+  </ol></div>
+
+  <nav class="pager" aria-label="Previous and next page">
+    <a class="prev" href="09-check-and-ship.html"><span>&larr; back</span>09 Check it, then ship it</a>
+    <a class="next" href="cheat-sheet.html"><span>next &rarr;</span>Cheat sheet</a>
+  </nav>
+  </main>
+  </div>
+
+  <footer><span>Portfolio caveman guide &middot; checked 2026-11-29</span><a href="index.html">back to map</a></footer>
+</div>
+</body>
+</html>

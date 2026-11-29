@@ -1,0 +1,373 @@
+/* ============================================================
+   guide.css — components for the portfolio caveman guide.
+   Sits on top of the site's own style.css (../../style.css),
+   so the guide always matches the real site's look.
+   Built for a short-attention reader: one idea per block,
+   a 30-second summary on top, a recap at the bottom.
+   ============================================================ */
+
+/* ---- colours for SMALL text (measured 2026-11-29) ----
+   The site's orange and cyan are fine as big headings, but in the light theme they
+   fall just under 4.5:1 as small labels (4.25 / 4.39 on white). These guide-only
+   tokens are the same hue, darkened just enough to pass on every guide background,
+   in both themes. The site's own tokens are left untouched. */
+:root{ --g-accent-text: var(--accent); --g-cyan-text: var(--cyan); --good: #6CC07A; }
+:root[data-theme="light"]{ --g-accent-text: #9A4413; --g-cyan-text: #0B6E75; --good: #276B32; }
+
+/* ---- controls (2026-11-29): the edge, hover and pressed colours of everything clickable ----
+   --g-edge: the outline of a control at rest, at least 3:1 on every guide background, both themes
+   (the site's --line-2 is about 2:1, too faint to say "this is a button").
+   --g-hover-bg / --g-press-bg: the site's --bg-hover is the SAME colour as --bg-3 in the dark
+   theme (#1C212A), so a hover using it changed nothing. The guide uses its own.
+   Measured by tools/clickcheck.browser.js. */
+:root{ --g-edge: #6E7681; --g-hover-bg: #262C37; --g-press-bg: #0E1116; }
+:root[data-theme="light"]{ --g-edge: #7F786A; --g-hover-bg: #FFF1E3; --g-press-bg: #F6DEC8; }
+
+
+/* ---- reading rhythm ---- */
+main p, main li{ font-size: 1rem; }
+main p{ max-width: 66ch; }
+h3{
+  font-family: var(--display); font-size: 1rem; text-transform: uppercase;
+  letter-spacing: 0.05em; color: var(--g-cyan-text); margin: 1.6rem 0 0.5rem;
+}
+section{ margin: 2.6rem 0; }
+strong{ color: var(--ink); font-weight: 600; }
+/* .lede: the intro under the page title sits outside <main>, and its links were left looking like plain text */
+main a, .tldr a, .remember a, .lede a{
+  color: var(--g-accent-text); text-decoration: underline; text-decoration-color: var(--accent-dim);
+  text-underline-offset: 3px;
+}
+/* hover: the underline gets thicker, not just a different colour */
+main a:hover, .tldr a:hover, .remember a:hover, .lede a:hover{ text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+/* a link that opens a new tab says so */
+main a[target="_blank"]:not(.hw):not(.card)::after{ content: "\00a0\2197"; }
+
+/* ---- inline code + code blocks ---- */
+code, pre{ font-family: var(--mono); font-size: 0.84rem; }
+code{ background: var(--bg-3); border: 1px solid var(--line); padding: 0.05rem 0.35rem; color: var(--g-cyan-text); }
+pre{
+  background: var(--bg-2); border: 1px solid var(--line-2); border-left: 3px solid var(--accent-dim);
+  padding: 0.9rem 1.1rem; overflow-x: auto; color: var(--ink-soft); line-height: 1.55; margin: 1rem 0;
+}
+pre code{ background: none; border: 0; padding: 0; color: inherit; }
+kbd{
+  font-family: var(--mono); font-size: 0.78rem; color: var(--ink);
+  background: var(--bg-3); border: 1px solid var(--line-2); border-bottom-width: 2px;
+  padding: 0.05rem 0.4rem;
+}
+abbr[title]{ text-decoration: underline dotted var(--ink-dim); cursor: help; }
+
+/* copy button added to <pre class="copy"> by guide.js */
+.code-box{ position: relative; }
+.code-box pre{ padding-top: 2.7rem; }
+.copy-btn{
+  position: absolute; top: 0.45rem; right: 0.45rem; min-height: 1.75rem; min-width: 3.2rem;
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-soft); background: var(--bg-3); border: 1px solid var(--g-edge);
+  padding: 0.3rem 0.7rem; cursor: pointer;
+}
+.copy-btn.done{ color: var(--g-cyan-text); border-color: var(--cyan); }
+
+/* ---- 30-second summary at the top of every page ---- */
+.tldr{
+  position: relative; margin: 1.6rem 0 2.2rem; padding: 1.1rem 1.4rem 1.2rem;
+  background: var(--bg-2); border: 1px solid var(--line-2); border-left: 4px solid var(--accent);
+}
+.tldr::before{
+  content: "30-SECOND VERSION"; display: block; margin-bottom: 0.55rem;
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em; color: var(--g-accent-text);
+}
+.tldr ul{ margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+.tldr li{ position: relative; padding-left: 1.4rem; color: var(--ink); font-size: 1.02rem; }
+.tldr li::before{ content: ">"; position: absolute; left: 0; color: var(--g-accent-text); font-family: var(--mono); }
+
+/* ---- recap at the bottom ---- */
+.remember{
+  margin: 3rem 0 1.5rem; padding: 1.1rem 1.4rem;
+  border: 1px dashed var(--cyan); background: var(--bg-2);
+}
+.remember::before{
+  content: "REMEMBER THIS (IF YOU FORGET EVERYTHING ELSE)"; display: block; margin-bottom: 0.55rem;
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; color: var(--g-cyan-text);
+}
+.remember ol{ margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.remember li{ color: var(--ink); }
+
+/* ---- callouts ---- */
+.note, .warn, .good, .real, .shortcut, .avoid{
+  margin: 1.1rem 0; padding: 0.8rem 1.1rem; font-size: 0.95rem; color: var(--ink-soft);
+  border: 1px dashed var(--line-2);
+}
+.note::before, .warn::before, .good::before, .real::before, .shortcut::before, .avoid::before{
+  display: block; margin-bottom: 0.3rem;
+  font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.12em;
+}
+.note p, .warn p, .good p, .real p, .shortcut p, .avoid p{ margin: 0.3rem 0 0; }
+.note ul, .warn ul, .good ul, .real ul{ margin: 0.3rem 0 0; padding-left: 1.2rem; }
+
+/* plain-words explanation */
+.note{ border-left: 3px solid var(--cyan); }
+.note::before{ content: "CAVEMAN WISDOM //"; color: var(--g-cyan-text); }
+/* a mistake people really make */
+.warn{ border-left: 3px solid var(--accent); background: var(--accent-glow); }
+.warn::before{ content: "TRAP //"; color: var(--g-accent-text); }
+/* best practice, with where the habit comes from */
+.good{ border-left: 3px solid var(--good); }
+.good::before{ content: "GOOD HABIT //"; color: var(--good); }
+.good .src{ display: block; margin-top: 0.35rem; font-family: var(--mono); font-size: 0.68rem; color: var(--ink-dim); }
+.good .src a{ color: var(--ink-dim); }
+/* how the live portfolio actually does it (checked, dated) */
+.real{
+  border: 1px solid var(--cyan); border-left: 6px double var(--cyan);
+  background: repeating-linear-gradient(-45deg, var(--hatch) 0 6px, transparent 6px 12px);
+}
+.real::before{ content: "ON THE REAL SITE //"; color: var(--g-cyan-text); }
+/* fine for learning, not how it is done long-term */
+.shortcut{ border-left: 3px solid #C9A227; }
+.shortcut::before{ content: "SHORTCUT // fine for now, do it properly later"; color: #C9A227; }
+:root[data-theme="light"] .shortcut{ border-left-color: #8A6A00; }
+:root[data-theme="light"] .shortcut::before{ color: #7A5E00; }
+/* works, but don't */
+.avoid{ border-left: 3px solid #D9534F; background: repeating-linear-gradient(-45deg, var(--hatch) 0 6px, transparent 6px 12px); }
+.avoid::before{ content: "WORKS, BUT DON'T //"; color: #E2706C; }
+:root[data-theme="light"] .avoid::before{ color: #B02A25; }
+
+/* ---- quest steps: numbered, tickable, progress saved per browser ---- */
+ol.quest{ list-style: none; padding: 0; margin: 1rem 0; counter-reset: q; display: flex; flex-direction: column; gap: 0.6rem; }
+ol.quest > li{
+  counter-increment: q; position: relative; padding: 0.75rem 3.6rem 0.75rem 3.6rem; min-height: 3.5rem;
+  background: var(--bg-2); border: 1px solid var(--line); color: var(--ink-soft);
+}
+ol.quest > li::before{
+  content: counter(q, decimal-leading-zero); position: absolute; left: 0.9rem; top: 0.7rem;
+  font-family: var(--display); font-weight: 700; font-size: 1.25rem; color: var(--accent);
+}
+ol.quest > li > strong:first-of-type{ color: var(--ink); }
+/* the tick box sits in a 40px square you can hit with a thumb (guide.js wraps it in the label) */
+.tick-hit{
+  position: absolute; right: 0.5rem; top: 0.5rem; width: 2.5rem; height: 2.5rem;
+  display: grid; place-items: center; cursor: pointer;
+  background: var(--bg-3); border: 1px solid var(--g-edge);
+}
+.tick-hit .tick{ width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+ol.quest > li.done .tick-hit{ border-color: var(--cyan); }
+/* done steps recede by colour, not opacity: opacity also fades the text below 4.5:1 */
+ol.quest > li.done{ border-style: dashed; color: var(--ink-dim); }
+ol.quest > li.done > strong:first-of-type{ color: var(--ink-soft); }
+ol.quest > li.done::before{ content: "OK"; color: var(--g-cyan-text); font-size: 1rem; top: 0.85rem; }
+
+/* ---- tables ---- */
+.table-wrap{ overflow-x: auto; margin: 1.1rem 0; border: 1px solid var(--line-2); }
+table.hud{ width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 480px; }
+table.hud th{
+  text-align: left; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-soft); background: var(--bg-3);
+  padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line-2);
+}
+table.hud td{ padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); color: var(--ink-soft); vertical-align: top; }
+table.hud tr:last-child td{ border-bottom: 0; }
+table.hud td:first-child{ color: var(--ink); font-weight: 600; }
+
+/* ---- figures + diagrams ---- */
+figure.pic{ margin: 1.2rem 0; border: 1px solid var(--line-2); background: var(--bg-2); }
+figure.pic img{ width: 100%; height: auto; display: block; }
+figure.pic figcaption, figure.diagram figcaption{
+  font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); padding: 0.6rem 0.9rem;
+  border-top: 1px solid var(--line); background: var(--bg-3);
+}
+figure.diagram{ margin: 1.4rem 0; border: 1px solid var(--line-2); background: var(--bg-2); }
+figure.diagram .scroll{ overflow-x: auto; }
+figure.diagram svg{ display: block; width: 100%; height: auto; padding: 0.6rem; }
+/* on a phone the drawing would shrink until its text is unreadable:
+   keep a readable minimum size and let it scroll sideways inside its own box */
+@media (max-width: 560px){ figure.diagram svg{ min-width: 500px; } }
+
+/* svg text + shapes follow the theme */
+.d-box{ fill: var(--bg-3); stroke: var(--line-2); stroke-width: 1.2; }
+.d-box-hot{ fill: var(--bg-3); stroke: var(--accent); stroke-width: 1.8; }
+.d-box-cool{ fill: var(--bg-3); stroke: var(--cyan); stroke-width: 1.6; }
+.d-t{ fill: var(--ink); font-family: var(--mono); font-size: 15px; }
+.d-s{ fill: var(--ink-soft); font-family: var(--mono); font-size: 12px; }
+.d-h{ fill: var(--g-accent-text); font-family: var(--mono); font-size: 15px; font-weight: 500; }
+.d-lbl{ fill: var(--g-cyan-text); font-family: var(--mono); font-size: 12px; paint-order: stroke; stroke: var(--bg-2); stroke-width: 5px; stroke-linejoin: round; }
+.d-line{ stroke: var(--ink-dim); stroke-width: 1.4; fill: none; }
+.d-arrow{ fill: var(--ink-dim); }
+
+/* ---- "go deeper" folds: extra detail stays out of the way ---- */
+details.deeper{ margin: 1rem 0; border: 1px solid var(--g-edge); background: var(--bg-2); }
+details.deeper summary{
+  cursor: pointer; padding: 0.65rem 1rem; font-family: var(--mono); font-size: 0.76rem;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); list-style: none;
+}
+details.deeper summary::-webkit-details-marker{ display: none; }
+details.deeper summary::before{ content: "+ "; color: var(--g-accent-text); }
+details.deeper[open] summary::before{ content: "- "; }
+details.deeper > div{ padding: 0.2rem 1.1rem 1rem; border-top: 1px solid var(--line); }
+
+/* ---- reveal cards: a line of code on top, tap to see what it does ---- */
+.reveals{ display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.6rem; margin: 0.8rem 0; align-items: start; }
+details.reveal{ background: var(--bg-3); border: 1px solid var(--g-edge); }
+details.reveal summary{
+  cursor: pointer; list-style: none; padding: 0.65rem 0.8rem;
+  display: flex; flex-direction: column; gap: 0.3rem;
+}
+details.reveal summary::-webkit-details-marker{ display: none; }
+details.reveal summary code{
+  background: none; border: 0; padding: 0; color: var(--g-accent-text);
+  font-size: 0.8rem; white-space: normal; overflow-wrap: anywhere;
+}
+details.reveal summary::after{
+  content: "\25B8  what does it do?"; font-family: var(--mono); font-size: 0.66rem;
+  letter-spacing: 0.06em; color: var(--ink-soft);
+}
+details.reveal[open]{ border-color: var(--cyan); background: var(--bg-2); }
+details.reveal[open] summary::after{ content: "\25BE  it does this:"; color: var(--g-cyan-text); }
+details.reveal p{ margin: 0; padding: 0 0.8rem 0.75rem; font-size: 0.9rem; color: var(--ink); }
+/* "open all": a real button, with an arrow that matches the cards (guide.js keeps the label true) */
+.mini{
+  font-family: var(--mono); font-size: 0.74rem; color: var(--ink); background: var(--bg-3);
+  border: 1px solid var(--g-edge); padding: 0.4rem 0.85rem; min-height: 2rem; cursor: pointer;
+}
+.mini::before{ content: "\25B8  "; color: var(--g-accent-text); }
+.mini[aria-expanded="true"]::before{ content: "\25BE  "; }
+
+/* ---- link list (docs) ---- */
+ul.links{ list-style: none; padding: 0; margin: 0.8rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+ul.links li{ padding-left: 1.3rem; position: relative; color: var(--ink-soft); }
+ul.links li::before{ content: "\2192"; position: absolute; left: 0; color: var(--g-cyan-text); font-family: var(--mono); }
+ul.links .src{ font-family: var(--mono); font-size: 0.68rem; color: var(--ink-dim); margin-left: 0.35rem; }
+
+/* ---- map cards (hub) ---- */
+.map{ display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.9rem; margin: 1rem 0; }
+.card{
+  position: relative; display: flex; flex-direction: column; gap: 0.35rem; padding: 0.95rem 1.05rem 1rem;
+  background: var(--bg-2); border: 1px solid var(--g-edge); border-left: 3px solid var(--accent-dim);
+  text-decoration: none; color: inherit;
+}
+/* `main a` above underlines links in text; whole-card links must not inherit that */
+a.card, a.hw{ color: inherit; text-decoration: none; }
+a.card{ transition: border-color 0.15s ease, background 0.15s ease; }
+.card .no{ font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.14em; color: var(--g-accent-text); }
+.card .nm{ font-family: var(--display); font-weight: 700; font-size: 1.15rem; text-transform: uppercase; color: var(--ink); line-height: 1.15; }
+.card .ds{ font-size: 0.88rem; color: var(--ink-soft); }
+.card .prog{ font-family: var(--mono); font-size: 0.66rem; color: var(--g-cyan-text); margin-top: auto; }
+.card .time{ position: absolute; right: 0.9rem; top: 0.85rem; font-family: var(--mono); font-size: 0.64rem; color: var(--ink-dim); }
+/* a chapter that is not written yet: visible on the map, not a link.
+   It recedes by colour and an empty background, not opacity (opacity fails contrast). */
+.card.soon{ border-left-color: var(--line-2); border-style: dashed; background: transparent; }
+.card.soon .nm, .card.soon .ds{ color: var(--ink-soft); }
+.card.soon .no, .card.soon .prog{ color: var(--ink-dim); }
+
+/* ---- homework: optional practice on interactive learning sites ---- */
+.homework{ display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.8rem; margin: 1rem 0; }
+.hw{
+  position: relative; display: flex; flex-direction: column; gap: 0.3rem; padding: 0.9rem 1rem 1rem;
+  background: var(--bg-2); border: 1px solid var(--g-edge); border-top: 3px solid var(--good);
+}
+a.hw{ transition: border-color 0.15s ease, background 0.15s ease; }
+/* the map's legend shows what a homework card looks like; dashed, because it is not a link itself */
+.hw-sample{
+  display: flex; flex-direction: column; gap: 0.3rem; padding: 0.9rem 1rem 1rem;
+  border: 1px dashed var(--line-2); border-top: 3px solid var(--good);
+}
+.hw-sample .kind, .hw .kind{
+  align-self: flex-start; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--bg); background: var(--good); padding: 0.1rem 0.45rem;
+}
+.hw .kind.read{ background: var(--ink-dim); }
+.hw .site{ font-family: var(--mono); font-size: 0.7rem; color: var(--ink-dim); }
+.hw .nm{ font-family: var(--display); font-weight: 700; font-size: 1.1rem; text-transform: uppercase; color: var(--ink); line-height: 1.15; }
+a.hw .nm::after{ content: " \2197"; color: var(--good); }
+.hw .ds, .hw-sample .ds{ font-size: 0.88rem; color: var(--ink-soft); }
+.hw .facts{ font-family: var(--mono); font-size: 0.66rem; color: var(--g-cyan-text); margin-top: auto; padding-top: 0.2rem; }
+
+/* ---- legend of the boxes (hub) ---- */
+.legend{ display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.7rem; margin: 1rem 0; }
+.legend > *{ margin: 0; }
+.legend .tldr, .legend .remember{ padding: 0.8rem 1.1rem; }
+.legend .tldr li{ font-size: 0.95rem; }
+
+/* ---- prev / next pager ---- */
+.pager{ display: flex; justify-content: space-between; gap: 1rem; margin: 2.4rem 0 1.6rem; flex-wrap: wrap; }
+.pager a, .pager .soon{
+  flex: 1 1 220px; display: block; padding: 0.8rem 1rem; border: 1px solid var(--g-edge); background: var(--bg-2);
+  text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 700; text-transform: uppercase;
+}
+.pager a span, .pager .soon span{ display: block; font-family: var(--mono); font-weight: 400; font-size: 0.66rem; letter-spacing: 0.12em; color: var(--ink-dim); }
+.pager .next{ text-align: right; }
+.pager .soon{ border-style: dashed; color: var(--ink-dim); }
+
+/* ---- small page-progress counter in the top bar ---- */
+.page-prog{ font-family: var(--mono); font-size: 0.7rem; color: var(--ink-dim); letter-spacing: 0.08em; }
+.page-prog b{ color: var(--g-cyan-text); font-weight: 500; }
+
+/* ============ quick checks (quizzes) ============ */
+.lab{
+  position: relative; margin: 1.6rem 0; padding: 1.1rem 1.3rem 1.2rem;
+  border: 1px solid var(--line-2); background: var(--bg-2);
+}
+.lab::before, .lab::after{ content: ""; position: absolute; width: 10px; height: 10px; }
+.lab::before{ top: -1px; left: -1px; border-top: 2px solid var(--cyan); border-left: 2px solid var(--cyan); }
+.lab::after{ bottom: -1px; right: -1px; border-bottom: 2px solid var(--cyan); border-right: 2px solid var(--cyan); }
+.lab-label{ font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; color: var(--g-cyan-text); margin: 0 0 0.6rem; }
+.lab-label::before{ content: "TRY IT // "; color: var(--ink-dim); }
+.opts{ display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0; }
+.opts button{
+  font-family: var(--sans); font-size: 0.92rem; color: var(--ink); background: var(--bg-3);
+  border: 1px solid var(--g-edge); padding: 0.5rem 0.85rem; cursor: pointer; text-align: left;
+  transition: border-color 0.12s ease, color 0.12s ease;
+}
+.opts button:disabled{ cursor: default; }
+.quiz .q{ color: var(--ink); font-weight: 600; margin: 0; }
+.quiz button.right{ border-color: var(--cyan); color: var(--g-cyan-text); }
+.quiz button.right::after{ content: "  correct"; font-family: var(--mono); font-size: 0.7rem; }
+.quiz button.wrong{ border-color: var(--accent-dim); color: var(--ink-dim); text-decoration: line-through; }
+.quiz button.wrong::after{ content: "  nope, try again"; font-family: var(--mono); font-size: 0.7rem; text-decoration: none; display: inline-block; }
+.quiz .why{ margin: 0.4rem 0 0; color: var(--ink-soft); border-left: 2px solid var(--cyan); padding-left: 0.7rem; }
+.quiz + .quiz{ margin-top: -0.6rem; }
+
+/* ============ every clickable thing: one standard (2026-11-29) ============
+   at rest: an edge you can see (--g-edge, 3:1+) or an underline
+   hover:   orange edge + a 1px inner ring (thicker, so not colour alone) + a lighter fill
+   pressed: a darker fill
+   focus:   a 2px orange ring for keyboard users
+   The top bar's "← map" and the footer link become small framed buttons on guide pages, and the
+   site's theme / back-to-top buttons get the same edge (the site's own edge is about 2:1). */
+.topbar > a, footer a{
+  display: inline-flex; align-items: center; min-height: 1.75rem; padding: 0.25rem 0.65rem;
+  border: 1px solid var(--g-edge); text-decoration: none;
+}
+footer a{ color: var(--g-accent-text); }
+.theme-toggle, .to-top{ border-color: var(--g-edge); }
+
+.mini:hover, .copy-btn:hover, .opts button:hover:not(:disabled), .pager a:hover, a.card:hover, a.hw:hover,
+.tick-hit:hover, .topbar > a:hover, footer a:hover, .theme-toggle:hover, .to-top:hover,
+details.reveal:has(> summary:hover), details.deeper:has(> summary:hover){
+  border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent);
+}
+.mini:hover, .copy-btn:hover, .opts button:hover:not(:disabled), .pager a:hover, a.card:hover, a.hw:hover,
+.tick-hit:hover, .topbar > a:hover, footer a:hover, .theme-toggle:hover, .to-top:hover,
+details.reveal > summary:hover, details.deeper > summary:hover{
+  background: var(--g-hover-bg); color: var(--g-accent-text);
+}
+details.reveal > summary:hover code{ color: var(--g-accent-text); }
+.mini:active, .copy-btn:active, .opts button:active:not(:disabled), .pager a:active, a.card:active, a.hw:active,
+.tick-hit:active, .topbar > a:active, footer a:active, .theme-toggle:active, .to-top:active,
+details.reveal > summary:active, details.deeper > summary:active{
+  background: var(--g-press-bg);
+}
+
+/* small dim labels inside a control stay readable on the hover and pressed fills
+   (measured by contrast.browser.js: --ink-dim fell to 3.76:1 on the dark hover fill, 4.35:1 pressed in light) */
+a.card:is(:hover, :active) .time, a.hw:is(:hover, :active) .site, .pager a:is(:hover, :active) span{ color: var(--ink-soft); }
+
+/* the "copied" state must still show while the mouse is on the button you just clicked */
+.copy-btn.done, .copy-btn.done:hover{ color: var(--g-cyan-text); border-color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); }
+
+/* keyboard focus stays visible on everything clickable */
+:is(a, button, summary, input):focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce){
+  a.card, a.hw, .pager a, .opts button{ transition: none; }
+}

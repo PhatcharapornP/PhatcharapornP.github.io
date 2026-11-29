@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>03 HTML &amp; CSS in 5 minutes — Portfolio caveman guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=20261129a">
+<link rel="stylesheet" href="guide.css?v=1">
+<script src="../../theme.js?v=20260710a"></script>
+<script src="guide.js?v=1"></script>
+</head>
+<body data-page="03-html-and-css">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="wrap">
+  <nav class="topbar" aria-label="Breadcrumb">
+    <a href="index.html">&larr; map</a>
+    <span class="topbar-right"><span class="crumb-current">learn / 03 html &amp; css</span><span class="page-prog"></span><button class="theme-toggle" type="button" aria-label="Toggle light or dark theme"></button></span>
+  </nav>
+
+  <div id="guide-payload">
+  <header>
+    <p class="eyebrow">Learn &middot; 03 of 10 &middot; about 10 min</p>
+    <h1>HTML &amp; CSS in 5 minutes</h1>
+    <p class="lede">A website is only two languages. Learn to read them now, and every code block later stops looking like magic runes.</p>
+  </header>
+
+  <div class="tldr"><ul>
+    <li><strong>HTML builds bare boxes</strong> and puts your words in them. <strong>CSS is a list of paint rules</strong> for those boxes.</li>
+    <li><strong>One nickname line joins them:</strong> a <code>class</code> on the box, a matching <code>.name</code> in the CSS, and one <code>&lt;link&gt;</code> line to load the CSS.</li>
+    <li><strong>You do not memorise this.</strong> You copy a working block, swap the words, and look at the result.</li>
+  </ul></div>
+
+  <main id="main">
+  <section id="s01">
+    <div class="section-head"><span class="tag">01</span><h2>HTML = boxes and words</h2></div>
+    <p>HTML stands for HyperText Markup Language. A web page is boxes stacked and nested inside boxes. HTML draws them with <strong>tags</strong>: little labels written inside angle brackets <code>&lt; &gt;</code>. One tag looks like this:</p>
+<pre><code>&lt;h1&gt;My Name&lt;/h1&gt;</code></pre>
+    <ul class="hud-list">
+      <li><code>&lt;h1&gt;</code> is the <strong>opening tag</strong>: "a big heading starts here".</li>
+      <li><strong>My Name</strong> is the content, the part a human actually reads.</li>
+      <li><code>&lt;/h1&gt;</code> is the <strong>closing tag</strong>. The <strong>slash</strong> <code>/</code> means "the heading ends here".</li>
+    </ul>
+    <p>Four rules cover almost all of it:</p>
+    <ul class="hud-list">
+      <li>Most tags come in a <strong>pair</strong> (open and close). What sits between them is what shows up.</li>
+      <li>A few tags are <strong>loners</strong>. They hold nothing and never close: <code>&lt;img&gt;</code> (a picture), <code>&lt;link&gt;</code> (loads a file) and <code>&lt;meta&gt;</code> (a setup note for the browser).</li>
+      <li>Boxes go <strong>inside</strong> boxes. This is a box holding a paragraph: <code>&lt;div&gt;&lt;p&gt;hi&lt;/p&gt;&lt;/div&gt;</code>. Putting one thing inside another is called <strong>nesting</strong>.</li>
+      <li>A tag can carry extra notes called <strong>attributes</strong>, written inside the opening tag:</li>
+    </ul>
+<pre><code>&lt;a href="about.html"&gt;About&lt;/a&gt;      &lt;!-- href = WHERE the link goes --&gt;
+&lt;img src="cat.jpg" alt="a cat"&gt;     &lt;!-- src = WHICH picture; alt = describe it in words --&gt;
+&lt;div class="card"&gt; ... &lt;/div&gt;        &lt;!-- class = a NICKNAME (the important one) --&gt;</code></pre>
+    <p>The <code>&lt;!-- ... --&gt;</code> parts are comments: notes for humans that the browser skips. The <code>alt</code> text is what a screen reader (a program that reads pages aloud for blind visitors) says, and what shows if the picture fails to load.</p>
+    <div class="note"><p><code>class="card"</code> is a nickname you stick on a box, so the paint file can find it later. This one attribute is how HTML and CSS hold hands. Remember it above all else.</p></div>
+
+    <h3>Head and body</h3>
+    <p>Every page has the same skeleton: a <strong>head</strong> (invisible setup) and a <strong>body</strong> (everything you see):</p>
+<pre><code>&lt;head&gt;   page title, font links, the link to your style file. Nobody SEES this.
+&lt;body&gt;   headings, text, pictures, cards. Everything a human looks at.</code></pre>
+
+    <h3>The dozen tags you will actually use</h3>
+    <p>Tap a card to see what each one does.</p>
+    <p><button type="button" class="mini" data-reveal-all="tag-list">open all</button></p>
+    <div class="reveals" id="tag-list">
+      <details class="reveal"><summary><code>&lt;h1&gt; &lt;h2&gt; &lt;h3&gt;</code></summary><p>Headings, from biggest to smaller. Use one <code>h1</code> per page, for the page's main title.</p></details>
+      <details class="reveal"><summary><code>&lt;p&gt;</code></summary><p>A paragraph of text.</p></details>
+      <details class="reveal"><summary><code>&lt;div&gt;</code></summary><p>A plain box. The workhorse: it holds other things so you can style or move them as a group.</p></details>
+      <details class="reveal"><summary><code>&lt;span&gt;</code></summary><p>A small piece inside a line, for example to colour one word inside a sentence.</p></details>
+      <details class="reveal"><summary><code>&lt;a&gt;</code></summary><p>A link you can click. Its <code>href</code> attribute says where it goes.</p></details>
+      <details class="reveal"><summary><code>&lt;img&gt;</code></summary><p>A picture. A loner: <code>src</code> says which file, <code>alt</code> describes it.</p></details>
+      <details class="reveal"><summary><code>&lt;ul&gt; &lt;li&gt;</code></summary><p>A bullet list (<code>ul</code>) and each bullet in it (<code>li</code>).</p></details>
+      <details class="reveal"><summary><code>&lt;button&gt;</code></summary><p>A clickable button.</p></details>
+      <details class="reveal"><summary><code>&lt;link&gt;</code></summary><p>A loner in the head. Loads another file, such as your CSS.</p></details>
+      <details class="reveal"><summary><code>&lt;meta&gt;</code></summary><p>A loner in the head. A setup note for the browser, such as which letters the page uses.</p></details>
+    </div>
+  </section>
+
+  <section id="s02">
+    <div class="section-head"><span class="tag">02</span><h2>CSS = paint rules</h2></div>
+    <p>CSS stands for Cascading Style Sheets. HTML gave you bare boxes. CSS is a list of <strong>rules</strong>, each one saying "find these boxes and make them look like this". One rule:</p>
+<pre><code>.card {
+  background: #14171D;
+  padding: 16px;
+}</code></pre>
+    <ul class="hud-list">
+      <li><code>.card</code> is the <strong>selector</strong>: WHO to paint.</li>
+      <li><code>{ }</code> The paint goes inside the curly braces.</li>
+      <li><code>background: #14171D;</code> is one instruction: a <em>property</em> (what to change), a colon, a <em>value</em> (what to change it to), and a <strong>semicolon</strong>. Every instruction ends with a semicolon. A forgotten one is the classic typo.</li>
+    </ul>
+
+    <h3>Selectors: how to point at boxes</h3>
+    <p><button type="button" class="mini" data-reveal-all="selector-list">open all</button></p>
+    <div class="reveals" id="selector-list">
+      <details class="reveal"><summary><code>h1 { }</code></summary><p>Every <code>&lt;h1&gt;</code> heading on the page. A bare tag name means "all of those".</p></details>
+      <details class="reveal"><summary><code>.card { }</code></summary><p>Every box wearing <code>class="card"</code>. <strong>The dot means "nickname".</strong></p></details>
+      <details class="reveal"><summary><code>body { }</code></summary><p>The whole visible page. Many settings made here, like the font, flow down to everything inside it.</p></details>
+    </div>
+
+    <h3>The paint instructions you will use most</h3>
+    <p><button type="button" class="mini" data-reveal-all="prop-list">open all</button></p>
+    <div class="reveals" id="prop-list">
+      <details class="reveal"><summary><code>color</code></summary><p>The text colour.</p></details>
+      <details class="reveal"><summary><code>background</code></summary><p>The fill behind the box.</p></details>
+      <details class="reveal"><summary><code>padding</code></summary><p>Cushion <strong>inside</strong> the box, between the border and the content.</p></details>
+      <details class="reveal"><summary><code>margin</code></summary><p>Gap <strong>outside</strong> the box, between it and its neighbours.</p></details>
+      <details class="reveal"><summary><code>border</code></summary><p>The outline line around the box.</p></details>
+      <details class="reveal"><summary><code>font-family</code></summary><p>Which font to use.</p></details>
+      <details class="reveal"><summary><code>width / max-width</code></summary><p>How wide the box is. <code>max-width</code> sets a ceiling: it can be narrower (on a phone) but never wider.</p></details>
+      <details class="reveal"><summary><code>display: flex</code></summary><p>Lays the boxes inside it out in a row (those inner boxes are its "children"). The standard way to line things up.</p></details>
+    </div>
+  </section>
+
+  <section id="s03">
+    <div class="section-head"><span class="tag">03</span><h2>The box model</h2></div>
+    <p>Knowing the <strong>box model</strong> is most of not fighting CSS. Every box is four nested layers, from the inside out: content, padding, border, margin.</p>
+    <figure class="diagram"><div class="scroll">
+      <svg viewBox="0 0 560 300" role="img" aria-labelledby="bm-t bm-d">
+        <title id="bm-t">The box model</title>
+        <desc id="bm-d">Four nested rectangles. In the middle, the content: your text or picture. Around it, padding: cushion inside. Around that, the border: the visible outline. On the outside, margin: the gap between this box and its neighbours.</desc>
+        <rect x="20" y="8" width="520" height="284" class="d-box"/>
+        <text x="280" y="27" text-anchor="middle" class="d-lbl">MARGIN</text>
+        <text x="280" y="43" text-anchor="middle" class="d-s">gap outside, to the neighbours</text>
+        <rect x="60" y="52" width="440" height="198" class="d-box-hot"/>
+        <text x="280" y="70" text-anchor="middle" class="d-lbl">BORDER: the visible line</text>
+        <rect x="84" y="78" width="392" height="146" class="d-box"/>
+        <text x="280" y="96" text-anchor="middle" class="d-lbl">PADDING</text>
+        <text x="280" y="112" text-anchor="middle" class="d-s">cushion inside, around the content</text>
+        <rect x="150" y="124" width="260" height="54" class="d-box-cool"/>
+        <text x="280" y="148" text-anchor="middle" class="d-t">CONTENT</text>
+        <text x="280" y="167" text-anchor="middle" class="d-s">your text or picture</text>
+      </svg></div>
+      <figcaption>Padding is inside the line, margin is outside it. Mix them up and spacing goes wrong.</figcaption>
+    </figure>
+  </section>
+
+  <section id="s04">
+    <div class="section-head"><span class="tag">04</span><h2>Colours and variables</h2></div>
+    <p>A colour like <code>#E8752E</code> is a colour's secret code, called <strong>hex</strong>: a hash sign then six characters, two each for how much red, green and blue. You never memorise them. You copy them from a colour picker or from the real site.</p>
+    <p><strong>Variables</strong> are the one clever trick, and they save your life. Name a colour once, at the very top of the CSS:</p>
+<pre><code>:root {
+  --accent: #E8752E;   /* name the orange once */
+}</code></pre>
+    <p><code>:root</code> means "the whole page". <code>--accent</code> is a name you made up (names start with two dashes). Now anywhere you want that colour, write <code>var(--accent)</code> instead of the code:</p>
+<pre><code>h1 { color: var(--accent); }
+.card { border: 2px solid var(--accent); }</code></pre>
+    <p>Change the colour in that <strong>one</strong> place and it updates everywhere at once. That is why the whole site shares a single look.</p>
+    <div class="real"><p>The live <code>style.css</code> opens with a <code>:root</code> block that names its colours as variables, for example <code>--bg: #050608</code> (the near-black page), <code>--accent: #E8752E</code> (the orange) and <code>--cyan: #4FD1D9</code>. A few lines further down, a block named <code>:root[data-theme="light"]</code> gives the <em>same names</em> new values for the light theme, for example <code>--bg: #F0EEE8</code> and <code>--accent: #A24714</code>. The theme switch just flips one setting on the page, and every colour follows. Checked in the first 50 lines of the live <code>style.css</code> on 2026-11-29.</p></div>
+  </section>
+
+  <section id="s05">
+    <div class="section-head"><span class="tag">05</span><h2>How the two hold hands</h2></div>
+<pre><code>HTML:  &lt;div class="card"&gt;...&lt;/div&gt;                 &lt;- the box wears the nickname "card"
+CSS:   .card { background: #14171D; }               &lt;- a paint rule for anything named "card"
+GLUE:  &lt;link rel="stylesheet" href="style.css"&gt;    &lt;- goes in &lt;head&gt;; loads the rules</code></pre>
+    <p>That is the whole handshake. HTML makes boxes and gives them nicknames. CSS paints anything with a nickname. One <code>&lt;link&gt;</code> line loads the paint. Everything later in this guide is just doing this a lot.</p>
+    <div class="note"><p>You do <strong>not</strong> memorise any of this. You copy a working block, swap the words, and look at the result in the browser. Every programmer keeps a tab open to copy from. Do that and you already are one.</p></div>
+  </section>
+
+  <section id="s06">
+    <div class="section-head"><span class="tag">06</span><h2>Try it</h2></div>
+    <p>A tiny test page. Here the CSS sits inside the page itself, between <code>&lt;style&gt;</code> tags, so you need only one file. Real sites keep CSS in its own file, as you will in <a href="05-starter-files.html">chapter 05</a>.</p>
+<pre class="copy"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My try page&lt;/title&gt;
+  &lt;style&gt;
+    :root { --accent: #E8752E; }
+    h1 { color: var(--accent); }
+    .card {
+      background: #14171D;
+      color: #E7E9EC;
+      padding: 16px;
+      margin: 24px;
+      border: 2px solid var(--accent);
+      max-width: 300px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello&lt;/h1&gt;
+  &lt;div class="card"&gt;
+    &lt;p&gt;I am a box with a nickname.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    <ol class="quest" id="try">
+      <li><strong>Make the file.</strong> In your code editor (<a href="02-tools.html">chapter 02</a>), make a new file named <code>try.html</code> anywhere, for example on your desktop. Check the name ends in <code>.html</code>, not <code>.txt</code>. (Windows can hide file endings; <a href="05-starter-files.html">chapter 05</a> shows how to turn them on.)</li>
+      <li><strong>Paste the code above and save.</strong> Use the copy button on the block.</li>
+      <li data-local><strong>Open it in your browser.</strong> Double-click the file. You should see an orange "Hello" and a dark box with an orange border.</li>
+      <li><strong>Change one colour.</strong> In the file, change <code>#E8752E</code> to <code>#4FD1D9</code> (cyan), save, and refresh the browser tab. The heading and the border both change, because both use the variable.</li>
+      <li><strong>Change the padding.</strong> Make <code>padding: 16px;</code> into <code>padding: 40px;</code>, save, refresh. The cushion inside the box grows. (<code>px</code> means pixels: tiny dots on the screen.)</li>
+    </ol>
+  </section>
+
+  <section id="s07">
+    <div class="section-head"><span class="tag">07</span><h2>Check yourself</h2></div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 1 of 3</p>
+      <p class="q">In CSS, what does the dot in <code>.card { }</code> mean?</p>
+      <div class="opts"><button type="button">It ends the rule</button><button type="button" data-ok>The nickname (class) "card"</button><button type="button">It is a comment</button></div>
+      <p class="why" hidden>A dot means "every box wearing this class nickname". Without the dot, <code>card</code> would look for a tag named card.</p>
+    </div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 2 of 3</p>
+      <p class="q">You want more empty space between a box's text and its border. Which do you change?</p>
+      <div class="opts"><button type="button" data-ok>padding</button><button type="button">margin</button><button type="button">color</button></div>
+      <p class="why" hidden>Padding is the cushion inside the border. Margin is the gap outside it.</p>
+    </div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 3 of 3</p>
+      <p class="q">Ten rules use <code>var(--accent)</code>. You change <code>--accent</code> once in <code>:root</code>. What happens?</p>
+      <div class="opts"><button type="button">Nothing until you edit all ten rules</button><button type="button" data-ok>All ten update at once</button><button type="button">Only the first one updates</button></div>
+      <p class="why" hidden>That is the point of a variable: one name, one place to change it.</p>
+    </div>
+  </section>
+
+  <section id="s08">
+    <div class="section-head"><span class="tag">08</span><h2>Homework (pick one)</h2></div>
+    <p>Optional. Pick <strong>one</strong>, give it 20 minutes, then come back. Doing beats reading.</p>
+    <div class="homework">
+      <a class="hw" href="https://flukeout.github.io/" target="_blank" rel="noopener">
+        <span class="kind">interactive</span>
+        <span class="site">flukeout.github.io</span>
+        <span class="nm">CSS Diner</span>
+        <span class="ds">A selectors game. Type a CSS selector to pick the right items on the table; get it right and you advance to the next level.</span>
+        <span class="facts">free</span>
+      </a>
+      <a class="hw" href="https://www.freecodecamp.org/learn/responsive-web-design-v9/quiz-basic-html/quiz-basic-html" target="_blank" rel="noopener">
+        <span class="kind">interactive</span>
+        <span class="site">freeCodeCamp</span>
+        <span class="nm">Basic HTML Quiz</span>
+        <span class="ds">A 20-question quiz on basic HTML, in your browser (you pass with 18). It goes a bit beyond this page, so a few questions will be new: that is normal, not failing.</span>
+        <span class="facts">free</span>
+      </a>
+      <a class="hw" href="https://web.dev/learn/css" target="_blank" rel="noopener">
+        <span class="kind read">read</span>
+        <span class="site">web.dev (Google)</span>
+        <span class="nm">Learn CSS</span>
+        <span class="ds">Lessons to read when you want the why behind CSS. Skim it, do not read it all at once.</span>
+        <span class="facts">free</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="remember"><ol>
+    <li>HTML is boxes and words. CSS is paint rules. A <code>class</code> nickname joins them.</li>
+    <li>Padding is inside the border, margin is outside it.</li>
+    <li>Name a colour once with a variable, use <code>var(--name)</code> everywhere, change it in one place.</li>
+  </ol></div>
+
+  <nav class="pager" aria-label="Previous and next page">
+    <a class="prev" href="02-tools.html"><span>&larr; back</span>02 Get your tools</a>
+    <a class="next" href="04-github-repo.html"><span>next &rarr;</span>04 The GitHub "magic repo"</a>
+  </nav>
+  </main>
+  </div>
+
+  <footer><span>Portfolio caveman guide &middot; checked 2026-11-29</span><a href="index.html">back to map</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>06 The Division look — Portfolio caveman guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=20261129a">
+<link rel="stylesheet" href="guide.css?v=1">
+<script src="../../theme.js?v=20260710a"></script>
+<script src="guide.js?v=1"></script>
+</head>
+<body data-page="06-division-look">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="wrap">
+  <nav class="topbar" aria-label="Breadcrumb">
+    <a href="index.html">&larr; map</a>
+    <span class="topbar-right"><span class="crumb-current">learn / 06 division look</span><span class="page-prog"></span><button class="theme-toggle" type="button" aria-label="Toggle light or dark theme"></button></span>
+  </nav>
+
+  <div id="guide-payload">
+  <header>
+    <p class="eyebrow">Learn &middot; 06 of 10 &middot; about 10 min</p>
+    <h1>The Division look</h1>
+    <p class="lede"><a href="05-starter-files.html">Chapter 05</a> left you a plain page. Today you paint it: a near-black page, one orange, one cyan, and a button that switches the whole site between dark and light.</p>
+  </header>
+
+  <div class="tldr"><ul>
+    <li><strong>The look is five ideas:</strong> a near-black page, one orange, one cyan, small machine-style labels, and tiny orange corner marks on boxes.</li>
+    <li><strong>Every colour gets a name once</strong> at the top of style.css (the file that holds the looks), then every rule uses the name. Change a colour in one place and the whole site changes. A named value like this is called a <em>token</em>.</li>
+    <li><strong>The light/dark button remembers your choice</strong> in the browser, so it is still there after you reload.</li>
+  </ul></div>
+
+  <main id="main">
+  <section id="s01">
+    <div class="section-head"><span class="tag">01</span><h2>The look in one picture</h2></div>
+    <p>The whole identity is small. Everything on the real site is built from these few colours, in two sets: one for the dark page (the default) and one for the light page.</p>
+    <figure class="diagram"><div class="scroll">
+      <svg viewBox="0 0 560 240" role="img" aria-labelledby="pal-t pal-d">
+        <title id="pal-t">The colour names and their dark and light values</title>
+        <desc id="pal-d">Two rows of six colour swatches. The dark row: near-black page, dark card, lighter card, light grey text, orange, cyan. The light row: warm paper page, white card, sand card, near-black text, deeper orange, deeper cyan.</desc>
+        <text x="10" y="50" class="d-h">dark</text>
+        <rect x="120" y="30" width="64" height="44" class="d-box" style="fill:#050608"/>
+        <rect x="192" y="30" width="64" height="44" class="d-box" style="fill:#14171D"/>
+        <rect x="264" y="30" width="64" height="44" class="d-box" style="fill:#1C212A"/>
+        <rect x="336" y="30" width="64" height="44" class="d-box" style="fill:#E7E9EC"/>
+        <rect x="408" y="30" width="64" height="44" class="d-box" style="fill:#E8752E"/>
+        <rect x="480" y="30" width="64" height="44" class="d-box" style="fill:#4FD1D9"/>
+        <text x="10" y="150" class="d-h">light</text>
+        <rect x="120" y="130" width="64" height="44" class="d-box" style="fill:#F0EEE8"/>
+        <rect x="192" y="130" width="64" height="44" class="d-box" style="fill:#FFFFFF"/>
+        <rect x="264" y="130" width="64" height="44" class="d-box" style="fill:#E7E3D9"/>
+        <rect x="336" y="130" width="64" height="44" class="d-box" style="fill:#17181A"/>
+        <rect x="408" y="130" width="64" height="44" class="d-box" style="fill:#A24714"/>
+        <rect x="480" y="130" width="64" height="44" class="d-box" style="fill:#0B6E75"/>
+        <text x="152" y="96" text-anchor="middle" class="d-s">--bg</text>
+        <text x="224" y="96" text-anchor="middle" class="d-s">--bg-2</text>
+        <text x="296" y="96" text-anchor="middle" class="d-s">--bg-3</text>
+        <text x="368" y="96" text-anchor="middle" class="d-s">--ink</text>
+        <text x="440" y="96" text-anchor="middle" class="d-s">--accent</text>
+        <text x="512" y="96" text-anchor="middle" class="d-s">--cyan</text>
+        <text x="152" y="196" text-anchor="middle" class="d-s">--bg</text>
+        <text x="224" y="196" text-anchor="middle" class="d-s">--bg-2</text>
+        <text x="296" y="196" text-anchor="middle" class="d-s">--bg-3</text>
+        <text x="368" y="196" text-anchor="middle" class="d-s">--ink</text>
+        <text x="440" y="196" text-anchor="middle" class="d-s">--accent</text>
+        <text x="512" y="196" text-anchor="middle" class="d-s">--cyan</text>
+        <text x="280" y="230" text-anchor="middle" class="d-s">same names in both rows: only the values change</text>
+      </svg></div>
+      <figcaption>The names stay the same; the theme switch swaps the values behind them.</figcaption>
+    </figure>
+    <ul class="hud-list">
+      <li><strong>Page and cards:</strong> three dark surfaces, so a card can sit on the page and a chip can sit on a card.</li>
+      <li><strong>One orange (<code>--accent</code>):</strong> rare: section numbers, small labels, the colour of something when your mouse is over it. If everything is orange, nothing stands out.</li>
+      <li><strong>One cyan (<code>--cyan</code>):</strong> rarer still. Small tech tags and durations.</li>
+      <li><strong>Mono labels:</strong> small text in a monospace font (every letter the same width, like code or a game HUD readout).</li>
+      <li><strong>Corner brackets:</strong> two orange L-shapes on opposite corners of a box.</li>
+    </ul>
+  </section>
+
+  <section id="s02">
+    <div class="section-head"><span class="tag">02</span><h2>Colours get names (tokens)</h2></div>
+    <p>A <strong>token</strong> here means a CSS <em>custom property</em>: a name you invent, starting with two dashes, that holds a value. You write it once, then use it anywhere with <code>var(--name)</code>. Paste this block at the very top of <code>style.css</code>. It is the real site's block, comments and all.</p>
+<pre class="copy"><code>:root{
+  --bg: #050608;
+  --bg-2: #14171D;
+  --bg-3: #1C212A;
+  --line: #272C35;
+  --line-2: #434B57;
+  --grid: #131519;
+  --hatch: rgba(255, 255, 255, 0.035);
+  --shadow: rgba(0, 0, 0, 0.45);
+  --ink: #E7E9EC;
+  --ink-soft: #9198A1;
+  --ink-dim: #7E858F;   /* raised from #5C636B: WCAG AA — 2.95:1 on cards failed 4.5:1 */
+  --accent: #E8752E;
+  --accent-dim: #8C4A1E;
+  --accent-glow: rgba(232, 117, 46, 0.22);
+  --cyan: #4FD1D9;
+  --bg-hover: #262C37;  /* was #1C212A, the same as --bg-3: a hover onto it changed nothing (2026-11-29) */
+  --edge: #6E7681;      /* outline of things you can click: 3:1+ on every background (--line-2 is ~2:1) */
+  --max: 920px;
+  --mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --display: 'Rajdhani', 'Arial Narrow', sans-serif;
+  --sans: 'Public Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* ---- light theme (toggle via [data-theme="light"] on &lt;html&gt;) ---- */
+:root[data-theme="light"]{
+  --bg: #F0EEE8;
+  --bg-2: #FFFFFF;
+  --bg-3: #E7E3D9;
+  --line: #D0CABA;
+  --line-2: #ABA48E;
+  --grid: #E0DBCF;
+  --hatch: rgba(0, 0, 0, 0.045);
+  --shadow: rgba(46, 40, 28, 0.14);
+  --ink: #17181A;
+  --ink-soft: #4D4F53;
+  --ink-dim: #6A6760;   /* darkened from #83807A: WCAG AA on the light paper bg */
+  --accent: #A24714;    /* darkened from #C85A1E: small orange text measured 3.67:1 (WCAG AA needs 4.5) */
+  --accent-dim: #E8752E;
+  --accent-glow: rgba(200, 90, 30, 0.14);
+  --cyan: #0B6E75;      /* darkened from #0D7A82: 4.39:1 as small text on the paper background */
+  --bg-hover: #FFF6ED;
+  --edge: #7F786A;
+}</code></pre>
+    <p>Tap a line to see what it means.</p>
+    <p><button type="button" class="mini" data-reveal-all="token-lines">open all</button></p>
+    <div class="reveals" id="token-lines">
+      <details class="reveal"><summary><code>:root{ &hellip; }</code></summary><p><code>:root</code> means the very top of the page: the <code>&lt;html&gt;</code> tag. Names declared there can be used by every rule below, on every element.</p></details>
+      <details class="reveal"><summary><code>--bg: #050608;</code></summary><p>The page background, near-black. The <code>#050608</code> is a hex colour: <code>#</code> plus six digits that say how much red, green and blue to mix (two digits each).</p></details>
+      <details class="reveal"><summary><code>--bg-2</code> and <code>--bg-3</code></summary><p>Two slightly lighter surfaces: <code>--bg-2</code> for cards and panels, <code>--bg-3</code> for small things that sit on a card, like chips and code.</p></details>
+      <details class="reveal"><summary><code>--line</code> and <code>--line-2</code></summary><p>Border colours. <code>--line</code> is quiet, <code>--line-2</code> is a brighter border for things that should stand out a little.</p></details>
+      <details class="reveal"><summary><code>--grid: #131519;</code></summary><p>The colour of the faint grid lines drawn on the page background (<a href="#s04">section 04</a>). It is a token on purpose: in light mode the grid has to change too.</p></details>
+      <details class="reveal"><summary><code>--hatch: rgba(255, 255, 255, 0.035);</code></summary><p><code>rgba</code> is red, green, blue, plus <em>alpha</em>: how see-through the colour is (0 = invisible, 1 = solid). This is white at 3.5% strength: a barely-there stripe pattern.</p></details>
+      <details class="reveal"><summary><code>--shadow</code></summary><p>The colour of drop shadows behind cards: black at 45% in dark mode.</p></details>
+      <details class="reveal"><summary><code>--ink</code>, <code>--ink-soft</code>, <code>--ink-dim</code></summary><p>Text colours, bright to dim. "Ink" because it is the colour of the writing. The comment on <code>--ink-dim</code> in the real file says it was brightened so small text stays readable (<a href="09-check-and-ship.html">chapter 09</a> explains the test).</p></details>
+      <details class="reveal"><summary><code>--accent</code>, <code>--accent-dim</code>, <code>--accent-glow</code></summary><p>The orange, a dull orange for quiet borders, and a see-through orange used for soft glows.</p></details>
+      <details class="reveal"><summary><code>--cyan: #4FD1D9;</code></summary><p>The second colour.</p></details>
+      <details class="reveal"><summary><code>--bg-hover: #262C37;</code></summary><p>The colour a card turns when your mouse is over it. It must differ from the colour the card already has. Its comment says why: it used to be <code>#1C212A</code>, the same as <code>--bg-3</code>, so some hovers showed nothing (<a href="09-check-and-ship.html#s06">chapter 09</a>).</p></details>
+      <details class="reveal"><summary><code>--edge: #6E7681;</code></summary><p>The outline for anything you can click: buttons, link stamps, the back link. It is brighter than <code>--line-2</code> on purpose, so a button looks like a button before you touch it (at least 3 to 1 against the background).</p></details>
+      <details class="reveal"><summary><code>--max: 920px;</code></summary><p>The widest the page content may grow (<code>px</code> = pixels, the dots on screen). Not a colour, but a value used in many places, so it lives here too.</p></details>
+      <details class="reveal"><summary><code>--mono</code>, <code>--display</code>, <code>--sans</code></summary><p>Font tokens. <a href="#s03">Section 03</a> explains them.</p></details>
+      <details class="reveal"><summary><code>:root[data-theme="light"]{ &hellip; }</code></summary><p>"The html tag, when it carries the attribute <code>data-theme="light"</code>." (An <em>attribute</em> is an extra setting written inside a tag.) The same names are declared again with light values. Every rule that says <code>var(--bg)</code> now gets the light one, so one attribute flips the whole site. The switch in <a href="#s06">section 06</a> sets exactly that attribute.</p></details>
+    </div>
+    <div class="warn"><p><strong>Do not type a colour straight into a rule.</strong> A rule like <code>color: #E8752E;</code> works, but it is stuck: the light theme cannot change it, and a later palette change means hunting every copy. Always write <code>color: var(--accent);</code>.</p></div>
+    <div class="real"><p>Checked in the live <code>style.css</code> on 2026-11-29: the light block really does swap more than the greys. Its <code>--accent</code> is a deeper orange (<code>#A24714</code>) so small orange text reads on white, and its <code>--accent-dim</code> is the bright orange. The two trade places. The comments in the light block show it was darkened on 2026-11-29: the old <code>#C85A1E</code> measured 3.67 to 1 as small text, under the 4.5 line.</p></div>
+  </section>
+
+  <section id="s03">
+    <div class="section-head"><span class="tag">03</span><h2>The three fonts</h2></div>
+    <p>A <em>font</em> is the shape of the letters. The site uses three, each with one job. You loaded all three in <a href="05-starter-files.html">chapter 05</a>'s <code>&lt;head&gt;</code>; here they get names (the last three lines of <a href="#s02">the token block in section 02</a>) and jobs.</p>
+    <ul class="hud-list">
+      <li><strong><code>--display</code> = Rajdhani:</strong> big uppercase headings.</li>
+      <li><strong><code>--sans</code> = Public Sans:</strong> normal reading text.</li>
+      <li><strong><code>--mono</code> = IBM Plex Mono:</strong> anything that should look like machine data: labels, dates, chips, code.</li>
+    </ul>
+    <p>Each token holds a <em>font stack</em>: a list. If the first font is missing, the browser tries the next, so text never disappears. Here is where the real site gives headings and text their jobs. Paste it into <code>style.css</code> under the colour block:</p>
+<pre class="copy"><code>/* ---- headings ---- */
+h1, h2, h3{ font-family: var(--display); font-weight: 700; letter-spacing: 0.01em; margin: 0; }
+
+h1{
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+h2{ font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); }
+
+p{ color: var(--ink-soft); }
+p.lede{ font-size: 1.05rem; max-width: 62ch; color: var(--ink-soft); text-wrap: pretty; }</code></pre>
+    <p><button type="button" class="mini" data-reveal-all="type-lines">open all</button></p>
+    <div class="reveals" id="type-lines">
+      <details class="reveal"><summary><code>h1, h2, h3{ font-family: var(--display); &hellip; }</code></summary><p>All three heading sizes share the Rajdhani font. <code>letter-spacing</code> adds a little space between letters. <code>margin: 0</code> removes the browser's default gap around headings (a margin is empty space outside a box).</p></details>
+      <details class="reveal"><summary><code>font-size: clamp(2.2rem, 6vw, 3.4rem);</code></summary><p><code>clamp(smallest, ideal, biggest)</code> picks a size that grows with the window but never goes below or above the limits. <code>rem</code> means "times the page's base text size", and <code>6vw</code> means 6% of the window width.</p></details>
+      <details class="reveal"><summary><code>text-transform: uppercase;</code></summary><p>Shows the text in capitals. You type normal words in the HTML; the CSS shouts them.</p></details>
+      <details class="reveal"><summary><code>text-wrap: balance;</code></summary><p>When a heading wraps onto two lines, spread the words evenly instead of leaving one lonely word on the second line.</p></details>
+      <details class="reveal"><summary><code>p{ color: var(--ink-soft); }</code></summary><p>Paragraphs are a quieter grey than headings, so headings lead the eye. This is a normal use of a token inside a rule.</p></details>
+      <details class="reveal"><summary><code>p.lede{ max-width: 62ch; &hellip; }</code></summary><p>"Lede" is a newspaper word for the intro paragraph under a headline. <code>p.lede</code> means "a paragraph that has the class <code>lede</code>" (a <em>class</em> is a nickname you give an element so CSS can find it). <code>ch</code> is the width of one letter, so <code>62ch</code> is about 62 letters wide: a comfortable line length for reading.</p></details>
+    </div>
+  </section>
+
+  <section id="s04">
+    <div class="section-head"><span class="tag">04</span><h2>The page base</h2></div>
+    <p>These rules set up the page itself: the dark background with a faint grid, a soft orange glow at the top, the centred column, the link behaviour, and the skip link that <a href="05-starter-files.html">chapter 05</a> promised would hide until someone presses <kbd>Tab</kbd>. Paste them under the fonts.</p>
+<pre class="copy"><code>*{ box-sizing: border-box; }
+
+body{
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 42px 42px;
+  background-position: center top;
+}
+
+body::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(120% 90% at 50% -10%, var(--accent-glow), transparent 60%);
+  opacity: 0.5;
+}
+
+:root[data-theme="light"] body::before{ opacity: 0.3; }
+
+::selection{ background: var(--accent); color: var(--bg); }
+
+a{ color: inherit; text-decoration: none; }
+
+a:focus-visible, button:focus-visible{
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* skip-to-content link: off-screen until focused (keyboard/SR users) */
+.skip-link{
+  position: absolute; left: 0.5rem; top: -3rem; z-index: 100;
+  font-family: var(--mono); font-size: 0.8rem;
+  background: var(--accent); color: var(--bg);
+  padding: 0.5rem 0.9rem; text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus{ top: 0.5rem; }
+
+.wrap{
+  position: relative;
+  z-index: 1;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 6rem;
+}</code></pre>
+    <p><button type="button" class="mini" data-reveal-all="base-lines">open all</button></p>
+    <div class="reveals" id="base-lines">
+      <details class="reveal"><summary><code>*{ box-sizing: border-box; }</code></summary><p><code>*</code> means every element. <code>border-box</code> makes a box's width include its padding (space inside the border) and border, so "width: 100%" never spills out of its parent.</p></details>
+      <details class="reveal"><summary><code>background-image: linear-gradient(&hellip;) &hellip;</code></summary><p>A gradient is a smooth blend between colours. Here each one blends a 1-pixel line of <code>--grid</code> into see-through: one running down, one (<code>90deg</code>) across. Together they draw a graph-paper grid.</p></details>
+      <details class="reveal"><summary><code>background-size: 42px 42px;</code></summary><p>Repeats the pair of lines every 42 pixels. That spacing is the grid squares' size.</p></details>
+      <details class="reveal"><summary><code>body::before{ content: ""; &hellip; }</code></summary><p><code>::before</code> is a <em>pseudo-element</em>: an extra shape CSS draws on an element without adding any HTML. This one is a full-screen layer holding the soft orange glow at the top (<code>radial-gradient</code> = a blend that spreads out from a point).</p></details>
+      <details class="reveal"><summary><code>position: fixed; inset: 0; pointer-events: none;</code></summary><p><code>fixed</code> pins it to the window; <code>inset: 0</code> stretches it to all four edges; <code>pointer-events: none</code> lets mouse clicks pass straight through it to the page underneath.</p></details>
+      <details class="reveal"><summary><code>:root[data-theme="light"] body::before{ opacity: 0.3; }</code></summary><p>In light mode the orange glow is turned down: <code>opacity</code> is how solid something is.</p></details>
+      <details class="reveal"><summary><code>::selection{ &hellip; }</code></summary><p>The colours of text you highlight by dragging. Orange instead of the browser's default blue.</p></details>
+      <details class="reveal"><summary><code>a{ color: inherit; text-decoration: none; }</code></summary><p>Links take the colour of the text around them and lose their underline. The site then colours links itself where it wants them.</p></details>
+      <details class="reveal"><summary><code>a:focus-visible, button:focus-visible{ outline: &hellip; }</code></summary><p>When someone moves with the keyboard, the link or button they are on gets an orange outline. <code>:focus-visible</code> shows it for keyboard users but not for mouse clicks. <a href="09-check-and-ship.html">Chapter 09</a> tests it.</p></details>
+      <details class="reveal"><summary><code>.skip-link{ top: -3rem; &hellip; }</code></summary><p>Parks the "Skip to content" link off the top edge of the screen, out of sight. <code>position: absolute</code> places it by numbers instead of in the normal flow.</p></details>
+      <details class="reveal"><summary><code>.skip-link:focus{ top: 0.5rem; }</code></summary><p>When the link receives keyboard focus it slides down into view. That is the whole trick.</p></details>
+      <details class="reveal"><summary><code>.wrap{ max-width: var(--max); margin: 0 auto; }</code></summary><p>The one centred column. <code>max-width</code> stops it growing past 920px; <code>margin: 0 auto</code> splits the leftover space equally on both sides, which centres it.</p></details>
+      <details class="reveal"><summary><code>position: relative; z-index: 1;</code></summary><p>Lifts the column above the glow layer. <code>z-index</code> is stacking order: bigger numbers sit in front.</p></details>
+    </div>
+  </section>
+
+  <section id="s05">
+    <div class="section-head"><span class="tag">05</span><h2>The shared small parts</h2></div>
+    <p>Five small parts show up on every page of the real site. Paste all five under the base.</p>
+    <ul class="hud-list">
+      <li><strong><code>.eyebrow</code></strong> &mdash; a small orange mono label above a heading, with a grey <code>//</code> in front.</li>
+      <li><strong><code>.section-head</code> and <code>.tag</code></strong> &mdash; the numbered section title: an orange number box, the heading, and a rule that fades out to the right.</li>
+      <li><strong><code>.hud-list</code></strong> &mdash; a bullet list where each bullet is a small orange <code>&gt;</code>. ("HUD" = heads-up display, the data readout in a game.)</li>
+      <li><strong><code>.stamps</code> and <code>.stamp</code></strong> &mdash; the row of small bordered link buttons.</li>
+      <li><strong><code>footer</code></strong> &mdash; the thin line and two small mono texts at the bottom.</li>
+    </ul>
+<pre class="copy"><code>/* ---- eyebrow / HUD labels ---- */
+.eyebrow{
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.eyebrow::before{ content: "// "; color: var(--ink-dim); }
+
+/* ---- section rhythm ---- */
+section{ margin: 3.2rem 0; }
+.section-head{ display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.2rem; }
+.section-head::after{ content: ""; flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, var(--line-2), transparent); }
+.section-head .tag{
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  color: var(--bg); background: var(--accent); padding: 0.15rem 0.5rem; text-transform: uppercase;
+}
+
+ul.hud-list{ list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+ul.hud-list li{ position: relative; padding-left: 1.3rem; color: var(--ink-soft); }
+ul.hud-list li::before{ content: "&gt;"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
+ul.hud-list li strong{ color: var(--ink); font-weight: 600; }
+
+/* ---- links / stamps ---- */
+.stamps{ display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.6rem 0; }
+.stamp{
+  position: relative;
+  font-family: var(--mono); font-size: 0.76rem; color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--edge); padding: 0.45rem 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.stamp:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.stamp:active{ transform: scale(0.96); }
+
+footer{
+  border-top: 1px solid var(--line);
+  padding-top: 1.4rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+/* a footer link (the project pages' "back") is a small framed button, like the one in the top bar */
+footer a{
+  display: inline-flex; align-items: center; min-height: 1.75rem; padding: 0.25rem 0.65rem;
+  color: var(--ink-soft); border: 1px solid var(--edge); transition: color 0.15s ease, border-color 0.15s ease;
+}
+footer a:hover{ color: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--bg-hover); }
+footer a:active{ background: var(--bg-3); }</code></pre>
+    <p><button type="button" class="mini" data-reveal-all="parts-lines">open all</button></p>
+    <div class="reveals" id="parts-lines">
+      <details class="reveal"><summary><code>.eyebrow::before{ content: "// "; }</code></summary><p>Draws the grey <code>//</code> in front of every eyebrow, so you never type it in the HTML.</p></details>
+      <details class="reveal"><summary><code>.section-head{ display: flex; align-items: center; gap: 0.8rem; }</code></summary><p><em>Flexbox</em> is CSS's way of lining boxes up in a row. <code>align-items: center</code> centres them up and down; <code>gap</code> is the space between.</p></details>
+      <details class="reveal"><summary><code>.section-head::after{ flex: 1 1 auto; height: 1px; &hellip; }</code></summary><p>The fading rule is a pseudo-element, 1 pixel tall. <code>flex: 1 1 auto</code> tells it to stretch and fill all the leftover width. Its colour fades from <code>--line-2</code> to see-through.</p></details>
+      <details class="reveal"><summary><code>.section-head .tag{ color: var(--bg); background: var(--accent); }</code></summary><p>The number box: dark text on an orange block. Using <code>--bg</code> for the text means it flips to the light colour in the light theme automatically.</p></details>
+      <details class="reveal"><summary><code>ul.hud-list li::before{ content: ">"; position: absolute; }</code></summary><p>The little orange <code>&gt;</code> is drawn by CSS, not typed. <code>list-style: none</code> removes the normal round bullets, and <code>padding-left</code> leaves room for the <code>&gt;</code>.</p></details>
+      <details class="reveal"><summary><code>.stamp:hover{ border-color: var(--accent); }</code></summary><p>Hover (mouse over) turns the border and text orange, and <code>box-shadow: inset</code> draws a thin orange ring just inside the edge, so the change is not colour alone. <code>.stamp:active</code> shrinks it slightly while pressed.</p></details>
+      <details class="reveal"><summary><code>footer{ display: flex; justify-content: space-between; }</code></summary><p>Pushes the two footer texts to opposite ends. <code>flex-wrap: wrap</code> lets them drop onto two lines on a phone.</p></details>
+      <details class="reveal"><summary><code>footer a{ &hellip; border: 1px solid var(--edge); }</code></summary><p>A link in the footer (the project pages' back link) gets the same framed look as the top one, so it looks clickable, and <code>min-height</code> keeps it big enough for a thumb. On hover it turns orange with a thin inner ring; pressed, it darkens.</p></details>
+    </div>
+  </section>
+
+  <section id="s06">
+    <div class="section-head"><span class="tag">06</span><h2>The corner brackets</h2></div>
+    <p>This is the signature. A box gets a thin border, then two tiny orange L-shapes drawn on its top-left and bottom-right corners. No images: just two pseudo-elements. Below is a live one, made with the real <code>.panel</code> class.</p>
+    <div class="panel"><p>A panel. Look at its top-left and bottom-right corners.</p></div>
+<pre class="copy"><code>/* ---- HUD corner-bracket panel ---- */
+.panel{
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  padding: 1.6rem 1.8rem;
+  margin: 1.6rem 0;
+}
+
+.panel::before, .panel::after,
+.panel .br-tl, .panel .br-br{ content: ""; position: absolute; width: 10px; height: 10px; }
+
+.panel::before{ top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.panel::after{ bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }</code></pre>
+    <p><button type="button" class="mini" data-reveal-all="brk-lines">open all</button></p>
+    <div class="reveals" id="brk-lines">
+      <details class="reveal"><summary><code>.panel{ position: relative; &hellip; }</code></summary><p>The box: a thin border, a card colour, some padding. <code>position: relative</code> makes it the anchor the two corner marks are placed against.</p></details>
+      <details class="reveal"><summary><code>.panel::before, .panel::after{ content: ""; position: absolute; width: 10px; height: 10px; }</code></summary><p>Two 10-pixel squares, one before the content and one after. <code>position: absolute</code> places each by numbers inside its anchor.</p></details>
+      <details class="reveal"><summary><code>.panel::before{ top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }</code></summary><p>Pins the first square to the top-left corner, shifted 1px out so it covers the box's own border, and draws only its top and left edges. Two edges make an L.</p></details>
+      <details class="reveal"><summary><code>.panel::after{ bottom: -1px; right: -1px; &hellip; }</code></summary><p>The same trick, mirrored: bottom and right edges on the bottom-right corner.</p></details>
+      <details class="reveal"><summary><code>.panel .br-tl, .panel .br-br</code></summary><p>Leftovers in the real file: no page uses elements with these two classes, so those two selectors do nothing. Safe to leave out of your copy.</p></details>
+    </div>
+    <div class="real"><p>Checked in the live repo on 2026-11-29: neither the home page nor any project page uses <code>br-tl</code> or <code>br-br</code>. The real site reuses the same two-corner idea for the work cards, the big hero pictures and the hidden terminal, each with its own size.</p></div>
+  </section>
+
+  <section id="s07">
+    <div class="section-head"><span class="tag">07</span><h2>The light/dark switch</h2></div>
+    <p>Three parts work together: a <strong>button</strong> in the HTML, a few lines of <strong>CSS</strong> that give it a label, and the <strong>JavaScript</strong> (the language browsers run for behaviour) in <code>theme.js</code>. The idea is tiny: put <code>data-theme="light"</code> on the <code>&lt;html&gt;</code> tag, and the light block from <a href="#s02">section 02</a> takes over.</p>
+
+    <h3>Where the button lives</h3>
+    <p><a href="05-starter-files.html">Chapter 05</a>'s skeleton put the button inside <code>nav.stamps</code> (the row of small link buttons under your name), next to the Work and About links. That was fine to get a page open. The real home page puts it in a thin <strong>register bar</strong> at the very top (a line like <code>Register &middot; No. 001</code> with the button at its right end). Project pages put it in the top bar (<a href="07-add-your-work.html">chapter 07</a>). Move it now, so your page matches the real one.</p>
+    <figure class="diagram"><div class="scroll">
+      <svg viewBox="0 0 560 230" role="img" aria-labelledby="mv-t mv-d">
+        <title id="mv-t">The theme button moves from the stamps row to the register bar</title>
+        <desc id="mv-d">Left, the chapter 05 skeleton: a nav.stamps row holding Work, About and the theme button. Right, the real home page: a register bar at the top holding the theme button, and a nav.stamps row below holding only Work and About.</desc>
+        <text x="140" y="26" text-anchor="middle" class="d-h">ch 05 skeleton</text>
+        <rect x="20" y="40" width="240" height="56" class="d-box"/>
+        <text x="140" y="73" text-anchor="middle" class="d-s">eyebrow, h1, lede</text>
+        <rect x="20" y="108" width="240" height="68" class="d-box"/>
+        <text x="30" y="126" class="d-s">nav.stamps</text>
+        <rect x="30" y="134" width="64" height="30" class="d-box-cool"/>
+        <text x="62" y="154" text-anchor="middle" class="d-t">Work</text>
+        <rect x="102" y="134" width="72" height="30" class="d-box-cool"/>
+        <text x="138" y="154" text-anchor="middle" class="d-t">About</text>
+        <rect x="182" y="134" width="70" height="30" class="d-box-hot"/>
+        <text x="217" y="154" text-anchor="middle" class="d-t">theme</text>
+        <text x="420" y="26" text-anchor="middle" class="d-h">real home page</text>
+        <rect x="300" y="40" width="240" height="56" class="d-box"/>
+        <text x="310" y="58" class="d-s">card-no (register bar)</text>
+        <text x="310" y="84" class="d-s">Register No. 001</text>
+        <rect x="462" y="62" width="70" height="26" class="d-box-hot"/>
+        <text x="497" y="80" text-anchor="middle" class="d-t">theme</text>
+        <rect x="300" y="108" width="240" height="68" class="d-box"/>
+        <text x="310" y="126" class="d-s">nav.stamps</text>
+        <rect x="310" y="134" width="64" height="30" class="d-box-cool"/>
+        <text x="342" y="154" text-anchor="middle" class="d-t">Work</text>
+        <rect x="382" y="134" width="72" height="30" class="d-box-cool"/>
+        <text x="418" y="154" text-anchor="middle" class="d-t">About</text>
+        <text x="280" y="212" text-anchor="middle" class="d-s">same button, new home: the top bar</text>
+      </svg></div>
+      <figcaption>The button's class and label do not change. Only where it sits.</figcaption>
+    </figure>
+    <p>Open <code>index.html</code>. Inside the <code>&lt;header&gt;</code>, put this register bar first (it is the real home page's markup; swap the two words for your own, like your city):</p>
+<pre class="copy"><code>&lt;div class="card-no"&gt;
+  &lt;span&gt;Register &amp;middot; No. 001&lt;/span&gt;
+  &lt;span class="topbar-right"&gt;
+    &lt;span&gt;Bangkok, TH&lt;/span&gt;
+    &lt;button class="theme-toggle" type="button" aria-label="Toggle light/dark theme"&gt;&lt;/button&gt;
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+    <p>Then delete the <code>&lt;button class="theme-toggle" &hellip;&gt;</code> line from the <code>nav.stamps</code>, so the button exists only once. The Work and About stamps stay.</p>
+    <div class="note"><p><strong><code>&lt;span class="topbar-right"&gt;</code></strong> is a small group that holds the city and the button together, so the register bar's two ends are: the words on the left, the group on the right.</p></div>
+
+    <h3>The button's looks</h3>
+    <p>The button holds no words in the HTML. Its label, a sun and the word "light" (or a moon and "dark"), is drawn by CSS, so it changes with the theme. Paste these under the footer rule:</p>
+<pre class="copy"><code>/* ---- index-only: register bar, avatar, role, about ---- */
+.card-no{
+  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.12em; color: var(--ink-soft);
+  text-transform: uppercase; display: flex; justify-content: space-between;
+  border-bottom: 1px solid var(--line-2); padding-bottom: 0.6rem; margin-bottom: 2.2rem;
+}
+
+.topbar-right{ display: flex; align-items: center; gap: 1rem; }
+
+.theme-toggle{
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-soft); background: transparent; border: 1px solid var(--edge);
+  padding: 0.3rem 0.65rem; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease;
+}
+.theme-toggle:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.theme-toggle:active{ background: var(--bg-3); }
+.theme-toggle::before{ content: "\2600  light"; }
+:root[data-theme="light"] .theme-toggle::before{ content: "\263D  dark"; }</code></pre>
+    <p><button type="button" class="mini" data-reveal-all="btn-lines">open all</button></p>
+    <div class="reveals" id="btn-lines">
+      <details class="reveal"><summary><code>.card-no{ &hellip; }</code></summary><p>The register bar. The real file's line above it says "index-only", so project pages use the top bar instead. <code>justify-content: space-between</code> sends the left words and the right group to opposite ends; <code>border-bottom</code> draws the line under it.</p></details>
+      <details class="reveal"><summary><code>.topbar-right{ display: flex; align-items: center; gap: 1rem; }</code></summary><p>Lines the city and the button up in a row, centred up and down, with space between.</p></details>
+      <details class="reveal"><summary><code>.theme-toggle::before{ content: "\2600  light"; }</code></summary><p>Draws the label. <code>\2600</code> is the code for a sun symbol. It is written as a code so the CSS file stays plain text.</p></details>
+      <details class="reveal"><summary><code>:root[data-theme="light"] .theme-toggle::before{ content: "\263D  dark"; }</code></summary><p>When the page is light, the same button shows a moon (<code>\263D</code>) and "dark": it says what a click will do.</p></details>
+    </div>
+
+    <h3>The script</h3>
+    <p>Paste this into <code>theme.js</code>. It is two real pieces of the site's file: the lines that re-apply a saved choice (lines 1&ndash;8) and the lines that make the button work (lines 10&ndash;19). The last line, <code>});</code>, is the one line added: in the real file that function keeps going with more jobs (copy-email, the secret, back-to-top); here you close it so your file is complete JavaScript on its own.</p>
+<pre class="copy"><code>(function(){
+  var saved = localStorage.getItem('theme');
+  if(saved === 'light' || saved === 'dark'){
+    document.documentElement.setAttribute('data-theme', saved);
+  }
+  // Dark-default by design (dark Division-HUD brand). System prefers-color-scheme is
+  // deliberately NOT followed; the toggle switches to light and remembers the choice.
+})();
+
+document.addEventListener('DOMContentLoaded', function(){
+  var btns = document.querySelectorAll('.theme-toggle');
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      var next = current === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  });
+});</code></pre>
+    <p><button type="button" class="mini" data-reveal-all="js-lines">open all</button></p>
+    <div class="reveals" id="js-lines">
+      <details class="reveal"><summary><code>(function(){ &hellip; })();</code></summary><p>A <em>function</em> is a bundle of steps. This one is wrapped so it runs the moment the browser reads it, and it keeps the variable <code>saved</code> private to this little job.</p></details>
+      <details class="reveal"><summary><code>var saved = localStorage.getItem('theme');</code></summary><p><code>var</code> makes a <em>variable</em>: a named box that holds a value. <code>localStorage</code> is a small memory box the browser keeps for your site, on that visitor's own computer. <code>getItem('theme')</code> reads the value stored under the name <code>theme</code>: <code>'light'</code>, <code>'dark'</code>, or nothing if they never clicked.</p></details>
+      <details class="reveal"><summary><code>if(saved === 'light' || saved === 'dark'){</code></summary><p>Only trust the two values we expect. <code>===</code> means "is exactly equal to"; <code>||</code> means "or". Anything else (nothing saved, or junk) is ignored.</p></details>
+      <details class="reveal"><summary><code>document.documentElement.setAttribute('data-theme', saved);</code></summary><p><code>document.documentElement</code> is the <code>&lt;html&gt;</code> tag. This puts <code>data-theme="light"</code> (or <code>"dark"</code>) on it, which switches on the matching colour block from <a href="#s02">section 02</a>.</p></details>
+      <details class="reveal"><summary><code>// Dark-default by design &hellip;</code></summary><p>A comment (lines starting with <code>//</code> are notes for humans). It records a choice: with nothing saved, the site stays dark. It deliberately does not follow the visitor's computer-wide light/dark setting.</p></details>
+      <details class="reveal"><summary><code>document.addEventListener('DOMContentLoaded', function(){</code></summary><p>"When the browser has finished reading the page's HTML, run this." Needed because <code>theme.js</code> is loaded in the <code>&lt;head&gt;</code>, before the button exists yet. The first piece above does not need to wait; this one does.</p></details>
+      <details class="reveal"><summary><code>var btns = document.querySelectorAll('.theme-toggle');</code></summary><p>Finds every element with the class <code>theme-toggle</code>. There can be more than one on a page, so it gets a list.</p></details>
+      <details class="reveal"><summary><code>btns.forEach(function(btn){ &hellip; });</code></summary><p>"For each button in the list, do this."</p></details>
+      <details class="reveal"><summary><code>btn.addEventListener('click', function(){</code></summary><p>"When this button is clicked, run the code inside." This is how a script reacts to a click, without putting <code>onclick</code> in the HTML.</p></details>
+      <details class="reveal"><summary><code>var current = &hellip; === 'light' ? 'light' : 'dark';</code></summary><p>Works out what the page is right now. The <code>? :</code> is a one-line if/else: "if the attribute is light, then light, otherwise dark".</p></details>
+      <details class="reveal"><summary><code>var next = current === 'light' ? 'dark' : 'light';</code></summary><p>The opposite of now.</p></details>
+      <details class="reveal"><summary><code>document.documentElement.setAttribute('data-theme', next);</code></summary><p>Flips the page immediately.</p></details>
+      <details class="reveal"><summary><code>localStorage.setItem('theme', next);</code></summary><p>Saves the new choice in the memory box. The next time any page of the site loads, the first piece reads it back.</p></details>
+    </div>
+    <div class="note"><p>Because the saved choice is stored by name (<code>theme</code>) for the whole site, a visitor who picks light on the home page still sees light on every project page.</p>
+      <span class="src">Source (browser storage that is kept after the tab closes): <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank" rel="noopener">MDN, Window: localStorage</a> says the stored data "is saved across browser sessions".</span></div>
+    <div class="good"><p><strong>Bump the version tag after every change to style.css or theme.js.</strong> You changed both today. <a href="05-starter-files.html">Chapter 05</a> explained <code>?v=</code>: change the number on the <code>&lt;link&gt;</code> and <code>&lt;script&gt;</code> lines, or visitors may keep seeing their saved old copy. Change it on every page that loads the file.</p>
+      <span class="src">Source (changing the URL when a file changes): <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" target="_blank" rel="noopener">MDN, HTTP caching</a></span></div>
+  </section>
+
+  <section id="s08">
+    <div class="section-head"><span class="tag">08</span><h2>Paint it</h2></div>
+    <ol class="quest" id="paint">
+      <li><strong>Paste the colour block into style.css.</strong> <a href="#s02">Section 02</a>'s copy button. It goes at the very top.</li>
+      <li><strong>Paste the type rules, then the page base</strong> (sections 03 and 04), one under the other. Save and reload index.html: the page should turn near-black with a faint grid and an orange glow at the top.</li>
+      <li><strong>Paste the shared small parts and the corner-brackets block</strong> (sections 05 and 06). The work heading's number box turns orange; the footer gets its line.</li>
+      <li><strong>Add something to see the brackets and the list.</strong> In the About section of index.html, replace the paragraph with:
+<pre class="copy"><code>&lt;div class="panel"&gt;
+  &lt;p&gt;A short paragraph about you.&lt;/p&gt;
+&lt;/div&gt;
+&lt;ul class="hud-list"&gt;
+  &lt;li&gt;&lt;strong&gt;One thing&lt;/strong&gt; &amp;mdash; what you did.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Another thing&lt;/strong&gt; &amp;mdash; what you did.&lt;/li&gt;
+&lt;/ul&gt;</code></pre></li>
+      <li><strong>Move the button</strong> into the register bar (<a href="#s07">section 07</a>), delete the old one, and paste the button-looks block into style.css.</li>
+      <li><strong>Paste the script into theme.js,</strong> save, reload.</li>
+      <li><strong>Press the switch.</strong> The whole page should turn light. Press it again: dark.</li>
+      <li><strong>Switch to light, then reload the page.</strong> It should stay light. That is <code>localStorage</code> at work.</li>
+      <li><strong>Bump the version tags.</strong> Change <code>?v=1</code> to <code>?v=2</code> on the <code>style.css</code> and <code>theme.js</code> lines in index.html.</li>
+    </ol>
+    <div class="note"><p>Something not painting? Check that each block went into <code>style.css</code> and not into the HTML file, and that the <code>&lt;link rel="stylesheet"&gt;</code> line from <a href="05-starter-files.html">chapter 05</a> is in the head.</p></div>
+  </section>
+
+  <section id="s09">
+    <div class="section-head"><span class="tag">09</span><h2>Check yourself</h2></div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 1 of 3</p>
+      <p class="q">You want to change the orange everywhere. Where do you edit?</p>
+      <div class="opts"><button type="button">Every rule that uses orange</button><button type="button" data-ok>The one line <code>--accent: &hellip;</code> in the colour block</button><button type="button">theme.js</button></div>
+      <p class="why" hidden>Every rule reads the colour through <code>var(--accent)</code>. Change the one name's value and they all follow.</p>
+    </div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 2 of 3</p>
+      <p class="q">What does <code>:root[data-theme="light"]{ &hellip; }</code> do?</p>
+      <div class="opts"><button type="button">Deletes the dark colours</button><button type="button" data-ok>Re-declares the same colour names with light values, used whenever the html tag has <code>data-theme="light"</code></button><button type="button">Loads a second CSS file</button></div>
+      <p class="why" hidden>Same names, new values. The script only has to set one attribute and every <code>var(--&hellip;)</code> in the site picks up the new values.</p>
+    </div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 3 of 3</p>
+      <p class="q">A visitor picks light, closes the tab, and comes back tomorrow. Why is it still light?</p>
+      <div class="opts"><button type="button">The server remembers them</button><button type="button" data-ok>The choice was saved in localStorage, and the first piece of theme.js reads it back and sets the attribute</button><button type="button">The browser follows their computer's setting</button></div>
+      <p class="why" hidden>The site never follows the computer's own setting. It reads its own saved choice from <code>localStorage</code> on every page load.</p>
+    </div>
+  </section>
+
+  <section id="s10">
+    <div class="section-head"><span class="tag">10</span><h2>Homework (pick one)</h2></div>
+    <p>Optional. Pick <strong>one</strong>, give it 20 minutes, then come back. Doing beats reading.</p>
+    <div class="homework">
+      <a class="hw" href="https://flukeout.github.io/" target="_blank" rel="noopener">
+        <span class="kind">interactive</span>
+        <span class="site">flukeout.github.io</span>
+        <span class="nm">CSS Diner</span>
+        <span class="ds">A selectors game. Type a CSS selector to pick the right items on the table; get it right and you advance to the next level.</span>
+        <span class="facts">in your browser</span>
+      </a>
+      <a class="hw" href="https://flexboxfroggy.com/" target="_blank" rel="noopener">
+        <span class="kind">interactive</span>
+        <span class="site">flexboxfroggy.com</span>
+        <span class="nm">Flexbox Froggy</span>
+        <span class="ds">A game for learning flexbox, the CSS tool that lines boxes up in a row or column. Level by level, in your browser.</span>
+        <span class="facts">in your browser</span>
+      </a>
+      <a class="hw" href="https://web.dev/learn/css" target="_blank" rel="noopener">
+        <span class="kind read">read</span>
+        <span class="site">web.dev (Google)</span>
+        <span class="nm">Learn CSS</span>
+        <span class="ds">A course and reference on CSS. Skim it when you want the why behind a rule; do not read it all at once.</span>
+        <span class="facts">course + reference</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="remember"><ol>
+    <li>Name each colour once in <code>:root</code>, then write <code>var(--name)</code> everywhere. Never type a raw colour into a rule.</li>
+    <li>The light theme is the same names with new values. One attribute on the html tag flips it.</li>
+    <li>The switch saves its choice in <code>localStorage</code> and re-applies it on every page load. Bump <code>?v=</code> after you change a file.</li>
+  </ol></div>
+
+  <nav class="pager" aria-label="Previous and next page">
+    <a class="prev" href="05-starter-files.html"><span>&larr; back</span>05 The three starter files</a>
+    <a class="next" href="07-add-your-work.html"><span>next &rarr;</span>07 Add your work</a>
+  </nav>
+  </main>
+  </div>
+
+  <footer><span>Portfolio caveman guide &middot; checked 2026-11-29</span><a href="index.html">back to map</a></footer>
+</div>
+</body>
+</html>

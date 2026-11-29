@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>01 What you're building — Portfolio caveman guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=20261129a">
+<link rel="stylesheet" href="guide.css?v=1">
+<script src="../../theme.js?v=20260710a"></script>
+<script src="guide.js?v=1"></script>
+</head>
+<body data-page="01-what-youre-building">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="wrap">
+  <nav class="topbar" aria-label="Breadcrumb">
+    <a href="index.html">&larr; map</a>
+    <span class="topbar-right"><span class="crumb-current">learn / 01 what you're building</span><span class="page-prog"></span><button class="theme-toggle" type="button" aria-label="Toggle light or dark theme"></button></span>
+  </nav>
+
+  <div id="guide-payload">
+  <header>
+    <p class="eyebrow">Learn &middot; 01 of 10 &middot; about 5 min</p>
+    <h1>What you're building</h1>
+    <p class="lede">Look at the finished site first. Then see what it is made of: much less than you think.</p>
+  </header>
+
+  <div class="tldr"><ul>
+    <li><strong>The site is a home page plus one page per project.</strong> Dark video-game look, orange and cyan on near-black, with a light/dark switch.</li>
+    <li><strong>It is made of plain text files.</strong> Some HTML (the page), one CSS file (the looks), one small JavaScript file (the behaviour). Hosted free on GitHub Pages (GitHub's free service that turns a folder of files into a website).</li>
+    <li><strong>No framework.</strong> You can read every line of it, and by <a href="10-rules.html">chapter 10</a> you will have built it.</li>
+  </ul></div>
+
+  <main id="main">
+  <section id="s01">
+    <div class="section-head"><span class="tag">01</span><h2>The finished site</h2></div>
+    <p>This is the home page. A name, a short intro, a row of buttons, then the work. The look is a video-game HUD (HUD means heads-up display: the numbers and boxes drawn over a game screen). The style borrows from the game The Division: orange accents, thin lines, small labels, near-black background.</p>
+    <figure class="pic">
+      <img src="img/01-home.png" width="1000" height="700" alt="The top of the live portfolio home page in its default dark theme: a small 'Register, No. 001' label and a light/dark switch button in the top bar, a round profile picture, the owner's name as a big white heading, a cyan 'Unity programmer' line, a grey intro paragraph, a row of square buttons (LinkedIn, Email, phone number, Resume, Work, Projects, About), and the start of an orange-numbered 'Work experience' section with the first project card.">
+      <figcaption>The real home page, dark theme (the default). Rendered 2026-11-29.</figcaption>
+    </figure>
+    <p>Every project has its own page. This is the top of one:</p>
+    <figure class="pic">
+      <img src="img/01-project.png" width="1000" height="700" alt="The top of one project page in the dark theme: a small 'back' link and a light/dark switch in the top bar, an orange 'Work experience' label, a large white project title, a long grey description paragraph, and below it a framed panel with four small facts: role, team, duration and engine.">
+      <figcaption>A real project page (League of Bomb). Same look, same top bar, same switch.</figcaption>
+    </figure>
+    <div class="note"><p>The light/dark switch is the little button top right. Press it on the real site and the whole page changes colour. Press it again to go back. The site remembers your choice. <a href="06-division-look.html">Chapter 06</a> builds this.</p></div>
+  </section>
+
+  <section id="s02">
+    <div class="section-head"><span class="tag">02</span><h2>The parts</h2></div>
+    <p>A website is a folder. Here is what is in this one:</p>
+    <div class="table-wrap"><table class="hud">
+      <thead><tr><th>Part</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td><code>index.html</code></td><td>The home page. HTML is the language that says what is on a page: the words and the boxes they sit in.</td></tr>
+        <tr><td><code>projects/</code></td><td>A folder with one HTML page per project. The live site has 12 of them.</td></tr>
+        <tr><td><code>style.css</code></td><td>All the looks for every page: colours, fonts, spacing. CSS is the language for looks.</td></tr>
+        <tr><td><code>theme.js</code></td><td>The only behaviour file. JavaScript is the language browsers run to make a page react. See the list below.</td></tr>
+        <tr><td><code>assets/</code></td><td>Pictures, gifs (short looping animations) and the resume PDF. Not code: just files the pages show.</td></tr>
+      </tbody>
+    </table></div>
+
+    <figure class="diagram"><div class="scroll">
+      <svg viewBox="0 0 560 310" role="img" aria-labelledby="parts-t parts-d">
+        <title id="parts-t">Two kinds of page share one look</title>
+        <desc id="parts-d">Two page boxes sit on top: index.html, the home page, and projects, one page per project. Each has arrows down to three shared boxes: style.css for the looks, theme.js for the behaviour, and assets for the pictures.</desc>
+        <rect x="40" y="10" width="200" height="66" class="d-box-hot"/>
+        <text x="140" y="40" text-anchor="middle" class="d-h">index.html</text>
+        <text x="140" y="60" text-anchor="middle" class="d-s">the home page</text>
+        <rect x="320" y="10" width="200" height="66" class="d-box-hot"/>
+        <text x="420" y="40" text-anchor="middle" class="d-h">projects/*.html</text>
+        <text x="420" y="60" text-anchor="middle" class="d-s">one page per project</text>
+        <line x1="140" y1="76" x2="70" y2="224" class="d-line"/><polygon points="65,223 75,223 70,233" class="d-arrow"/>
+        <line x1="140" y1="76" x2="280" y2="224" class="d-line"/><polygon points="275,223 285,223 280,233" class="d-arrow"/>
+        <line x1="140" y1="76" x2="490" y2="224" class="d-line"/><polygon points="485,223 495,223 490,233" class="d-arrow"/>
+        <line x1="420" y1="76" x2="70" y2="224" class="d-line"/><polygon points="75,223 65,223 70,233" class="d-arrow"/>
+        <line x1="420" y1="76" x2="280" y2="224" class="d-line"/><polygon points="275,223 285,223 280,233" class="d-arrow"/>
+        <line x1="420" y1="76" x2="490" y2="224" class="d-line"/><polygon points="485,223 495,223 490,233" class="d-arrow"/>
+        <rect x="10" y="236" width="120" height="66" class="d-box-cool"/>
+        <text x="70" y="266" text-anchor="middle" class="d-t">style.css</text>
+        <text x="70" y="286" text-anchor="middle" class="d-s">the looks</text>
+        <rect x="220" y="236" width="120" height="66" class="d-box-cool"/>
+        <text x="280" y="266" text-anchor="middle" class="d-t">theme.js</text>
+        <text x="280" y="286" text-anchor="middle" class="d-s">the behaviour</text>
+        <rect x="430" y="236" width="120" height="66" class="d-box"/>
+        <text x="490" y="266" text-anchor="middle" class="d-t">assets/</text>
+        <text x="490" y="286" text-anchor="middle" class="d-s">pictures, gifs</text>
+      </svg></div>
+      <figcaption>Every page loads the same two shared files, so the whole site looks like one thing.</figcaption>
+    </figure>
+
+    <h3>What theme.js really does</h3>
+    <ul class="hud-list">
+      <li><strong>The light/dark switch.</strong> It flips the theme and saves your choice in <em>localStorage</em>: a small notepad every browser keeps for each website. Next visit, your choice is still there.</li>
+      <li><strong>The copy-email button.</strong> Click it and the address goes to your clipboard (the place Ctrl+C copies to). A small tooltip says "Copied!".</li>
+      <li><strong>The back-to-top button.</strong> A small "top" button that appears once you scroll down a long page.</li>
+      <li><strong>A hidden extra.</strong> There is one. <a href="10-rules.html">Chapter 10</a> comes back to it. No spoilers here.</li>
+    </ul>
+    <div class="real"><p>Checked in the live <code>theme.js</code> on 2026-11-29: the site starts dark and does <em>not</em> follow your computer's light/dark setting on purpose. The code comment says dark is the brand. Only the switch moves it to light.</p></div>
+  </section>
+
+  <section id="s03">
+    <div class="section-head"><span class="tag">03</span><h2>No framework</h2></div>
+    <p>A <strong>framework</strong> is a big toolkit of someone else's code that you build your site on top of. Popular ones are React and Vue. They are powerful, but you must install them, learn them, and run a build step (a program that turns your source files into the files the browser gets).</p>
+    <p>This site uses <strong>none</strong>. The browser reads the files exactly as you write them. Nothing to install, nothing to convert.</p>
+    <div class="real"><p>Checked 2026-11-29: the home page and every project page load exactly one script, <code>theme.js</code>. That is all the JavaScript there is. Not everything lives in the folder, though: the three fonts come from Google Fonts (Google's font server), and a handful of pictures on the home page and some project pages are still loaded from another website's server.</p></div>
+    <div class="warn"><p><strong>The price of "no framework" is copy and paste.</strong> Each project page repeats the same top bar and footer by hand, because there is no machine to stamp them out. For 12 pages that is fine. For 12,000 you would want a framework.</p></div>
+  </section>
+
+  <section id="s04">
+    <div class="section-head"><span class="tag">04</span><h2>The route</h2></div>
+    <p>Ten short chapters. Here is what you can do after each one:</p>
+    <div class="table-wrap"><table class="hud">
+      <thead><tr><th>After</th><th>You can</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td>Say what the site is made of. (You are here.)</td></tr>
+        <tr><td><a href="02-tools.html">02 Tools</a></td><td>Write files in an editor, and have a GitHub account and GitHub Desktop ready.</td></tr>
+        <tr><td><a href="03-html-and-css.html">03 HTML &amp; CSS</a></td><td>Read HTML and CSS without fear.</td></tr>
+        <tr><td><a href="04-github-repo.html">04 The GitHub repo</a></td><td>Have a folder on your computer tied to a free web address.</td></tr>
+        <tr><td><a href="05-starter-files.html">05 Starter files</a></td><td>Open your own plain page in the browser.</td></tr>
+        <tr><td><a href="06-division-look.html">06 The Division look</a></td><td>Paint it: colours, fonts and the light/dark switch.</td></tr>
+        <tr><td><a href="07-add-your-work.html">07 Add your work</a></td><td>Show a work card on the home page, with a page per project.</td></tr>
+        <tr><td><a href="08-media.html">08 Pictures, gifs &amp; videos</a></td><td>Add media that looks sharp and still loads fast.</td></tr>
+        <tr><td><a href="09-check-and-ship.html">09 Check, then ship</a></td><td>Test it like a visitor would, then go live.</td></tr>
+        <tr><td><a href="10-rules.html">10 The rules</a></td><td>Keep the site from rotting, and find the hidden extra.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="s05">
+    <div class="section-head"><span class="tag">05</span><h2>Look at the real thing</h2></div>
+    <ol class="quest" id="look">
+      <li><strong>Open the real site.</strong> <a href="../../index.html" target="_blank" rel="noopener">Open the portfolio home page</a>. It opens in a new tab, so this guide stays where you left it.</li>
+      <li data-local><strong>Press <kbd>Ctrl</kbd> + <kbd>U</kbd> on that page.</strong> This is "view source" in Chrome, Edge and Firefox. It opens a new tab with the page's raw text.</li>
+      <li data-local><strong>Scroll through it.</strong> That text is the whole website. No hidden machinery: the browser read exactly this and drew the page.</li>
+      <li><strong>Find two lines near the top.</strong> One starts with <code>&lt;link rel="stylesheet"</code> (loads the looks) and one with <code>&lt;script src=</code> (loads the behaviour). <a href="05-starter-files.html">Chapter 05</a> explains both.</li>
+    </ol>
+  </section>
+
+  <section id="s06">
+    <div class="section-head"><span class="tag">06</span><h2>Check yourself</h2></div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 1 of 2</p>
+      <p class="q">Which file holds the colours and spacing for every page?</p>
+      <div class="opts"><button type="button">theme.js</button><button type="button" data-ok>style.css</button><button type="button">The assets folder</button></div>
+      <p class="why" hidden>style.css is the looks file. theme.js is behaviour (the switch, the copy button), and assets holds pictures.</p>
+    </div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 2 of 2</p>
+      <p class="q">What does "no framework" mean for this site?</p>
+      <div class="opts"><button type="button">It has no JavaScript at all</button><button type="button" data-ok>The browser reads the files as written; there is no toolkit or build step</button><button type="button">It cannot have more than one page</button></div>
+      <p class="why" hidden>There is one small JavaScript file, and many pages. What is missing is the big toolkit and the build step that turns source into a different set of files.</p>
+    </div>
+  </section>
+
+  <div class="remember"><ol>
+    <li>The site is plain text files: HTML for the page, CSS for the looks, a little JavaScript for behaviour.</li>
+    <li>Every page shares one <code>style.css</code> and one <code>theme.js</code>, so the whole site looks like one thing.</li>
+    <li>No framework: you can open any file and read every line.</li>
+  </ol></div>
+
+  <nav class="pager" aria-label="Previous and next page">
+    <a class="prev" href="index.html"><span>&larr; back</span>Map</a>
+    <a class="next" href="02-tools.html"><span>next &rarr;</span>02 Get your tools</a>
+  </nav>
+  </main>
+  </div>
+
+  <footer><span>Portfolio caveman guide &middot; checked 2026-11-29</span><a href="index.html">back to map</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>08 Pictures, gifs and videos — Portfolio caveman guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=20261129a">
+<link rel="stylesheet" href="guide.css?v=1">
+<script src="../../theme.js?v=20260710a"></script>
+<script src="guide.js?v=1"></script>
+</head>
+<body data-page="08-media">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="wrap">
+  <nav class="topbar" aria-label="Breadcrumb">
+    <a href="index.html">&larr; map</a>
+    <span class="topbar-right"><span class="crumb-current">learn / 08 media</span><span class="page-prog"></span><button class="theme-toggle" type="button" aria-label="Toggle light or dark theme"></button></span>
+  </nav>
+
+  <div id="guide-payload">
+  <header>
+    <p class="eyebrow">Learn &middot; 08 of 10 &middot; about 8 min</p>
+    <h1>Pictures, gifs &amp; videos</h1>
+    <p class="lede">Pictures are what make a game portfolio worth opening. They are also what make a page slow. Today: add media that looks sharp and still loads fast.</p>
+  </header>
+
+  <div class="tldr"><ul>
+    <li><strong>Shrink every picture before you upload it.</strong> A page weighs what its files weigh, and big files load slowly.</li>
+    <li><strong>Lead a project page with a gif</strong> (a picture file that plays by itself, like a short silent clip). Cut it on the whole move, from start to finish.</li>
+    <li><strong>Never host a video yourself.</strong> Upload it to YouTube and paste a small snippet that shows YouTube's player inside your page.</li>
+  </ul></div>
+
+  <main id="main">
+  <section id="s01">
+    <div class="section-head"><span class="tag">01</span><h2>Shrink before you ship</h2></div>
+    <p>A <em>pixel</em> is one dot on the screen. A picture file stores one colour per pixel, so a picture twice as wide and twice as tall holds four times the dots and weighs roughly four times as much. A visitor's phone downloads every one of them, even if the page only shows a small thumbnail.</p>
+    <ul class="hud-list">
+      <li><strong>Size the file for where it shows.</strong> The page column is at most 920 pixels wide (the <code>--max</code> token from <a href="06-division-look.html">chapter 06</a>). A picture that fills the column gains nothing from being 3000 pixels wide; a picture in a half-width grid needs roughly half that.</li>
+      <li><strong>Keep the weight down.</strong> Home-page pictures should be light, because the home page carries many of them. A project page can carry a bigger lead gif, because the visitor chose to open it.</li>
+      <li><strong>Show your work.</strong> Pick shots where your system is visible: a guard chasing the player past your AI beats an empty corridor. A diagram counts too, such as a state-machine graph beside the bullet about state machines.</li>
+    </ul>
+    <figure class="diagram"><div class="scroll">
+      <svg viewBox="0 0 560 250" role="img" aria-labelledby="wt-t wt-d">
+        <title id="wt-t">File weight of real media on the live site</title>
+        <desc id="wt-d">Four bars. A home-page card gif, 2.2 megabytes. A project page lead gif, 7.3 megabytes. The largest gif file in the real assets folder, 28.4 megabytes. A YouTube embed, zero megabytes on your own site.</desc>
+        <text x="20" y="24" class="d-s">home-page card gif, 480 px wide</text>
+        <rect x="20" y="32" width="29" height="18" class="d-box-cool"/>
+        <text x="60" y="46" class="d-t">2.2 MB</text>
+        <text x="20" y="84" class="d-s">project page lead gif, 856 px wide</text>
+        <rect x="20" y="92" width="98" height="18" class="d-box-cool"/>
+        <text x="130" y="106" class="d-t">7.3 MB</text>
+        <text x="20" y="144" class="d-s">largest gif file in the real assets/ folder</text>
+        <rect x="20" y="152" width="380" height="18" class="d-box-hot"/>
+        <text x="412" y="166" class="d-t">28.4 MB</text>
+        <text x="20" y="204" class="d-s">a YouTube embed (YouTube stores the video)</text>
+        <rect x="20" y="212" width="4" height="18" class="d-box"/>
+        <text x="36" y="226" class="d-t">0 MB on your site</text>
+      </svg></div>
+      <figcaption>Real files from the live site, measured 2026-11-29. Lighter is kinder: treat the biggest bar as a ceiling to stay well under.</figcaption>
+    </figure>
+    <div class="real"><p>Checked in the live repo on 2026-11-29: the League of Bomb card gif on the home page (<code>skill-card.gif</code>) is 480 pixels wide and about 2.2 MB. The lead gif on its project page (<code>skill-cast.gif</code>) is 856 pixels wide and about 7.3 MB. The largest gif file in <code>assets/</code> is the Fortune Kingdom trailer clip at about 28.4 MB, and its project page loads it. Every picture inside the home page's work cards has <code>loading="lazy"</code>, which tells the browser to fetch a picture only when the visitor scrolls near it.</p></div>
+    <div class="note"><p>No real pictures yet? Put <em>any</em> placeholder file in <code>assets/</code> while you build, and swap the real ones in later. A broken-picture icon makes the whole page look broken, so never publish one.</p></div>
+  </section>
+
+  <section id="s02">
+    <div class="section-head"><span class="tag">02</span><h2>Lead with a gif, cut on the whole move</h2></div>
+    <p>A still picture asks the visitor to imagine the game. A gif shows it. This site follows a simple content rule, set by its owner:</p>
+    <ul class="hud-list">
+      <li><strong>The lead media on a project page moves by itself.</strong> A gif plays the moment it loads, with no click. That hooks the visitor in the first second.</li>
+      <li><strong>Group like with like.</strong> Gifs together, videos together, screenshots together. Do not mix them.</li>
+      <li><strong>Cut a gameplay gif on the whole action,</strong> from the start of the move to the end of its result: pick the target, cast, then the hit lands. A clip that starts or stops in the middle of the action reads as a glitch, not a feature. A secondary clip can be shorter.</li>
+    </ul>
+    <div class="real"><p>Checked in the live <code>league-of-bomb.html</code> on 2026-11-29: its Gameplay section opens with one large gif (a skill cast), then a grid of three more gifs (aiming, items, match end), then a YouTube video. Gifs first, video last.</p></div>
+  </section>
+
+  <section id="s03">
+    <div class="section-head"><span class="tag">03</span><h2>The hero frame and the picture grid</h2></div>
+    <p>Two parts of <code>style.css</code> frame the media. <code>.hero-media</code> is one big picture with the orange corner marks and a small caption bar. <code>.media-grid</code> is a grid of smaller pictures. Paste this real block under the card CSS:</p>
+<pre class="copy"><code>/* ---- hero media: the big featured shot/gif for a project ---- */
+.hero-media{
+  margin: 1.8rem 0 2.2rem; border: 1px solid var(--line-2); background: var(--bg-2);
+  position: relative; overflow: hidden;
+}
+.hero-media::before, .hero-media::after{ content: ""; position: absolute; width: 16px; height: 16px; z-index: 2; }
+.hero-media::before{ top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.hero-media::after{ bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+.hero-media img{ width: 100%; display: block; max-height: 540px; object-fit: cover; }
+.hero-media figcaption{
+  font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft);
+  padding: 0.7rem 1rem; border-top: 1px solid var(--line); background: var(--bg-3);
+}
+
+/* ---- media grid: secondary/supporting shots ---- */
+/* masonry columns: mixed portrait/landscape shots pack without row-height gaps */
+.media-grid{ column-count: 2; column-gap: 1.1rem; margin: 1.4rem 0; }
+.media-grid figure, .media-grid .yt-wrap{ break-inside: avoid; margin: 0 0 1.1rem; }
+.media-grid img{ width: 100%; display: block; border: 1px solid var(--line); background: var(--bg-2); transition: border-color 0.2s ease; }
+@media (max-width: 560px){ .media-grid{ column-count: 1; } }
+/* no hover glow on pictures: they are not links, and a glow says "click me" (2026-11-29) */
+.media-grid figcaption{ font-family: var(--mono); font-size: 0.68rem; color: var(--ink-soft); margin-top: 0.4rem; }</code></pre>
+    <p>Here is the real Gameplay section from the League of Bomb page. It uses both, plus the video from <a href="#s04">section 04</a>:</p>
+<pre class="copy"><code>&lt;section&gt;
+  &lt;div class="section-head"&gt;&lt;span class="tag"&gt;02&lt;/span&gt;&lt;h2&gt;Gameplay&lt;/h2&gt;&lt;/div&gt;
+  &lt;figure class="hero-media"&gt;
+    &lt;img src="../assets/league-of-bomb/skill-cast.gif" alt="A character skill firing mid-match — lightning VFX burst driven by the ability framework and VFX pipeline" loading="lazy"&gt;
+    &lt;figcaption&gt;Skill cast &amp;mdash; the ability framework and VFX/SFX pipeline firing a character skill.&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;div class="media-grid"&gt;
+    &lt;figure&gt;
+      &lt;img src="../assets/league-of-bomb/skill-aim.gif" alt="Skill-shot aiming — the targeting system's range indicator mid-match" loading="lazy"&gt;
+      &lt;figcaption&gt;Skill-shot aiming &amp;mdash; the aiming/targeting system.&lt;/figcaption&gt;
+    &lt;/figure&gt;
+    &lt;figure&gt;
+      &lt;img src="../assets/league-of-bomb/item.gif" alt="Item pickup and power-up use mid-match on the status-effect system" loading="lazy"&gt;
+      &lt;figcaption&gt;Items in-match &amp;mdash; power-ups on the status-effect system.&lt;/figcaption&gt;
+    &lt;/figure&gt;
+    &lt;figure&gt;
+      &lt;img src="../assets/league-of-bomb/match-end.gif" alt="Match end — the closing explosion finishing the round" loading="lazy"&gt;
+      &lt;figcaption&gt;Match end &amp;mdash; the closing blast.&lt;/figcaption&gt;
+    &lt;/figure&gt;
+  &lt;/div&gt;
+  &lt;div class="yt-wrap"&gt;
+    &lt;div class="yt-embed"&gt;
+      &lt;iframe src="https://www.youtube.com/embed/6lbroejW_JM" title="Main menu and live-service meta" allowfullscreen loading="lazy"&gt;&lt;/iframe&gt;
+    &lt;/div&gt;
+    &lt;p class="yt-label"&gt;Main menu &amp;mdash; loadout, progression, and the live-service meta (click to watch).&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+    <p><button type="button" class="mini" data-reveal-all="media-html">open all</button></p>
+    <div class="reveals" id="media-html">
+      <details class="reveal"><summary><code>&lt;figure class="hero-media"&gt;</code></summary><p>A <code>figure</code> is a picture plus its caption, kept together. The class <code>hero-media</code> adds the frame and the corner marks.</p></details>
+      <details class="reveal"><summary><code>&lt;img src="&hellip;" alt="&hellip;" loading="lazy"&gt;</code></summary><p><code>src</code> is where the file lives (inside <code>assets/</code> on your site). <code>alt</code> is the picture described in words. <code>loading="lazy"</code> fetches it only near the screen.</p></details>
+      <details class="reveal"><summary><code>&lt;figcaption&gt;Skill cast &hellip;&lt;/figcaption&gt;</code></summary><p>The caption under a figure: a short mono line saying what the viewer is looking at and which of your systems it shows.</p></details>
+      <details class="reveal"><summary><code>&lt;div class="media-grid"&gt;</code></summary><p>The container for the smaller pictures. Put one <code>&lt;figure&gt;</code> inside per picture.</p></details>
+      <details class="reveal"><summary><code>&lt;div class="yt-wrap"&gt; &lt;div class="yt-embed"&gt;</code></summary><p>The wrapper for a YouTube video. <code>yt-embed</code> keeps the player in a widescreen shape at any width (<a href="#s04">section 04</a>).</p></details>
+      <details class="reveal"><summary><code>&lt;p class="yt-label"&gt;</code></summary><p>A small caption under the video.</p></details>
+    </div>
+    <p><button type="button" class="mini" data-reveal-all="media-css">open all</button></p>
+    <div class="reveals" id="media-css">
+      <details class="reveal"><summary><code>.hero-media{ overflow: hidden; position: relative; &hellip; }</code></summary><p><code>overflow: hidden</code> clips anything that sticks out of the frame, so the picture cannot spill past its border. <code>position: relative</code> anchors the corner marks.</p></details>
+      <details class="reveal"><summary><code>.hero-media img{ width: 100%; max-height: 540px; object-fit: cover; }</code></summary><p>The picture fills the frame's width but is never taller than 540 pixels. <code>object-fit: cover</code> crops it to fit instead of stretching it out of shape.</p></details>
+      <details class="reveal"><summary><code>/* no hover glow on pictures &hellip; */</code></summary><p>The real file used to give pictures a soft orange glow on hover. Pictures here are not links, so the glow promised a click that never came. It was taken out on 2026-11-29 (<a href="09-check-and-ship.html#s06">chapter 09</a>).</p></details>
+      <details class="reveal"><summary><code>.media-grid{ column-count: 2; column-gap: 1.1rem; }</code></summary><p>Fills the container with two <em>columns</em> of pictures, like newspaper columns. Each picture keeps its own height, so a tall portrait and a short landscape pack together.</p></details>
+      <details class="reveal"><summary><code>.media-grid figure{ break-inside: avoid; }</code></summary><p>Never split one picture across two columns.</p></details>
+      <details class="reveal"><summary><code>@media (max-width: 560px){ .media-grid{ column-count: 1; } }</code></summary><p>On a phone-width window, use a single column. A media query applies its rules only at that width or narrower.</p></details>
+    </div>
+    <div class="note"><p><strong>Why columns and not a grid?</strong> CSS grid forces every row to one height, so a tall portrait next to a short landscape leaves an ugly gap. Columns let each picture keep its own height. The real file's comment above <code>.media-grid</code> says the same thing: mixed portrait and landscape shots pack without row-height gaps.</p></div>
+
+    <h3>Alt text: say what the picture shows</h3>
+    <p><code>alt</code> is the text a screen reader (a program that reads pages aloud for blind visitors) speaks in place of the picture. It also shows if the picture fails to load. Describe what is in it, and what part of your work it proves. Never write "image of" or just the file name.</p>
+    <ul class="hud-list">
+      <li><strong>Real, from the live home page:</strong> <code>alt="League of Bomb gameplay — aiming and casting an ice-crystal skill mid-match"</code></li>
+      <li><strong>Weak (made up for this guide):</strong> <code>alt="screenshot"</code>. It says nothing the visitor cannot already tell.</li>
+      <li><strong>Pure decoration:</strong> leave the text empty, <code>alt=""</code>, when the words next to the picture already say it. The real home page does this on the tiny LinkedIn icon, which sits right before the word "LinkedIn".</li>
+    </ul>
+    <div class="real"><p>Checked in the live <code>index.html</code> on 2026-11-29: the LinkedIn stamp's icon has <code>alt=""</code>, and the card pictures have full-sentence alts like the one above.</p></div>
+  </section>
+
+  <section id="s04">
+    <div class="section-head"><span class="tag">04</span><h2>Videos: embed, do not host</h2></div>
+    <p>A video file is much bigger than any picture, and the site you are building lives on GitHub Pages, which has limits. So the video lives on YouTube and your page shows YouTube's player. This is called an <em>embed</em>. The snippet is an <code>iframe</code>: a window inside your page that shows another page.</p>
+    <div class="good"><p><strong>Do not put video files in your repo.</strong> GitHub Pages sites have limits: a published site may be no larger than 1 GB, and there is a soft bandwidth limit (how much visitors may download in total) of 100 GB per month. A few videos would eat that quickly; the same video embedded from YouTube costs your site nothing.</p>
+      <span class="src">Source: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" target="_blank" rel="noopener">GitHub Docs, GitHub Pages limits</a> lists the 1 GB site size and the 100 GB per month soft bandwidth limit.</span></div>
+    <p>Upload your video to YouTube, then use its video ID in this real snippet from the live League of Bomb page. The ID is the code after <code>/embed/</code>.</p>
+<pre class="copy"><code>&lt;div class="yt-wrap"&gt;
+  &lt;div class="yt-embed"&gt;
+    &lt;iframe src="https://www.youtube.com/embed/6lbroejW_JM" title="Main menu and live-service meta" allowfullscreen loading="lazy"&gt;&lt;/iframe&gt;
+  &lt;/div&gt;
+  &lt;p class="yt-label"&gt;Main menu &amp;mdash; loadout, progression, and the live-service meta (click to watch).&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+    <p>The real CSS that keeps the player widescreen and puts a frame around it:</p>
+<pre class="copy"><code>/* ---- youtube embeds ---- */
+.yt-wrap{ max-width: 100%; }
+.yt-wrap.yt-hero{ margin-bottom: 1.6rem; }
+.yt-embed{ position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border: 1px solid var(--line-2); }
+.yt-embed iframe{ position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+.yt-label{ font-family: var(--mono); font-size: 0.7rem; color: var(--ink-dim); margin-top: 0.4rem; }</code></pre>
+    <p><button type="button" class="mini" data-reveal-all="yt-lines">open all</button></p>
+    <div class="reveals" id="yt-lines">
+      <details class="reveal"><summary><code>src="https://www.youtube.com/embed/6lbroejW_JM"</code></summary><p>Which video to show. The part after <code>/embed/</code> is the video's ID: the same code that follows <code>v=</code> in the video's normal address (<code>youtube.com/watch?v=&hellip;</code>). Checked on 2026-11-29: YouTube's own lookup for <code>watch?v=6lbroejW_JM</code> returns a video titled "MainMenu", the one this page embeds.</p></details>
+      <details class="reveal"><summary><code>title="Main menu and live-service meta"</code></summary><p>A name for the player, read aloud by screen readers. Describe the video.</p></details>
+      <details class="reveal"><summary><code>allowfullscreen</code></summary><p>Lets the viewer expand the player to fill the screen.</p></details>
+      <details class="reveal"><summary><code>loading="lazy"</code></summary><p>Same as for pictures: do not load the player until the visitor scrolls near it, so the page opens faster.</p></details>
+      <details class="reveal"><summary><code>.yt-embed{ padding-bottom: 56.25%; height: 0; }</code></summary><p>The widescreen trick. Percentage padding is measured against the box's <em>width</em>, so 56.25% of the width is exactly 9 over 16: the shape of a widescreen (16:9) video. The box has no height of its own; its padding makes the room.</p></details>
+      <details class="reveal"><summary><code>.yt-embed iframe{ position: absolute; width: 100%; height: 100%; }</code></summary><p>Lays the player over that room, filling it exactly. <code>position: absolute</code> places it by numbers inside the box, which is <code>position: relative</code>.</p></details>
+      <details class="reveal"><summary><code>.yt-wrap.yt-hero{ margin-bottom: 1.6rem; }</code></summary><p>A second class, <code>yt-hero</code>, for a video used as the lead media of a page: it only adds extra space below.</p></details>
+    </div>
+    <details class="deeper"><summary>Make a gif from a video (optional tool)</summary><div>
+      <div class="note"><p><strong>Optional.</strong> You can make gifs with any tool you like. This is one way, and it is a good fit when your gameplay is already recorded as a video.</p></div>
+      <p><strong>FFmpeg</strong> is a command-line tool that converts media files. A <em>command-line</em> tool is a program you run by typing a line of text, instead of clicking buttons. The FFmpeg site describes <code>ffmpeg</code> as "a command line tool to convert multimedia files between formats".</p>
+<pre class="copy"><code>ffmpeg -y -i input.mp4 -vf "fps=12,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5" output.gif</code></pre>
+      <p>Change <code>input.mp4</code> to your video's file name and <code>output.gif</code> to the gif you want. The line in plain words:</p>
+      <p><button type="button" class="mini" data-reveal-all="ff-lines">open all</button></p>
+      <div class="reveals" id="ff-lines">
+        <details class="reveal"><summary><code>ffmpeg</code></summary><p>The program.</p></details>
+        <details class="reveal"><summary><code>-y</code></summary><p>"Yes, overwrite." If <code>output.gif</code> already exists, replace it without asking.</p></details>
+        <details class="reveal"><summary><code>-i input.mp4</code></summary><p>The input file: your video.</p></details>
+        <details class="reveal"><summary><code>-vf "&hellip;"</code></summary><p>Video filters: a chain of steps applied to the picture, separated by commas. The next five cards are the steps in order.</p></details>
+        <details class="reveal"><summary><code>fps=12</code></summary><p>Frames per second. Keep 12 pictures from every second of video instead of all 30 or 60. Fewer frames, smaller file, still readable motion.</p></details>
+        <details class="reveal"><summary><code>scale=480:-1:flags=lanczos</code></summary><p>Resize to 480 pixels wide. The <code>-1</code> means "work out the height yourself so the shape does not change" (the FFmpeg docs say it keeps the aspect ratio). <code>lanczos</code> is the name of the resize method.</p></details>
+        <details class="reveal"><summary><code>split[a][b]</code></summary><p>Makes two copies of the picture stream and names them <code>a</code> and <code>b</code>. One copy is used to choose colours, the other gets painted with them.</p></details>
+        <details class="reveal"><summary><code>[a]palettegen=stats_mode=diff[p]</code></summary><p>A gif can only use 256 colours at once. That set of colours is its <em>palette</em>. <code>palettegen</code> builds the best palette for your clip from copy <code>a</code>, and names it <code>p</code>. <code>stats_mode=diff</code> counts colours only in the parts that change between frames, which the FFmpeg docs say gives more importance to the moving part when the background is still.</p></details>
+        <details class="reveal"><summary><code>[b][p]paletteuse=dither=bayer:bayer_scale=5</code></summary><p>Repaints copy <code>b</code> using palette <code>p</code>. <em>Dithering</em> fakes in-between colours by mixing dots of two palette colours. <code>bayer</code> is a regular dot pattern, and <code>bayer_scale=5</code> makes that pattern less visible (the docs say a higher value hides the pattern, at the cost of more banding).</p></details>
+        <details class="reveal"><summary><code>output.gif</code></summary><p>The file to create.</p></details>
+      </div>
+      <p>The 480 matches the width of the real home-page card gif (<a href="#s01">section 01</a>). Lower <code>fps</code> or width to get a lighter file, and check the result by eye before you use it.</p>
+      <ul class="links">
+        <li><a href="https://ffmpeg.org/about.html" target="_blank" rel="noopener">About FFmpeg</a><span class="src">ffmpeg.org</span></li>
+        <li><a href="https://ffmpeg.org/ffmpeg.html" target="_blank" rel="noopener">The ffmpeg command: options such as -y and -i</a><span class="src">ffmpeg.org</span></li>
+        <li><a href="https://ffmpeg.org/ffmpeg-filters.html" target="_blank" rel="noopener">Filters: scale, palettegen, paletteuse</a><span class="src">ffmpeg.org</span></li>
+      </ul>
+    </div></details>
+  </section>
+
+  <section id="s05">
+    <div class="section-head"><span class="tag">05</span><h2>Add media</h2></div>
+    <ol class="quest" id="media">
+      <li><strong>Pick two or three pictures that show your work.</strong> One moving gif cut on a whole action, and a screenshot or two. Put them in an <code>assets/</code> subfolder named after the project, such as <code>assets/my-game/</code>.</li>
+      <li><strong>Shrink them.</strong> Check the file sizes before you go on. A picture that shows 440 pixels wide on the page does not need to be 3000 wide.</li>
+      <li><strong>Paste the media CSS</strong> (the <code>.hero-media</code> and <code>.media-grid</code> block, then the YouTube block) into <code>style.css</code>.</li>
+      <li><strong>Add a Gameplay section to <code>projects/my-game.html</code></strong> after the Systems section, copying <a href="#s03">the real Gameplay section in section 03</a>. Lead with a <code>hero-media</code> gif, then a <code>media-grid</code> of one or two more. In the file paths use <code>../assets/my-game/...</code> (the project page is one folder deep).</li>
+      <li><strong>Write the alt text</strong> for every picture: what it shows, in one sentence.</li>
+      <li><strong>Put one video in</strong> with the YouTube snippet, using your own video ID. No video yet? Skip this step.</li>
+      <li><strong>Add the gif to your home-page card</strong> by putting one <code>&lt;img&gt;</code> into its <code>entry-media</code> column (<a href="07-add-your-work.html">chapter 07</a>). Keep that one light.</li>
+      <li><strong>Reload both pages.</strong> Nothing broken, nothing wider than the screen. Bump the <code>?v=</code> number on <code>style.css</code> in both pages.</li>
+    </ol>
+  </section>
+
+  <section id="s06">
+    <div class="section-head"><span class="tag">06</span><h2>Check yourself</h2></div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 1 of 3</p>
+      <p class="q">Your gameplay clip starts just after the player aims and stops as the spell hits. What is wrong with it?</p>
+      <div class="opts"><button type="button">Nothing, shorter is always better</button><button type="button" data-ok>It is cut mid-action. Start at the beginning of the move and end after the result</button><button type="button">It should be a video file</button></div>
+      <p class="why" hidden>A clip should cover the whole arc: pick, cast, result. Cut in the middle, it looks like a glitch. A secondary clip can be shorter.</p>
+    </div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 2 of 3</p>
+      <p class="q">You have a 90 MB gameplay video. What do you do?</p>
+      <div class="opts"><button type="button">Put it in <code>assets/</code> and link it</button><button type="button" data-ok>Upload it to YouTube and paste the embed snippet</button><button type="button">Rename it to .gif</button></div>
+      <p class="why" hidden>Hosting big video yourself eats the site's size and bandwidth limits. YouTube stores and streams it, and the snippet shows its player in your page.</p>
+    </div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 3 of 3</p>
+      <p class="q">Which alt text is best for a screenshot of your patrol AI?</p>
+      <div class="opts"><button type="button">screenshot</button><button type="button" data-ok>A guard turns and chases the player after spotting them in its view cone</button><button type="button">patrol-ai-final-v3.png</button></div>
+      <p class="why" hidden>Alt text says what the picture shows. "screenshot" and file names tell a screen reader user nothing.</p>
+    </div>
+  </section>
+
+  <section id="s07">
+    <div class="section-head"><span class="tag">07</span><h2>Homework</h2></div>
+    <p>Optional. Give it 20 minutes, then come back.</p>
+    <div class="homework">
+      <a class="hw" href="https://web.dev/learn/images" target="_blank" rel="noopener">
+        <span class="kind read">read</span>
+        <span class="site">web.dev (Google)</span>
+        <span class="nm">Learn Images</span>
+        <span class="ds">A course on images for the web. Skim the lessons you need; do not read it all in one go.</span>
+        <span class="facts">course</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="remember"><ol>
+    <li>Size every file for where it shows, and keep it light. Embed video from YouTube; never host it.</li>
+    <li>Lead with a gif cut on the whole move. Keep gifs together, videos together, screenshots together.</li>
+    <li>Every picture gets alt text that says what it shows.</li>
+  </ol></div>
+
+  <nav class="pager" aria-label="Previous and next page">
+    <a class="prev" href="07-add-your-work.html"><span>&larr; back</span>07 Add your work</a>
+    <a class="next" href="09-check-and-ship.html"><span>next &rarr;</span>09 Check it, then ship it</a>
+  </nav>
+  </main>
+  </div>
+
+  <footer><span>Portfolio caveman guide &middot; checked 2026-11-29</span><a href="index.html">back to map</a></footer>
+</div>
+</body>
+</html>

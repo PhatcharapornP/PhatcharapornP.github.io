@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>02 Get your tools — Portfolio caveman guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=20261129a">
+<link rel="stylesheet" href="guide.css?v=1">
+<script src="../../theme.js?v=20260710a"></script>
+<script src="guide.js?v=1"></script>
+</head>
+<body data-page="02-tools">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="wrap">
+  <nav class="topbar" aria-label="Breadcrumb">
+    <a href="index.html">&larr; map</a>
+    <span class="topbar-right"><span class="crumb-current">learn / 02 tools</span><span class="page-prog"></span><button class="theme-toggle" type="button" aria-label="Toggle light or dark theme"></button></span>
+  </nav>
+
+  <div id="guide-payload">
+  <header>
+    <p class="eyebrow">Learn &middot; 02 of 10 &middot; about 5 min</p>
+    <h1>Get your tools</h1>
+    <p class="lede">Three things and one account. Nothing else to install.</p>
+  </header>
+
+  <div class="tldr"><ul>
+    <li><strong>A code editor</strong> to write the files, <strong>GitHub Desktop</strong> to put them online, <strong>a browser</strong> to look at them.</li>
+    <li><strong>You also need a free GitHub account.</strong> Your username becomes part of your site's web address, so pick it with care.</li>
+    <li><strong>Any editor works.</strong> This guide names VS Code and JetBrains Rider. Pick one.</li>
+  </ul></div>
+
+  <main id="main">
+  <section id="s01">
+    <div class="section-head"><span class="tag">01</span><h2>The kit</h2></div>
+    <ul class="hud-list">
+      <li><strong>A code editor.</strong> A program for writing text files. A website is only text files, so this is your main tool.</li>
+      <li><strong>GitHub Desktop</strong> and a <strong><a href="https://github.com/" target="_blank" rel="noopener">github.com</a> account</strong>. This pair is how your site gets onto the internet. <a href="#s03">Section 03</a> shows how they fit together.</li>
+      <li><strong>A browser.</strong> Chrome, Edge, Firefox, whatever you already use. This is how you look at what you made. You have one.</li>
+    </ul>
+    <div class="note"><p>No Node (a program that runs JavaScript outside the browser), no React (a framework: a big kit of someone else's code that you build on), no build tools (programs that convert your files before the browser gets them). A website is text files, and the browser reads them directly. Everything else is extra complexity we are not buying.</p></div>
+  </section>
+
+  <section id="s02">
+    <div class="section-head"><span class="tag">02</span><h2>Why an editor, not Notepad</h2></div>
+    <p>Notepad can save a website. People did it for years. A <strong>code editor</strong> is a text editor made for code, and it makes the job much easier:</p>
+    <ul class="hud-list">
+      <li>It <strong>colours</strong> the code, so tags, words and values look different and your eyes find them fast.</li>
+      <li>It opens a <strong>whole folder</strong> at once, with every file in a list on the side.</li>
+      <li>It <strong>numbers the lines</strong>, so "error on line 42" is easy to find.</li>
+    </ul>
+    <p>Two good choices, both made for exactly this:</p>
+    <ul class="links">
+      <li><a href="https://code.visualstudio.com/" target="_blank" rel="noopener">Visual Studio Code</a> (VS Code), a popular all-round code editor.<span class="src">official site</span></li>
+      <li><a href="https://www.jetbrains.com/rider/" target="_blank" rel="noopener">JetBrains Rider</a>, an IDE. IDE means integrated development environment: an editor with extra programming tools built in. It is what the author of this site used.<span class="src">official site</span></li>
+    </ul>
+    <p>You only need one. If you already write game code in an editor, use that. Whichever you choose, you will only use its basics here: open a folder, edit a file, save.</p>
+    <div class="note"><p>This guide will not tell you what any of them costs: prices and licences change. Check the official page of the one you pick before you install, and make sure its licence fits how you will use it.</p></div>
+  </section>
+
+  <section id="s03">
+    <div class="section-head"><span class="tag">03</span><h2>GitHub vs GitHub Desktop</h2></div>
+    <p>Two different things with nearly the same name. Mixing them up is the most common stumble here.</p>
+    <ul class="hud-list">
+      <li><strong>GitHub</strong> (<a href="https://github.com/" target="_blank" rel="noopener">github.com</a>) is a <em>website</em>. It stores a copy of your project online. You need an account there.</li>
+      <li><strong>GitHub Desktop</strong> is an <em>app on your own computer</em>. It moves your files between your computer and the GitHub website, with buttons instead of typed commands.</li>
+    </ul>
+    <figure class="diagram"><div class="scroll">
+      <svg viewBox="0 0 560 145" role="img" aria-labelledby="gh-t gh-d">
+        <title id="gh-t">Your folder, GitHub Desktop and github.com</title>
+        <desc id="gh-d">Three boxes in a row. On the left, your project folder on your computer. In the middle, the GitHub Desktop app on your computer. On the right, the github.com website, an online copy. Arrows point from the folder to GitHub Desktop and from GitHub Desktop to github.com.</desc>
+        <rect x="6" y="40" width="150" height="90" class="d-box"/>
+        <text x="81" y="80" text-anchor="middle" class="d-t">your folder</text>
+        <text x="81" y="102" text-anchor="middle" class="d-s">on your computer</text>
+        <rect x="205" y="40" width="150" height="90" class="d-box-hot"/>
+        <text x="280" y="80" text-anchor="middle" class="d-h">GitHub Desktop</text>
+        <text x="280" y="102" text-anchor="middle" class="d-s">app on your PC</text>
+        <rect x="404" y="40" width="150" height="90" class="d-box-cool"/>
+        <text x="479" y="80" text-anchor="middle" class="d-t">github.com</text>
+        <text x="479" y="102" text-anchor="middle" class="d-s">the online copy</text>
+        <line x1="156" y1="85" x2="196" y2="85" class="d-line"/><polygon points="195,80 195,90 205,85" class="d-arrow"/>
+        <line x1="355" y1="85" x2="395" y2="85" class="d-line"/><polygon points="394,80 394,90 404,85" class="d-arrow"/>
+        <text x="81" y="28" text-anchor="middle" class="d-s">you edit here</text>
+        <text x="479" y="28" text-anchor="middle" class="d-s">it lives online</text>
+        <text x="280" y="28" text-anchor="middle" class="d-s">the messenger</text>
+      </svg></div>
+      <figcaption>Your files live in a folder. GitHub Desktop carries them to the website. <a href="04-github-repo.html">Chapter 04</a> shows how it works.</figcaption>
+    </figure>
+    <div class="good"><p><strong>GitHub Desktop is the simple route.</strong> Git is the system that tracks changes to files, and normally you drive it by typing commands. GitHub Desktop gives you buttons for the same thing. It is a free, open source app (source code that anyone may read).</p>
+      <span class="src">Source: <a href="https://docs.github.com/en/desktop/overview/getting-started-with-github-desktop" target="_blank" rel="noopener">GitHub Docs, Getting started with GitHub Desktop</a></span></div>
+    <div class="warn" id="username-trap"><p><strong>Your GitHub username becomes part of your site's address.</strong> A site on GitHub Pages lives at <code>https://USERNAME.github.io/</code>. So <code>coolgamer420</code> gives you <code>coolgamer420.github.io</code>, and that is what you will hand to employers. Pick a professional one: your name works well. Choose well now.</p></div>
+  </section>
+
+  <section id="s04">
+    <div class="section-head"><span class="tag">04</span><h2>Get them</h2></div>
+    <ol class="quest" id="tools">
+      <li><strong>Install a code editor.</strong> Download <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">VS Code</a> or <a href="https://www.jetbrains.com/rider/" target="_blank" rel="noopener">Rider</a> (official sites), run the installer, and open it once to make sure it starts.</li>
+      <li><strong>Install GitHub Desktop.</strong> The official page is <a href="https://github.com/apps/desktop" target="_blank" rel="noopener">GitHub Desktop</a>. Download, install, and open it.</li>
+      <li><strong>Make a free GitHub account.</strong> Go to <a href="https://github.com/" target="_blank" rel="noopener">github.com</a> and use the Sign up button. Choose the username with care (see <a href="#username-trap">the username trap</a>). Verify your email when GitHub asks.</li>
+      <li><strong>Sign in to GitHub Desktop.</strong> In the app, choose <strong>File &rarr; Options</strong>, open the <strong>Accounts</strong> pane, and click the <strong>Sign Into</strong> button for <span data-nolink>GitHub.com</span>. Follow the steps on screen. Done when the app shows your account. Stuck? <a href="https://docs.github.com/en/desktop/installing-and-authenticating-to-github-desktop/authenticating-to-github-in-github-desktop" target="_blank" rel="noopener">GitHub's own steps</a>.</li>
+    </ol>
+    <div class="note"><p>Type your GitHub password only on <code>github.com</code> (check the address bar) or in GitHub Desktop's own sign-in screen. Never share it with anyone.</p></div>
+  </section>
+
+  <section id="s05">
+    <div class="section-head"><span class="tag">05</span><h2>Check yourself</h2></div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 1 of 3</p>
+      <p class="q">What is GitHub Desktop?</p>
+      <div class="opts"><button type="button">A website where your code is stored</button><button type="button" data-ok>An app on your computer that moves files to and from GitHub</button><button type="button">Another name for a browser</button></div>
+      <p class="why" hidden>GitHub is the website. GitHub Desktop is the app on your own computer that talks to it.</p>
+    </div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 2 of 3</p>
+      <p class="q">Your GitHub username is <code>sam-codes</code>. What will your site's address be?</p>
+      <div class="opts"><button type="button">https://github.io/sam-codes/</button><button type="button" data-ok>https://sam-codes.github.io/</button><button type="button">https://sam-codes.com/</button></div>
+      <p class="why" hidden>The username goes in front of <code>github.io</code>. That is why a professional username matters.</p>
+    </div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 3 of 3</p>
+      <p class="q">Do you need a framework or a build tool installed to make this site?</p>
+      <div class="opts"><button type="button">Yes, Node is required</button><button type="button" data-ok>No: an editor, GitHub Desktop and a browser are enough</button><button type="button">Yes, but only React</button></div>
+      <p class="why" hidden>A website is text files and the browser reads them directly. That is the whole point of this guide.</p>
+    </div>
+  </section>
+
+  <div class="remember"><ol>
+    <li>Three tools: a code editor, GitHub Desktop, a browser. Plus a free GitHub account.</li>
+    <li>GitHub is the website. GitHub Desktop is the app on your computer.</li>
+    <li>Your username goes into your site's address. Choose a professional one.</li>
+  </ol></div>
+
+  <nav class="pager" aria-label="Previous and next page">
+    <a class="prev" href="01-what-youre-building.html"><span>&larr; back</span>01 What you're building</a>
+    <a class="next" href="03-html-and-css.html"><span>next &rarr;</span>03 HTML &amp; CSS in 5 minutes</a>
+  </nav>
+  </main>
+  </div>
+
+  <footer><span>Portfolio caveman guide &middot; checked 2026-11-29</span><a href="index.html">back to map</a></footer>
+</div>
+</body>
+</html>

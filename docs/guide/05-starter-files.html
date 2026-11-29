@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>05 The three starter files — Portfolio caveman guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=20261129a">
+<link rel="stylesheet" href="guide.css?v=1">
+<script src="../../theme.js?v=20260710a"></script>
+<script src="guide.js?v=1"></script>
+</head>
+<body data-page="05-starter-files">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="wrap">
+  <nav class="topbar" aria-label="Breadcrumb">
+    <a href="index.html">&larr; map</a>
+    <span class="topbar-right"><span class="crumb-current">learn / 05 starter files</span><span class="page-prog"></span><button class="theme-toggle" type="button" aria-label="Toggle light or dark theme"></button></span>
+  </nav>
+
+  <div id="guide-payload">
+  <header>
+    <p class="eyebrow">Learn &middot; 05 of 10 &middot; about 10 min</p>
+    <h1>The three starter files</h1>
+    <p class="lede">Every website starts as a folder. Today: make the folder, three files, and a page your browser can open.</p>
+  </header>
+
+  <div class="tldr"><ul>
+    <li><strong>A website is just a folder.</strong> Yours needs three files (<code>index.html</code>, <code>style.css</code>, <code>theme.js</code>) and two folders (<code>assets</code>, <code>projects</code>).</li>
+    <li><strong>Paste the skeleton into index.html</strong> and open it in your browser.</li>
+    <li><strong>It will look plain and ugly. That is correct.</strong> <a href="06-division-look.html">Chapter 06</a> paints it.</li>
+  </ul></div>
+
+  <main id="main">
+  <section id="s01">
+    <div class="section-head"><span class="tag">01</span><h2>The folder you are making</h2></div>
+<pre><code>your-folder/
+├── index.html     the front page
+├── style.css      all the looks, for every page
+├── theme.js       the light/dark switch (empty for now)
+├── assets/        pictures and gifs
+└── projects/      one page per game</code></pre>
+    <ul class="hud-list">
+      <li><strong>.html</strong> files hold the page itself: the words and the boxes they sit in. HTML stands for HyperText Markup Language.</li>
+      <li><strong>.css</strong> files hold the looks: colours, fonts, spacing. CSS stands for Cascading Style Sheets.</li>
+      <li><strong>.js</strong> files hold behaviour, like a button that switches the theme. JS is short for JavaScript, the language browsers run.</li>
+    </ul>
+    <div class="note"><p><code>index.html</code> is a magic name. When someone visits your site's address without naming a page, the server (the computer that hands out your files) gives them <code>index.html</code>. So spell it exactly like that, all lowercase.</p></div>
+    <div class="warn"><p><strong>Windows hides the end of file names.</strong> The bit after the dot (<code>.html</code>, <code>.txt</code>) is the <em>file extension</em>: it tells the computer what kind of file it is. With extensions hidden, Windows can quietly save your file as <code>index.html.txt</code>, and the browser shows plain text instead of a page. <a href="#make">Step 02 below</a> turns them on.</p></div>
+  </section>
+
+  <section id="s02">
+    <div class="section-head"><span class="tag">02</span><h2>How the files find each other</h2></div>
+    <figure class="diagram"><div class="scroll">
+      <svg viewBox="0 0 560 300" role="img" aria-labelledby="ff-t ff-d">
+        <title id="ff-t">How index.html loads the other files</title>
+        <desc id="ff-d">index.html sits on top. Four arrows go down from it: a link tag to style.css, a script tag to theme.js, an img tag to the assets folder, and an a tag to the projects folder.</desc>
+        <rect x="180" y="12" width="200" height="66" class="d-box-hot"/>
+        <text x="280" y="42" text-anchor="middle" class="d-h">index.html</text>
+        <text x="280" y="62" text-anchor="middle" class="d-s">the boss: names the others</text>
+        <line x1="280" y1="78" x2="69" y2="204" class="d-line"/><polygon points="64,203 74,203 69,213" class="d-arrow"/>
+        <line x1="280" y1="78" x2="211" y2="204" class="d-line"/><polygon points="206,203 216,203 211,213" class="d-arrow"/>
+        <line x1="280" y1="78" x2="353" y2="204" class="d-line"/><polygon points="348,203 358,203 353,213" class="d-arrow"/>
+        <line x1="280" y1="78" x2="495" y2="204" class="d-line"/><polygon points="490,203 500,203 495,213" class="d-arrow"/>
+        <text x="94" y="190" text-anchor="middle" class="d-lbl">&lt;link&gt;</text>
+        <text x="223" y="190" text-anchor="middle" class="d-lbl">&lt;script&gt;</text>
+        <text x="343" y="190" text-anchor="middle" class="d-lbl">&lt;img&gt;</text>
+        <text x="470" y="190" text-anchor="middle" class="d-lbl">&lt;a&gt;</text>
+        <rect x="6" y="216" width="126" height="70" class="d-box-cool"/>
+        <text x="69" y="246" text-anchor="middle" class="d-t">style.css</text>
+        <text x="69" y="267" text-anchor="middle" class="d-s">the looks</text>
+        <rect x="148" y="216" width="126" height="70" class="d-box-cool"/>
+        <text x="211" y="246" text-anchor="middle" class="d-t">theme.js</text>
+        <text x="211" y="267" text-anchor="middle" class="d-s">theme switch</text>
+        <rect x="290" y="216" width="126" height="70" class="d-box"/>
+        <text x="353" y="246" text-anchor="middle" class="d-t">assets/</text>
+        <text x="353" y="267" text-anchor="middle" class="d-s">pictures, gifs</text>
+        <rect x="432" y="216" width="126" height="70" class="d-box"/>
+        <text x="495" y="246" text-anchor="middle" class="d-t">projects/</text>
+        <text x="495" y="267" text-anchor="middle" class="d-s">one page each</text>
+      </svg></div>
+      <figcaption>index.html is the boss. A file nobody names never loads.</figcaption>
+    </figure>
+    <p>Each arrow is one line of code inside index.html. <code>&lt;link&gt;</code> loads the looks, <code>&lt;script&gt;</code> loads the behaviour, <code>&lt;img&gt;</code> shows a picture, <code>&lt;a&gt;</code> is a link you click. The bit in the angle brackets is called a <em>tag</em>.</p>
+  </section>
+
+  <section id="s03">
+    <div class="section-head"><span class="tag">03</span><h2>The skeleton (copy this)</h2></div>
+    <p>This is the whole page's bones: a top block with your name, a work section, an about section, and a footer. Don't try to understand it yet; <a href="#s06">section 06</a> below explains every line.</p>
+<pre class="copy" id="skeleton"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;My Name — Game Programmer&lt;/title&gt;
+  &lt;meta name="description" content="My Name — Unity programmer. Game portfolio."&gt;
+  &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+  &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&amp;family=Public+Sans:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"&gt;
+  &lt;link rel="stylesheet" href="style.css?v=1"&gt;
+  &lt;script src="theme.js?v=1"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a class="skip-link" href="#main"&gt;Skip to main content&lt;/a&gt;
+  &lt;div class="wrap"&gt;
+
+    &lt;header&gt;
+      &lt;p class="eyebrow"&gt;Game programmer&lt;/p&gt;
+      &lt;h1&gt;My Name&lt;/h1&gt;
+      &lt;p class="lede"&gt;One line about me. I make games in Unity and C#.&lt;/p&gt;
+      &lt;nav class="stamps"&gt;
+        &lt;a class="stamp" href="#work"&gt;Work&lt;/a&gt;
+        &lt;a class="stamp" href="#about"&gt;About&lt;/a&gt;
+        &lt;button class="theme-toggle" type="button" aria-label="Toggle light/dark theme"&gt;&lt;/button&gt;
+      &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;main id="main"&gt;
+      &lt;section id="work"&gt;
+        &lt;div class="section-head"&gt;&lt;span class="tag"&gt;01&lt;/span&gt;&lt;h2&gt;Work experience&lt;/h2&gt;&lt;/div&gt;
+        &lt;!-- your work cards go here (chapter 07) --&gt;
+      &lt;/section&gt;
+
+      &lt;section id="about"&gt;
+        &lt;div class="section-head"&gt;&lt;span class="tag"&gt;02&lt;/span&gt;&lt;h2&gt;About&lt;/h2&gt;&lt;/div&gt;
+        &lt;p&gt;A short paragraph about you.&lt;/p&gt;
+      &lt;/section&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+      &lt;span&gt;&amp;copy; 2026 My Name&lt;/span&gt;
+      &lt;span&gt;built with plain HTML, no framework&lt;/span&gt;
+    &lt;/footer&gt;
+
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  </section>
+
+  <section id="s04">
+    <div class="section-head"><span class="tag">04</span><h2>Make it</h2></div>
+    <ol class="quest" id="make">
+      <li><strong>Make your project folder.</strong> Use the folder from <a href="04-github-repo.html">chapter 04</a>: your <em>repo</em> (short for repository, a project folder GitHub keeps a copy of). No repo yet? Any empty folder works for now. Inside it, make two folders: <code>assets</code> and <code>projects</code>.</li>
+      <li><strong>Turn on file extensions.</strong> In File Explorer: <strong>View &rarr; Show &rarr; File name extensions</strong>. Now you can see the real end of every file name.</li>
+      <li><strong>Make three empty files</strong> next to those two folders: <code>index.html</code>, <code>style.css</code>, <code>theme.js</code>. Check each name ends exactly like that.</li>
+      <li><strong>Paste the skeleton into index.html and save.</strong> Use the copy button on <a href="#skeleton">the skeleton block</a>. Leave style.css and theme.js empty.</li>
+      <li data-local><strong>Open index.html in your browser.</strong> Double-click it, or drag it onto an open browser window.</li>
+      <li><strong>Compare with the picture below.</strong> Same words, same plain look? You are done with this chapter.</li>
+    </ol>
+  </section>
+
+  <section id="s05">
+    <div class="section-head"><span class="tag">05</span><h2>What you should see</h2></div>
+    <figure class="pic">
+      <img src="img/05-plain-page.png" width="860" height="430" alt="The skeleton opened in a browser with no styles: a 'Skip to main content' link, the line 'Game programmer', a large 'My Name' heading, one line of text, blue underlined Work and About links next to a tiny empty button, the headings 01 Work experience and 02 About, and a footer line, all in plain black serif text on white.">
+      <figcaption>The real result of steps 01 to 05, rendered 2026-11-29. Plain is right.</figcaption>
+    </figure>
+    <div class="note"><p>Everything that looks wrong here is expected right now:</p>
+      <ul>
+        <li><strong>Plain black text, blue links:</strong> that is the browser's default look. style.css is empty, so nothing is painted yet.</li>
+        <li><strong>"Skip to main content" showing at the top:</strong> your CSS will hide it until someone presses <kbd>Tab</kbd> (<a href="#s06">section 06</a> explains why it exists).</li>
+        <li><strong>A tiny empty button:</strong> that is the light/dark switch. Its label comes from CSS in <a href="06-division-look.html">chapter 06</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="s06">
+    <div class="section-head"><span class="tag">06</span><h2>What each line does</h2></div>
+    <p>Tap a line to see what it does. Two groups: the <strong>head</strong> (invisible setup, nothing in it shows on the page) and the <strong>body</strong> (everything a visitor sees).</p>
+
+    <h3>The head: invisible setup</h3>
+    <p><button type="button" class="mini" data-reveal-all="head-lines">open all</button></p>
+    <div class="reveals" id="head-lines">
+      <details class="reveal"><summary><code>&lt;!doctype html&gt;</code></summary><p>Tells the browser this is a modern web page. Always the very first line.</p></details>
+      <details class="reveal"><summary><code>&lt;html lang="en"&gt;</code></summary><p>The whole page lives inside this. <code>lang="en"</code> says the words are English, so translation tools and screen readers (programs that read pages aloud for blind visitors) use the right language.</p></details>
+      <details class="reveal"><summary><code>&lt;head&gt; &hellip; &lt;/head&gt;</code></summary><p>The setup area: the tab title, fonts, and which files to load. A tag with a slash (<code>&lt;/head&gt;</code>) is the closing tag: "the head ends here".</p></details>
+      <details class="reveal"><summary><code>&lt;meta charset="UTF-8"&gt;</code></summary><p>The text encoding: the rule for turning bytes into letters. UTF-8 can show any letter (Thai, é, &copy;) instead of garbled ??? marks.</p></details>
+      <details class="reveal"><summary><code>&lt;meta name="viewport" &hellip;&gt;</code></summary><p>For phones. The viewport is the visible part of the screen; this line fits the page to its width. Without it, a phone shows a tiny zoomed-out desktop page.</p></details>
+      <details class="reveal"><summary><code>&lt;title&gt;My Name — Game Programmer&lt;/title&gt;</code></summary><p>The words on the browser tab, and usually the headline of your link in search results.</p></details>
+      <details class="reveal"><summary><code>&lt;meta name="description" &hellip;&gt;</code></summary><p>The one sentence a search engine like Google may show under your link.</p></details>
+      <details class="reveal"><summary><code>&lt;link rel="preconnect" &hellip;&gt;</code> (two lines)</summary><p>Says hello to Google's font server early, so the fonts arrive faster. Two lines because Google uses two addresses for fonts.</p></details>
+      <details class="reveal"><summary><code>&lt;link href="https://fonts.googleapis.com/&hellip;"&gt;</code></summary><p>Downloads the three fonts the site uses: Rajdhani for headings, Public Sans for text, IBM Plex Mono for small labels.</p></details>
+      <details class="reveal"><summary><code>&lt;link rel="stylesheet" href="style.css?v=1"&gt;</code></summary><p>Loads your looks file. <code>rel="stylesheet"</code> means "this file is CSS". <code>href</code> means where the file is. The <code>?v=1</code> is a version tag: see <a href="#version-tag">the version-tag habit</a>.</p></details>
+      <details class="reveal"><summary><code>&lt;script src="theme.js?v=1"&gt;&lt;/script&gt;</code></summary><p>Loads your behaviour file (JavaScript). <code>src</code> is short for source: which file to run.</p></details>
+    </div>
+
+    <div class="good" id="version-tag"><p><strong>Put a version tag on style.css and theme.js, and bump it every time you change that file.</strong> Browsers keep a saved copy of your files to load faster; that saved copy is called the <em>cache</em>. After you push a new style.css (upload your changes to GitHub, which puts them online), visitors may still get the old one from their cache. Changing <code>?v=1</code> to <code>?v=2</code> makes the address look new, so every browser downloads the fresh file. Each file gets its own number: change the CSS, bump only the CSS tag.</p>
+      <span class="src">Source (changing the URL when a file changes, called cache busting): <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" target="_blank" rel="noopener">MDN, HTTP caching</a></span></div>
+    <div class="real"><p>The live portfolio uses a date instead of 1, 2, 3: <code>style.css?v=20261129a</code> and <code>theme.js?v=20260710a</code> (a date plus a letter: version a of 2026-11-29). Same idea; a date also reminds you when you last bumped it. The two dates differ because each file gets its own number: <code>style.css</code> changed on 2026-11-29, <code>theme.js</code> last changed on 2026-07-10. Checked in the live <code>index.html</code> on 2026-11-29.</p></div>
+
+    <h3>The body: what visitors see</h3>
+    <p><button type="button" class="mini" data-reveal-all="body-lines">open all</button></p>
+    <div class="reveals" id="body-lines">
+      <details class="reveal"><summary><code>&lt;body&gt; &hellip; &lt;/body&gt;</code></summary><p>Everything a visitor sees goes in here.</p></details>
+      <details class="reveal"><summary><code>&lt;a class="skip-link" href="#main"&gt;</code></summary><p>A "skip to content" link for people who use the keyboard instead of a mouse. It lets them jump past the top block. Your CSS hides it until someone presses <kbd>Tab</kbd>.</p></details>
+      <details class="reveal"><summary><code>&lt;div class="wrap"&gt;</code></summary><p>A <code>div</code> is a plain box. This one holds the whole page in one readable column. <code>class="wrap"</code> is a nickname your CSS uses to find the box and style it.</p></details>
+      <details class="reveal"><summary><code>&lt;header&gt;</code> &middot; <code>&lt;main&gt;</code> &middot; <code>&lt;footer&gt;</code></summary><p>Landmarks: named regions for the top, the main content and the bottom. Screen readers let blind visitors jump straight between them.</p></details>
+      <details class="reveal"><summary><code>&lt;main id="main"&gt;</code></summary><p>An <code>id</code> is a unique name: only one per page. The skip link points at it with <code>href="#main"</code>, so that is where it jumps.</p></details>
+      <details class="reveal"><summary><code>&lt;nav class="stamps"&gt;</code></summary><p>A group of navigation links. On the real site these are the square "stamp" buttons under your name.</p></details>
+      <details class="reveal"><summary><code>&lt;button class="theme-toggle" &hellip; aria-label="&hellip;"&gt;</code></summary><p>The light/dark button. It shows no words, so <code>aria-label</code> gives it a name a screen reader can say out loud. ARIA is a set of extra labels made for exactly that.</p></details>
+      <details class="reveal"><summary><code>&lt;section id="work"&gt;</code></summary><p>One chunk of the page. Its id lets a link jump straight to it: the Work button's <code>href="#work"</code>.</p></details>
+      <details class="reveal"><summary><code>&lt;span class="tag"&gt;01&lt;/span&gt;</code></summary><p>The little numbered box in front of each heading. A <code>span</code> is a small piece inside a line, like a single highlighted word.</p></details>
+      <details class="reveal"><summary><code>&lt;!-- &hellip; --&gt;</code></summary><p>A comment: a note for humans. The browser skips it completely.</p></details>
+      <details class="reveal"><summary><code>&amp;copy;</code></summary><p>A code for the &copy; sign. HTML has codes like this for symbols that are hard to type.</p></details>
+    </div>
+  </section>
+
+  <section id="s07">
+    <div class="section-head"><span class="tag">07</span><h2>Check yourself</h2></div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 1 of 3</p>
+      <p class="q">Someone types your site's address without naming a page. Which file do they get?</p>
+      <div class="opts"><button type="button">style.css</button><button type="button" data-ok>index.html</button><button type="button">Whichever file is newest</button></div>
+      <p class="why" hidden>index.html is the front door. The server hands it out when no page is named, which is why the name has to be exact.</p>
+    </div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 2 of 3</p>
+      <p class="q">Where does the line that loads style.css go?</p>
+      <div class="opts"><button type="button" data-ok>Inside &lt;head&gt;</button><button type="button">At the end of &lt;body&gt;</button><button type="button">Inside style.css itself</button></div>
+      <p class="why" hidden>The head is the setup area. The browser reads it first, so it knows the looks before it draws anything.</p>
+    </div>
+    <div class="lab quiz">
+      <p class="lab-label">quick check 3 of 3</p>
+      <p class="q">You pushed a new style.css, but your live site still shows the old look. What fixes it for every visitor?</p>
+      <div class="opts"><button type="button">Rename style.css to style2.css and hope</button><button type="button" data-ok>Change ?v=1 to ?v=2 on the stylesheet line</button><button type="button">Ask visitors to reinstall their browser</button></div>
+      <p class="why" hidden>Browsers keep a saved copy (the cache). A new version tag makes the address look new, so they download the fresh file.</p>
+    </div>
+  </section>
+
+  <section id="s08">
+    <div class="section-head"><span class="tag">08</span><h2>Homework (pick one)</h2></div>
+    <p>Optional. Pick <strong>one</strong>, give it 20 minutes, then come back. Doing beats reading.</p>
+    <div class="homework">
+      <a class="hw" href="https://www.freecodecamp.org/learn/responsive-web-design-v9/workshop-cat-photo-app/step-1" target="_blank" rel="noopener">
+        <span class="kind">interactive</span>
+        <span class="site">freeCodeCamp</span>
+        <span class="nm">Build a Cat Photo App</span>
+        <span class="ds">Type HTML into an editor right in your browser, press <em>Check Your Code</em>, and it tells you if you got it. One tiny step at a time.</span>
+        <span class="facts">free &middot; sign in only to save progress</span>
+      </a>
+      <a class="hw" href="https://www.theodinproject.com/lessons/foundations-html-boilerplate" target="_blank" rel="noopener">
+        <span class="kind">read + do</span>
+        <span class="site">The Odin Project</span>
+        <span class="nm">HTML Boilerplate</span>
+        <span class="ds">"Boilerplate" is another word for the skeleton you just built. This lesson explains it line by line. Its assignment: build your first web page by following along with a video.</span>
+        <span class="facts">free</span>
+      </a>
+      <a class="hw" href="https://web.dev/learn/html/document-structure" target="_blank" rel="noopener">
+        <span class="kind read">read</span>
+        <span class="site">web.dev (Google)</span>
+        <span class="nm">Document structure</span>
+        <span class="ds">A deeper look at the head lines: doctype, lang, charset, viewport. Read this one when you want the why.</span>
+        <span class="facts">free</span>
+      </a>
+    </div>
+    <details class="deeper"><summary>Look it up later: the official reference</summary><div>
+      <p>MDN (Mozilla Developer Network) is the web's main reference manual. Not for reading cover to cover; for looking one thing up.</p>
+      <ul class="links">
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax" target="_blank" rel="noopener">Basic HTML syntax</a><span class="src">mdn</span></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta" target="_blank" rel="noopener">The &lt;meta&gt; tag</a><span class="src">mdn</span></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport" target="_blank" rel="noopener">&lt;meta name="viewport"&gt;</a><span class="src">mdn</span></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/link" target="_blank" rel="noopener">The &lt;link&gt; tag</a><span class="src">mdn</span></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script" target="_blank" rel="noopener">The &lt;script&gt; tag</a><span class="src">mdn</span></li>
+      </ul>
+    </div></details>
+  </section>
+
+  <div class="remember"><ol>
+    <li>A website is a folder. <code>index.html</code> is the front door.</li>
+    <li>index.html names every file it needs: <code>&lt;link&gt;</code> for looks, <code>&lt;script&gt;</code> for behaviour.</li>
+    <li>Plain and ugly right now means it worked.</li>
+  </ol></div>
+
+  <nav class="pager" aria-label="Previous and next page">
+    <a class="prev" href="04-github-repo.html"><span>&larr; back</span>04 The GitHub "magic repo"</a>
+    <a class="next" href="06-division-look.html"><span>next &rarr;</span>06 The Division look</a>
+  </nav>
+  </main>
+  </div>
+
+  <footer><span>Portfolio caveman guide &middot; checked 2026-11-29</span><a href="index.html">back to map</a></footer>
+</div>
+</body>
+</html>

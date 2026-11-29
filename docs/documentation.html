@@ -61,10 +61,15 @@ pre code{ background:none; border:none; padding:0; color:inherit; }
 .tree{ line-height:1.5; }
 footer{ margin-top:4rem; padding-top:1rem; border-top:1px solid var(--line); font-family:var(--mono); font-size:0.72rem; color:var(--ink-dim); display:flex; justify-content:space-between; }
 @media (max-width:640px){ table{ font-size:0.75rem; } td,th{ padding:0.4rem 0.4rem; } }
+/* a way back to the site (this page opens in its own tab from the easter egg) */
+.back{ display:inline-flex; align-items:center; min-height:1.75rem; padding:0.25rem 0.65rem; margin-bottom:1.6rem; font-family:var(--mono); font-size:0.78rem; color:var(--ink-soft); border:1px solid var(--ink-dim); text-decoration:none; }
+.back:hover{ color:var(--accent); border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+.back:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <a class="back" href="../index.html">&larr; portfolio</a>
 
   <header>
     <p class="eyebrow">Internal documentation · 2026-07-08</p>
@@ -103,7 +108,8 @@ footer{ margin-top:4rem; padding-top:1rem; border-top:1px solid var(--line); fon
 │   ├── silent-night.html        ├── random-grid.html
 │   └── centipede-game.html      └── fantasy-rpg-snake.html
 └── docs/                   ← THESE reference docs (reached via the 19-click name easter egg)
-    ├── documentation.html       └── how-to-build.html</code></pre>
+    ├── documentation.html
+    └── guide/              ← the caveman how-to, one chapter per page (index.html is its map)</code></pre>
     <div class="note">Every HTML page links the stylesheet with a version tag: <code>style.css?v=20260709a</code>. Whenever <code>style.css</code> changes, bump this number on all pages, or returning visitors get a stale cached stylesheet and the layout looks broken.</div>
   </section>
 
@@ -144,7 +150,7 @@ footer{ margin-top:4rem; padding-top:1rem; border-top:1px solid var(--line); fon
       <tr><td><code>.xp-list</code> / <code>.lang-list</code></td><td>About section: company/role/duration rows; language proficiency rows.</td></tr>
       <tr><td><code>.glitch</code></td><td>Brief glitch flicker on title hover. The one Cyberpunk allowance.</td></tr>
       <tr><td><code>.theme-toggle</code> / <code>.to-top</code></td><td>Injected/managed by <code>theme.js</code>: theme persists via localStorage; back-to-top appears after 600px scroll.</td></tr>
-      <tr><td><code>.egg-term</code> / <code>#name-egg</code></td><td>Hidden easter egg: <code>theme.js</code> counts clicks on the name (<code>#name-egg</code>) and on the 19th reveals the corner-bracketed <code>.egg-term</code> access terminal &mdash; an on-screen gamepad. Entering the Konami code (&uarr;&uarr;&darr;&darr;&larr;&rarr;&larr;&rarr; B A) via the buttons <em>or</em> the keyboard fills the slot row and unlocks links to <code>docs/how-to-build.html</code> and <code>docs/documentation.html</code>; a wrong key shakes and resets. No swipe/motion input, so nothing triggers a browser permission prompt.</td></tr>
+      <tr><td><code>.egg-term</code> / <code>#name-egg</code></td><td>Hidden easter egg: <code>theme.js</code> counts clicks on the name (<code>#name-egg</code>) and on the 19th reveals the corner-bracketed <code>.egg-term</code> access terminal &mdash; an on-screen gamepad. Entering the Konami code (&uarr;&uarr;&darr;&darr;&larr;&rarr;&larr;&rarr; B A) via the buttons <em>or</em> the keyboard fills the slot row and unlocks links to <code>docs/guide/index.html</code> (the caveman how-to) and <code>docs/documentation.html</code>; a wrong key shakes and resets. No swipe/motion input, so nothing triggers a browser permission prompt.</td></tr>
     </table>
   </section>
 
