@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../style.css?v=20261129a">
-<link rel="stylesheet" href="guide.css?v=1">
-<script src="../../theme.js?v=20260710a"></script>
+<link rel="stylesheet" href="../../style.css?v=20261129b">
+<link rel="stylesheet" href="guide.css?v=2">
+<script src="../../theme.js?v=20261129a"></script>
 <script src="guide.js?v=1"></script>
 </head>
 <body data-page="09-check-and-ship">
@@ -143,7 +143,7 @@
     <div class="warn"><p><strong>Three card traps this site fell into (and fixed on 2026-11-29):</strong></p><ul>
       <li><strong>The half-clickable card.</strong> The whole card lit up when the mouse was over it, which says "click me anywhere", but only the title was a link. Click the words or the picture and nothing happened. Fix: make the whole card the link (<a href="07-add-your-work.html">chapter 07</a> shows how), or keep the card still and let only the title react.</li>
       <li><strong>Decoration that looks like a button.</strong> The cards had orange corner brackets at rest, the same as on the panels, which cannot be clicked. Now the brackets only appear on hover, so they mean "this is the card you are about to open".</li>
-      <li><strong>Hover that sticks on a phone.</strong> A phone has no mouse, so tapping a card can leave it looking hovered after you lift your finger. Put hover-only effects inside <code>@media (hover: hover)</code>, which only applies on devices that can hover.</li>
+      <li><strong>Hover that sticks on a phone.</strong> A phone has no mouse, so tapping a card or a button can leave it looking hovered after you lift your finger. Put every hover effect inside <code>@media (hover: hover)</code>, which only applies on devices that can hover (<a href="06-division-look.html#s05">chapter 06</a> explains the block). This site first did it for the cards only. Its own buttons kept the trap until a check found it the same evening, so after you fix a trap, search your whole <code>style.css</code> for <code>:hover</code>.</li>
     </ul></div>
     <div class="real"><p>Found in the live <code>style.css</code> on 2026-11-29: in the dark theme, <code>--bg-hover</code> and <code>--bg-3</code> were both <code>#1C212A</code>. The work cards still showed their hover, because it also changes the border and adds a glow. The hidden terminal's pad buttons (<a href="10-rules.html">chapter 10</a>) changed only their background, from <code>#14171D</code> to <code>#1C212A</code>, which was hard to see. Fixed the same day: <code>--bg-hover</code> is now <code>#262C37</code>, and the pad buttons also get an orange ring on hover. This guide had the same trap in its own pages, and fixed it too.</p></div>
     <div class="good"><p><strong>Don't rely on colour alone, keep focus visible, and make targets big enough.</strong> These are three WCAG rules: colour must not be "the only visual means" of showing something, the keyboard focus must be visible, and a target should be "at least 24 by 24 CSS pixels".</p>
@@ -161,7 +161,7 @@
       <li><strong>New-tab links.</strong> Every <code>target="_blank"</code> carries <code>rel="noopener"</code>.</li>
       <li><strong>Contrast.</strong> Take three small-text colours (a label, a dim note, a chip) and check each against its background in the WebAIM tool, in both themes. Fix any under 4.5 to 1 by using a brighter or darker token.</li>
       <li><strong>Click everything.</strong> On every page, hover, click and <kbd>Tab</kbd> to every link and button, in both themes. Each one must change on hover, show a ring, and do something you can see. Any words that name another page or section must be a link. The five tests are in <a href="#s06">section 06</a>.</li>
-      <li><strong>Cards.</strong> On every card, click the words and a picture, not just the title: each must open the project, or nothing on the card may react to hover. Then make the window phone-narrow, tap a card and lift your finger: nothing should stay lit up.</li>
+      <li><strong>Cards.</strong> On every card, click the words and a picture, not just the title: each must open the project, or nothing on the card may react to hover. (A phone tap needs a real phone: a narrow window still has your mouse, which can hover. That test is in the ship list in <a href="#s09">section 09</a>.)</li>
     </ol>
   </section>
 
@@ -225,7 +225,7 @@
     </figure>
     <div class="good"><p><strong>Bump <code>?v=</code> on every page that loads the file.</strong> Each page names its own copy of the version tag. Change the number on one page and the others keep the old one, so those pages may show visitors the old CSS. Search all your files for <code>style.css?v=</code> and check every hit shows the same number. Do the same for <code>theme.js?v=</code>.</p>
       <span class="src">Source (changing the URL when a file changes): <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" target="_blank" rel="noopener">MDN, HTTP caching</a></span></div>
-    <div class="real"><p>Checked in the live repo on 2026-11-29: the home page and all 12 project pages, 13 pages in all, load <code>style.css?v=20261129a</code> and <code>theme.js?v=20260710a</code>. So one change to <code>style.css</code> means 13 version tags to update (plus this guide's pages, which load the same file).</p></div>
+    <div class="real"><p>Checked in the live repo on 2026-11-29: the home page and all 12 project pages, 13 pages in all, load <code>style.css?v=20261129b</code> and <code>theme.js?v=20261129a</code>. So one change to <code>style.css</code> means 13 version tags to update (plus this guide's pages, which load the same file).</p></div>
     <div class="note"><p><strong>How long to wait.</strong> GitHub says it can take up to 10 minutes for changes to publish after you push. If you do not see them after an hour, GitHub points you to its page about build errors.</p>
       <span class="src">Source: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">GitHub Docs, Creating a GitHub Pages site</a> says "It can take up to 10 minutes for changes to your site to publish after you push the changes to GitHub."</span></div>
     <p><strong>Hard refresh</strong> means a reload that skips the saved copy of the page's files. Your browser has a way to do it: search for your browser's name plus "hard refresh". Do it after the wait, then look at the live site in both themes.</p>
@@ -234,6 +234,7 @@
       <li><strong>Commit and push</strong> with GitHub Desktop, as in <a href="04-github-repo.html">chapter 04</a>.</li>
       <li><strong>Wait</strong> up to about 10 minutes.</li>
       <li><strong>Hard refresh</strong> your live address and look at the site, both themes, on the home page and one project page.</li>
+      <li><strong>On your phone,</strong> open the live address. Tap a card, go back, then tap a button such as the theme switch, and lift your finger each time: nothing may stay orange.</li>
     </ol>
   </section>
 

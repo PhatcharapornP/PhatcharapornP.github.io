@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../style.css?v=20261129a">
-<link rel="stylesheet" href="guide.css?v=1">
-<script src="../../theme.js?v=20260710a"></script>
+<link rel="stylesheet" href="../../style.css?v=20261129b">
+<link rel="stylesheet" href="guide.css?v=2">
+<script src="../../theme.js?v=20261129a"></script>
 <script src="guide.js?v=1"></script>
 </head>
 <body data-page="10-rules">
@@ -174,7 +174,9 @@
           background: var(--bg-2); border: 1px solid var(--edge); cursor: pointer;
           transition: background 0.1s, transform 0.05s; }
 /* hover: an orange ring as well as the fill. The fill alone was a 1.11:1 change, hard to see */
-.egg-btn:hover{ background: var(--bg-hover); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (hover: hover){
+  .egg-btn:hover{ background: var(--bg-hover); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+}
 .egg-btn:active{ transform: scale(0.92); }
 .egg-b{ border-radius: 50%; border-color: var(--cyan); color: var(--cyan); }
 .egg-a{ border-radius: 50%; border-color: var(--accent-dim); color: var(--accent); }
@@ -294,7 +296,7 @@
       <details class="reveal"><summary><code>e.preventDefault();</code></summary><p>Stops the arrow key from also scrolling the page while you enter the code.</p></details>
     </div>
     <div class="note"><p>Sharing one checker is the neat trick: buttons and keyboard cannot drift apart, because there is only one set of rules.</p></div>
-    <div class="real"><p>Checked in the live <code>theme.js</code> on 2026-11-29: the click counter, the checker and the keyboard listener above are copied from it, line for line (its lines 42 to 110).</p></div>
+    <div class="real"><p>Checked in the live <code>theme.js</code> on 2026-11-29: the click counter, the checker and the keyboard listener above are copied from it, line for line (its lines 43 to 111).</p></div>
   </section>
 
   <section id="s04">

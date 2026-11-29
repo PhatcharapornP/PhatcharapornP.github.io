@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../style.css?v=20261129a">
-<link rel="stylesheet" href="guide.css?v=1">
-<script src="../../theme.js?v=20260710a"></script>
+<link rel="stylesheet" href="../../style.css?v=20261129b">
+<link rel="stylesheet" href="guide.css?v=2">
+<script src="../../theme.js?v=20261129a"></script>
 <script src="guide.js?v=1"></script>
 </head>
 <body data-page="cheat-sheet">
@@ -69,8 +69,8 @@
 &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
 &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
 &lt;link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&amp;family=Public+Sans:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"&gt;
-&lt;link rel="stylesheet" href="style.css?v=20261129a"&gt;
-&lt;script src="theme.js?v=20260710a"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="style.css?v=20261129b"&gt;
+&lt;script src="theme.js?v=20261129a"&gt;&lt;/script&gt;
 &lt;/head&gt;</code></pre>
     </div></details>
     <details class="deeper"><summary>Head of a project page</summary><div>
@@ -86,8 +86,8 @@
 &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
 &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
 &lt;link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&amp;family=Public+Sans:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"&gt;
-&lt;link rel="stylesheet" href="../style.css?v=20261129a"&gt;
-&lt;script src="../theme.js?v=20260710a"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="../style.css?v=20261129b"&gt;
+&lt;script src="../theme.js?v=20261129a"&gt;&lt;/script&gt;
 &lt;/head&gt;</code></pre>
     </div></details>
     <details class="deeper"><summary>Body opening: skip link and wrap</summary><div>
@@ -312,7 +312,9 @@ p.lede{ font-size: 1.05rem; max-width: 62ch; color: var(--ink-soft); text-wrap: 
   color: var(--ink-soft); background: transparent; border: 1px solid var(--edge);
   padding: 0.3rem 0.65rem; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease;
 }
-.theme-toggle:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (hover: hover){
+  .theme-toggle:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+}
 .theme-toggle:active{ background: var(--bg-3); }
 .theme-toggle::before{ content: "\2600  light"; }
 :root[data-theme="light"] .theme-toggle::before{ content: "\263D  dark"; }</code></pre>
@@ -368,7 +370,9 @@ p.lede{ font-size: 1.05rem; max-width: 62ch; color: var(--ink-soft); text-wrap: 
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
 }
-.stamp:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (hover: hover){
+  .stamp:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+}
 .stamp:active{ transform: scale(0.96); }
 
 /* ---- click-to-copy tooltip (used on Email stamp) ---- */
@@ -399,8 +403,12 @@ p.lede{ font-size: 1.05rem; max-width: 62ch; color: var(--ink-soft); text-wrap: 
   border: 5px solid transparent;
   border-top-color: var(--line-2);
 }
-.stamp:hover .copy-tooltip,
-.stamp:focus-visible .copy-tooltip{
+@media (hover: hover){
+  .stamp:hover .copy-tooltip{ opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+/* after a click, theme.js adds .show, so the message shows on any device: on a phone it is the only sign the tap worked */
+.stamp:focus-visible .copy-tooltip,
+.copy-tooltip.show{
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
@@ -642,7 +650,9 @@ ul.hud-list li strong{ color: var(--ink); font-weight: 600; }</code></pre>
 .entry h3 a.glitch::after{ content: ""; position: absolute; inset: 0; z-index: 1; }
 .entry h3 a:focus-visible{ outline: none; }
 .entry .stack-chips a{ position: relative; z-index: 2; }
-.entry h3 a.glitch:hover{ animation: glitch 0.25s steps(2, jump-none); }
+@media (hover: hover){
+  .entry h3 a.glitch:hover{ animation: glitch 0.25s steps(2, jump-none); }
+}
 .entry p{ margin: 0; font-size: 0.95rem; }
 /* lead phrase: a notch above body copy, but must not compete with the title */
 .entry p strong{ color: var(--ink); font-weight: 400; }
@@ -671,7 +681,9 @@ ul.hud-list li strong{ color: var(--ink); font-weight: 600; }</code></pre>
 }
 /* a chip that IS a link gets the clickable edge; plain tag chips keep the faint one */
 .stack-chips a{ border-color: var(--edge); transition: border-color 0.15s ease, color 0.15s ease; }
-.stack-chips a:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (hover: hover){
+  .stack-chips a:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+}
 .stack-chips a:active{ background: var(--bg-2); }
 
 .entry-body{ display: flex; gap: 1.2rem; align-items: flex-start; }
@@ -911,8 +923,8 @@ ul.hud-list li strong{ color: var(--ink); font-weight: 600; }</code></pre>
 &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
 &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
 &lt;link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&amp;family=Public+Sans:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"&gt;
-&lt;link rel="stylesheet" href="../style.css?v=20261129a"&gt;
-&lt;script src="../theme.js?v=20260710a"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="../style.css?v=20261129b"&gt;
+&lt;script src="../theme.js?v=20261129a"&gt;&lt;/script&gt;
 &lt;/head&gt;
 &lt;body&gt;
 &lt;a class="skip-link" href="#main"&gt;Skip to main content&lt;/a&gt;
@@ -1041,7 +1053,11 @@ ul.hud-list li strong{ color: var(--ink); font-weight: 600; }</code></pre>
   display: inline-flex; align-items: center; min-height: 1.75rem; padding: 0.25rem 0.65rem;
   color: var(--ink-soft); border: 1px solid var(--edge); transition: color 0.15s ease, border-color 0.15s ease;
 }
-.topbar a:hover{ color: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--bg-hover); }
+/* every hover look sits inside @media (hover: hover): only devices with a mouse get it, so a phone tap never
+   leaves a button stuck orange (2026-11-29) */
+@media (hover: hover){
+  .topbar a:hover{ color: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--bg-hover); }
+}
 .topbar a:active{ background: var(--bg-3); }
 .topbar .crumb-current{ color: var(--ink); }
 
@@ -1192,13 +1208,18 @@ ul.hud-list li strong{ color: var(--ink); font-weight: 600; }</code></pre>
   });</code></pre>
     </div></details>
     <details class="deeper"><summary>Part 3: copy-email</summary><div>
-      <p>For any element with a <code>data-copy</code> label: a click copies it to the clipboard and the tooltip says "Copied!". If the browser cannot copy, it shows the address or tells the visitor to copy it by hand.</p>
+      <p>For any element with a <code>data-copy</code> label: a click copies it to the clipboard and the tooltip says "Copied!". If the browser cannot copy, it shows the address or tells the visitor to copy it by hand. The message shows on a phone too (the <code>show</code> class), and it hides again by itself: when the mouse leaves, when the keyboard moves on, or after two and a half seconds.</p>
       <p><strong>JavaScript (<code>theme.js</code>)</strong></p>
 <pre class="copy"><code>  document.querySelectorAll('[data-copy]').forEach(function(el){
     var tip = el.querySelector('.copy-tooltip');
     if(!tip) return;
-    var original = tip.textContent;
+    var original = tip.textContent, timer;
+    function reset(){ clearTimeout(timer); tip.textContent = original; tip.classList.remove('copied', 'show'); }
     el.addEventListener('click', function(){
+      // .show reveals the message on any device (a phone has no hover), and it hides again by itself:
+      // a phone may never send mouseleave, and a keyboard user leaves with Tab (blur)
+      tip.classList.add('show');
+      clearTimeout(timer); timer = setTimeout(reset, 2500);
       if(!navigator.clipboard){ tip.textContent = el.getAttribute('data-copy'); return; }
       navigator.clipboard.writeText(el.getAttribute('data-copy')).then(function(){
         tip.textContent = 'Copied!';
@@ -1207,12 +1228,8 @@ ul.hud-list li strong{ color: var(--ink); font-weight: 600; }</code></pre>
         tip.textContent = 'Press Ctrl+C to copy';
       });
     });
-    el.addEventListener('mouseleave', function(){
-      setTimeout(function(){
-        tip.textContent = original;
-        tip.classList.remove('copied');
-      }, 200);
-    });
+    el.addEventListener('mouseleave', function(){ setTimeout(reset, 200); });
+    el.addEventListener('blur', reset);
   });</code></pre>
     </div></details>
     <details class="deeper"><summary>Part 4: the secret terminal</summary><div>
@@ -1334,8 +1351,13 @@ document.addEventListener('DOMContentLoaded', function(){
   document.querySelectorAll('[data-copy]').forEach(function(el){
     var tip = el.querySelector('.copy-tooltip');
     if(!tip) return;
-    var original = tip.textContent;
+    var original = tip.textContent, timer;
+    function reset(){ clearTimeout(timer); tip.textContent = original; tip.classList.remove('copied', 'show'); }
     el.addEventListener('click', function(){
+      // .show reveals the message on any device (a phone has no hover), and it hides again by itself:
+      // a phone may never send mouseleave, and a keyboard user leaves with Tab (blur)
+      tip.classList.add('show');
+      clearTimeout(timer); timer = setTimeout(reset, 2500);
       if(!navigator.clipboard){ tip.textContent = el.getAttribute('data-copy'); return; }
       navigator.clipboard.writeText(el.getAttribute('data-copy')).then(function(){
         tip.textContent = 'Copied!';
@@ -1344,12 +1366,8 @@ document.addEventListener('DOMContentLoaded', function(){
         tip.textContent = 'Press Ctrl+C to copy';
       });
     });
-    el.addEventListener('mouseleave', function(){
-      setTimeout(function(){
-        tip.textContent = original;
-        tip.classList.remove('copied');
-      }, 200);
-    });
+    el.addEventListener('mouseleave', function(){ setTimeout(reset, 200); });
+    el.addEventListener('blur', reset);
   });
 
   // hidden easter egg: click the name 19 times to open an access terminal,
@@ -1452,7 +1470,9 @@ document.addEventListener('DOMContentLoaded', function(){
   transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .to-top.show{ opacity: 1; transform: translateY(0); pointer-events: auto; }
-.to-top:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (hover: hover){
+  .to-top:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+}
 .to-top:active{ background: var(--bg-3); }</code></pre>
     </div></details>
   </section>
@@ -1598,7 +1618,9 @@ a:focus-visible, button:focus-visible{
           background: var(--bg-2); border: 1px solid var(--edge); cursor: pointer;
           transition: background 0.1s, transform 0.05s; }
 /* hover: an orange ring as well as the fill. The fill alone was a 1.11:1 change, hard to see */
-.egg-btn:hover{ background: var(--bg-hover); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (hover: hover){
+  .egg-btn:hover{ background: var(--bg-hover); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+}
 .egg-btn:active{ transform: scale(0.92); }
 .egg-b{ border-radius: 50%; border-color: var(--cyan); color: var(--cyan); }
 .egg-a{ border-radius: 50%; border-color: var(--accent-dim); color: var(--accent); }

@@ -21,8 +21,13 @@ document.addEventListener('DOMContentLoaded', function(){
   document.querySelectorAll('[data-copy]').forEach(function(el){
     var tip = el.querySelector('.copy-tooltip');
     if(!tip) return;
-    var original = tip.textContent;
+    var original = tip.textContent, timer;
+    function reset(){ clearTimeout(timer); tip.textContent = original; tip.classList.remove('copied', 'show'); }
     el.addEventListener('click', function(){
+      // .show reveals the message on any device (a phone has no hover), and it hides again by itself:
+      // a phone may never send mouseleave, and a keyboard user leaves with Tab (blur)
+      tip.classList.add('show');
+      clearTimeout(timer); timer = setTimeout(reset, 2500);
       if(!navigator.clipboard){ tip.textContent = el.getAttribute('data-copy'); return; }
       navigator.clipboard.writeText(el.getAttribute('data-copy')).then(function(){
         tip.textContent = 'Copied!';
@@ -31,12 +36,8 @@ document.addEventListener('DOMContentLoaded', function(){
         tip.textContent = 'Press Ctrl+C to copy';
       });
     });
-    el.addEventListener('mouseleave', function(){
-      setTimeout(function(){
-        tip.textContent = original;
-        tip.classList.remove('copied');
-      }, 200);
-    });
+    el.addEventListener('mouseleave', function(){ setTimeout(reset, 200); });
+    el.addEventListener('blur', reset);
   });
 
   // hidden easter egg: click the name 19 times to open an access terminal,

@@ -110,7 +110,7 @@ footer{ margin-top:4rem; padding-top:1rem; border-top:1px solid var(--line); fon
 └── docs/                   ← THESE reference docs (reached via the 19-click name easter egg)
     ├── documentation.html
     └── guide/              ← the caveman how-to, one chapter per page (index.html is its map)</code></pre>
-    <div class="note">Every HTML page links the stylesheet with a version tag: <code>style.css?v=20260709a</code>. Whenever <code>style.css</code> changes, bump this number on all pages, or returning visitors get a stale cached stylesheet and the layout looks broken.</div>
+    <div class="note">Every HTML page links the stylesheet with a version tag, a date plus a letter such as <code>style.css?v=20261129b</code>. Whenever <code>style.css</code> changes, bump this number on all pages, or returning visitors get a stale cached stylesheet and the layout looks broken.</div>
   </section>
 
   <section>
@@ -218,7 +218,7 @@ footer</code></pre>
     </ul>
     <h3>Change styling</h3>
     <ul class="hud-list">
-      <li>Edit <code>style.css</code>, then <strong>bump <code>?v=</code> on all 11 pages</strong> (find-replace <code>style.css?v=OLD</code> &rarr; <code>style.css?v=NEW</code>).</li>
+      <li>Edit <code>style.css</code>, then <strong>bump <code>?v=</code> on every page that loads it</strong>: the home page, the 12 project pages and the 12 guide pages in <code>docs/guide/</code> (find-replace <code>style.css?v=OLD</code> &rarr; <code>style.css?v=NEW</code>).</li>
       <li>Check both themes (toggle) and mobile width (&lt;560px behaviors: media stacks, breadcrumb hides, media-grid goes 1-column).</li>
     </ul>
     <h3>Publish</h3>

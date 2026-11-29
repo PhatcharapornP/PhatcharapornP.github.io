@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../style.css?v=20261129a">
-<link rel="stylesheet" href="guide.css?v=1">
-<script src="../../theme.js?v=20260710a"></script>
+<link rel="stylesheet" href="../../style.css?v=20261129b">
+<link rel="stylesheet" href="guide.css?v=2">
+<script src="../../theme.js?v=20261129a"></script>
 <script src="guide.js?v=1"></script>
 </head>
 <body data-page="06-division-look">
@@ -306,7 +306,9 @@ ul.hud-list li strong{ color: var(--ink); font-weight: 600; }
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
 }
-.stamp:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (hover: hover){
+  .stamp:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+}
 .stamp:active{ transform: scale(0.96); }
 
 footer{
@@ -325,7 +327,9 @@ footer a{
   display: inline-flex; align-items: center; min-height: 1.75rem; padding: 0.25rem 0.65rem;
   color: var(--ink-soft); border: 1px solid var(--edge); transition: color 0.15s ease, border-color 0.15s ease;
 }
-footer a:hover{ color: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--bg-hover); }
+@media (hover: hover){
+  footer a:hover{ color: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--bg-hover); }
+}
 footer a:active{ background: var(--bg-3); }</code></pre>
     <p><button type="button" class="mini" data-reveal-all="parts-lines">open all</button></p>
     <div class="reveals" id="parts-lines">
@@ -335,6 +339,7 @@ footer a:active{ background: var(--bg-3); }</code></pre>
       <details class="reveal"><summary><code>.section-head .tag{ color: var(--bg); background: var(--accent); }</code></summary><p>The number box: dark text on an orange block. Using <code>--bg</code> for the text means it flips to the light colour in the light theme automatically.</p></details>
       <details class="reveal"><summary><code>ul.hud-list li::before{ content: ">"; position: absolute; }</code></summary><p>The little orange <code>&gt;</code> is drawn by CSS, not typed. <code>list-style: none</code> removes the normal round bullets, and <code>padding-left</code> leaves room for the <code>&gt;</code>.</p></details>
       <details class="reveal"><summary><code>.stamp:hover{ border-color: var(--accent); }</code></summary><p>Hover (mouse over) turns the border and text orange, and <code>box-shadow: inset</code> draws a thin orange ring just inside the edge, so the change is not colour alone. <code>.stamp:active</code> shrinks it slightly while pressed.</p></details>
+      <details class="reveal"><summary><code>@media (hover: hover){ &hellip; }</code></summary><p>A <code>@media</code> block holds rules that only count when its condition is true. <code>(hover: hover)</code> means &ldquo;this device has a mouse&rdquo;. A phone has none, and when you tap a button it treats the button as hovered, so the orange stays after you lift your finger. That is why every <code>:hover</code> rule on this site sits inside this block. The pressed look (<code>:active</code>) stays outside it, so a phone still shows the press. The trap is in <a href="09-check-and-ship.html#s06">chapter 09, section 06</a>, and the phone test is in its <a href="09-check-and-ship.html#s09">ship list</a>.</p></details>
       <details class="reveal"><summary><code>footer{ display: flex; justify-content: space-between; }</code></summary><p>Pushes the two footer texts to opposite ends. <code>flex-wrap: wrap</code> lets them drop onto two lines on a phone.</p></details>
       <details class="reveal"><summary><code>footer a{ &hellip; border: 1px solid var(--edge); }</code></summary><p>A link in the footer (the project pages' back link) gets the same framed look as the top one, so it looks clickable, and <code>min-height</code> keeps it big enough for a thumb. On hover it turns orange with a thin inner ring; pressed, it darkens.</p></details>
     </div>
@@ -433,7 +438,9 @@ footer a:active{ background: var(--bg-3); }</code></pre>
   color: var(--ink-soft); background: transparent; border: 1px solid var(--edge);
   padding: 0.3rem 0.65rem; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease;
 }
-.theme-toggle:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (hover: hover){
+  .theme-toggle:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+}
 .theme-toggle:active{ background: var(--bg-3); }
 .theme-toggle::before{ content: "\2600  light"; }
 :root[data-theme="light"] .theme-toggle::before{ content: "\263D  dark"; }</code></pre>

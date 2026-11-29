@@ -139,7 +139,11 @@ a:focus-visible, button:focus-visible{
   display: inline-flex; align-items: center; min-height: 1.75rem; padding: 0.25rem 0.65rem;
   color: var(--ink-soft); border: 1px solid var(--edge); transition: color 0.15s ease, border-color 0.15s ease;
 }
-.topbar a:hover{ color: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--bg-hover); }
+/* every hover look sits inside @media (hover: hover): only devices with a mouse get it, so a phone tap never
+   leaves a button stuck orange (2026-11-29) */
+@media (hover: hover){
+  .topbar a:hover{ color: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--bg-hover); }
+}
 .topbar a:active{ background: var(--bg-3); }
 .topbar .crumb-current{ color: var(--ink); }
 
@@ -155,7 +159,9 @@ a:focus-visible, button:focus-visible{
   color: var(--ink-soft); background: transparent; border: 1px solid var(--edge);
   padding: 0.3rem 0.65rem; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease;
 }
-.theme-toggle:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (hover: hover){
+  .theme-toggle:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+}
 .theme-toggle:active{ background: var(--bg-3); }
 .theme-toggle::before{ content: "\2600  light"; }
 :root[data-theme="light"] .theme-toggle::before{ content: "\263D  dark"; }
@@ -280,7 +286,9 @@ ul.hud-list li strong{ color: var(--ink); font-weight: 600; }
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
 }
-.stamp:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (hover: hover){
+  .stamp:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+}
 .stamp:active{ transform: scale(0.96); }
 
 /* ---- click-to-copy tooltip (used on Email stamp) ---- */
@@ -311,8 +319,12 @@ ul.hud-list li strong{ color: var(--ink); font-weight: 600; }
   border: 5px solid transparent;
   border-top-color: var(--line-2);
 }
-.stamp:hover .copy-tooltip,
-.stamp:focus-visible .copy-tooltip{
+@media (hover: hover){
+  .stamp:hover .copy-tooltip{ opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+/* after a click, theme.js adds .show, so the message shows on any device: on a phone it is the only sign the tap worked */
+.stamp:focus-visible .copy-tooltip,
+.copy-tooltip.show{
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
@@ -410,7 +422,9 @@ ul.hud-list li strong{ color: var(--ink); font-weight: 600; }
 .entry h3 a.glitch::after{ content: ""; position: absolute; inset: 0; z-index: 1; }
 .entry h3 a:focus-visible{ outline: none; }
 .entry .stack-chips a{ position: relative; z-index: 2; }
-.entry h3 a.glitch:hover{ animation: glitch 0.25s steps(2, jump-none); }
+@media (hover: hover){
+  .entry h3 a.glitch:hover{ animation: glitch 0.25s steps(2, jump-none); }
+}
 .entry p{ margin: 0; font-size: 0.95rem; }
 /* lead phrase: a notch above body copy, but must not compete with the title */
 .entry p strong{ color: var(--ink); font-weight: 400; }
@@ -439,7 +453,9 @@ ul.hud-list li strong{ color: var(--ink); font-weight: 600; }
 }
 /* a chip that IS a link gets the clickable edge; plain tag chips keep the faint one */
 .stack-chips a{ border-color: var(--edge); transition: border-color 0.15s ease, color 0.15s ease; }
-.stack-chips a:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (hover: hover){
+  .stack-chips a:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+}
 .stack-chips a:active{ background: var(--bg-2); }
 
 .entry-body{ display: flex; gap: 1.2rem; align-items: flex-start; }
@@ -550,7 +566,9 @@ footer a{
   display: inline-flex; align-items: center; min-height: 1.75rem; padding: 0.25rem 0.65rem;
   color: var(--ink-soft); border: 1px solid var(--edge); transition: color 0.15s ease, border-color 0.15s ease;
 }
-footer a:hover{ color: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--bg-hover); }
+@media (hover: hover){
+  footer a:hover{ color: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--bg-hover); }
+}
 footer a:active{ background: var(--bg-3); }
 
 /* ---- about: work-experience timeline rows ---- */
@@ -624,7 +642,9 @@ footer a:active{ background: var(--bg-3); }
           background: var(--bg-2); border: 1px solid var(--edge); cursor: pointer;
           transition: background 0.1s, transform 0.05s; }
 /* hover: an orange ring as well as the fill. The fill alone was a 1.11:1 change, hard to see */
-.egg-btn:hover{ background: var(--bg-hover); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (hover: hover){
+  .egg-btn:hover{ background: var(--bg-hover); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+}
 .egg-btn:active{ transform: scale(0.92); }
 .egg-b{ border-radius: 50%; border-color: var(--cyan); color: var(--cyan); }
 .egg-a{ border-radius: 50%; border-color: var(--accent-dim); color: var(--accent); }
@@ -653,5 +673,7 @@ footer a:active{ background: var(--bg-3); }
   transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .to-top.show{ opacity: 1; transform: translateY(0); pointer-events: auto; }
-.to-top:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (hover: hover){
+  .to-top:hover{ border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+}
 .to-top:active{ background: var(--bg-3); }

@@ -38,8 +38,11 @@ main a, .tldr a, .remember a, .lede a{
   color: var(--g-accent-text); text-decoration: underline; text-decoration-color: var(--accent-dim);
   text-underline-offset: 3px;
 }
-/* hover: the underline gets thicker, not just a different colour */
-main a:hover, .tldr a:hover, .remember a:hover, .lede a:hover{ text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+/* hover: the underline gets thicker, not just a different colour. Every hover look in this file sits inside
+   @media (hover: hover), so a phone tap never leaves anything stuck orange (2026-11-29) */
+@media (hover: hover){
+  main a:hover, .tldr a:hover, .remember a:hover, .lede a:hover{ text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+}
 /* a link that opens a new tab says so */
 main a[target="_blank"]:not(.hw):not(.card)::after{ content: "\00a0\2197"; }
 
@@ -341,17 +344,19 @@ a.hw .nm::after{ content: " \2197"; color: var(--good); }
 footer a{ color: var(--g-accent-text); }
 .theme-toggle, .to-top{ border-color: var(--g-edge); }
 
-.mini:hover, .copy-btn:hover, .opts button:hover:not(:disabled), .pager a:hover, a.card:hover, a.hw:hover,
-.tick-hit:hover, .topbar > a:hover, footer a:hover, .theme-toggle:hover, .to-top:hover,
-details.reveal:has(> summary:hover), details.deeper:has(> summary:hover){
-  border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent);
+@media (hover: hover){
+  .mini:hover, .copy-btn:hover, .opts button:hover:not(:disabled), .pager a:hover, a.card:hover, a.hw:hover,
+  .tick-hit:hover, .topbar > a:hover, footer a:hover, .theme-toggle:hover, .to-top:hover,
+  details.reveal:has(> summary:hover), details.deeper:has(> summary:hover){
+    border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .mini:hover, .copy-btn:hover, .opts button:hover:not(:disabled), .pager a:hover, a.card:hover, a.hw:hover,
+  .tick-hit:hover, .topbar > a:hover, footer a:hover, .theme-toggle:hover, .to-top:hover,
+  details.reveal > summary:hover, details.deeper > summary:hover{
+    background: var(--g-hover-bg); color: var(--g-accent-text);
+  }
+  details.reveal > summary:hover code{ color: var(--g-accent-text); }
 }
-.mini:hover, .copy-btn:hover, .opts button:hover:not(:disabled), .pager a:hover, a.card:hover, a.hw:hover,
-.tick-hit:hover, .topbar > a:hover, footer a:hover, .theme-toggle:hover, .to-top:hover,
-details.reveal > summary:hover, details.deeper > summary:hover{
-  background: var(--g-hover-bg); color: var(--g-accent-text);
-}
-details.reveal > summary:hover code{ color: var(--g-accent-text); }
 .mini:active, .copy-btn:active, .opts button:active:not(:disabled), .pager a:active, a.card:active, a.hw:active,
 .tick-hit:active, .topbar > a:active, footer a:active, .theme-toggle:active, .to-top:active,
 details.reveal > summary:active, details.deeper > summary:active{
@@ -360,10 +365,14 @@ details.reveal > summary:active, details.deeper > summary:active{
 
 /* small dim labels inside a control stay readable on the hover and pressed fills
    (measured by contrast.browser.js: --ink-dim fell to 3.76:1 on the dark hover fill, 4.35:1 pressed in light) */
-a.card:is(:hover, :active) .time, a.hw:is(:hover, :active) .site, .pager a:is(:hover, :active) span{ color: var(--ink-soft); }
+a.card:active .time, a.hw:active .site, .pager a:active span{ color: var(--ink-soft); }
+@media (hover: hover){
+  a.card:hover .time, a.hw:hover .site, .pager a:hover span{ color: var(--ink-soft); }
+}
 
-/* the "copied" state must still show while the mouse is on the button you just clicked */
-.copy-btn.done, .copy-btn.done:hover{ color: var(--g-cyan-text); border-color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); }
+/* the "copied" state must still show while the mouse is on the button you just clicked: this rule has the same
+   weight as .copy-btn:hover and comes after it, so it wins */
+.copy-btn.done{ color: var(--g-cyan-text); border-color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); }
 
 /* keyboard focus stays visible on everything clickable */
 :is(a, button, summary, input):focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }

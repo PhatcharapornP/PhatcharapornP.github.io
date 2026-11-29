@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../style.css?v=20261129a">
-<link rel="stylesheet" href="guide.css?v=1">
-<script src="../../theme.js?v=20260710a"></script>
+<link rel="stylesheet" href="../../style.css?v=20261129b">
+<link rel="stylesheet" href="guide.css?v=2">
+<script src="../../theme.js?v=20261129a"></script>
 <script src="guide.js?v=1"></script>
 </head>
 <body data-page="05-starter-files">
@@ -189,7 +189,7 @@
 
     <div class="good" id="version-tag"><p><strong>Put a version tag on style.css and theme.js, and bump it every time you change that file.</strong> Browsers keep a saved copy of your files to load faster; that saved copy is called the <em>cache</em>. After you push a new style.css (upload your changes to GitHub, which puts them online), visitors may still get the old one from their cache. Changing <code>?v=1</code> to <code>?v=2</code> makes the address look new, so every browser downloads the fresh file. Each file gets its own number: change the CSS, bump only the CSS tag.</p>
       <span class="src">Source (changing the URL when a file changes, called cache busting): <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" target="_blank" rel="noopener">MDN, HTTP caching</a></span></div>
-    <div class="real"><p>The live portfolio uses a date instead of 1, 2, 3: <code>style.css?v=20261129a</code> and <code>theme.js?v=20260710a</code> (a date plus a letter: version a of 2026-11-29). Same idea; a date also reminds you when you last bumped it. The two dates differ because each file gets its own number: <code>style.css</code> changed on 2026-11-29, <code>theme.js</code> last changed on 2026-07-10. Checked in the live <code>index.html</code> on 2026-11-29.</p></div>
+    <div class="real"><p>The live portfolio uses a date instead of 1, 2, 3: <code>style.css?v=20261129b</code> and <code>theme.js?v=20261129a</code> (a date plus a letter: <code>b</code> is the second version made on 2026-11-29). Same idea; a date also reminds you when you last bumped it. Each file gets its own number: that day <code>style.css</code> changed twice and <code>theme.js</code> once. Checked in the site's <code>index.html</code> on 2026-11-29.</p></div>
 
     <h3>The body: what visitors see</h3>
     <p><button type="button" class="mini" data-reveal-all="body-lines">open all</button></p>
